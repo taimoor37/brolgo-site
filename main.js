@@ -33,6 +33,18 @@
   if (select) {
     var m = /[?&]service=([a-z]+)/.exec(location.search);
     if (m) select.value = m[1];
+    // Extra questions for the free health check
+    var hc = document.getElementById('hcFields');
+    if (hc) {
+      var req = ['app_link', 'built_with', 'users', 'launch'];
+      var toggle = function () {
+        var on = select.value === 'healthcheck';
+        hc.hidden = !on;
+        req.forEach(function (id) { var el = document.getElementById(id); if (el) el.required = on; });
+      };
+      select.addEventListener('change', toggle);
+      toggle();
+    }
   }
 
   // Home page checklist animation

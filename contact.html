@@ -76,12 +76,26 @@
           <label for="service">What do you need help with?</label>
           <select id="service" name="service" required>
             <option value="">Choose one</option>
+            <option value="healthcheck">Free app health check</option>
             <option value="review">App production review ($990)</option>
             <option value="vibe">Getting a vibe coded app to production</option>
             <option value="custom">Custom software or scaling an MVP</option>
             <option value="automation">AI automation</option>
             <option value="other">Not sure yet</option>
           </select>
+        </div>
+        <div id="hcFields" hidden>
+          <div class="field-row">
+            <div class="field"><label for="app_link">App link</label><input id="app_link" name="app_link" placeholder="https://"></div>
+            <div class="field"><label for="built_with">Built with</label>
+              <select id="built_with" name="built_with"><option value="">Choose one</option><option>Lovable</option><option>Bolt</option><option>Cursor</option><option>Replit</option><option>Something else</option></select></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="users">How many users today?</label>
+              <select id="users" name="users"><option value="">Choose one</option><option>Not launched yet</option><option>Under 100</option><option>100 to 1,000</option><option>Over 1,000</option></select></div>
+            <div class="field"><label for="launch">When do you want to launch or scale?</label>
+              <select id="launch" name="launch"><option value="">Choose one</option><option>Within a month</option><option>In 1 to 3 months</option><option>Just exploring</option></select></div>
+          </div>
         </div>
         <div class="field">
           <label for="message">Tell us more</label>
