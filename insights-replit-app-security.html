@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Replit app security checklist (plus Bolt) | Brolgo</title>
+<meta name="description" content="Replit app security checklist in plain English: secret keys, data rules, logins and what changes for Bolt apps. Check your app before customers arrive.">
+<meta property="og:title" content="Replit app security checklist (plus Bolt) | Brolgo">
+<meta property="og:description" content="Replit app security checklist in plain English: secret keys, data rules, logins and what changes for Bolt apps. Check your app before customers arrive.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://brolgo.com.au/insights-replit-app-security">
+<meta property="og:url" content="https://brolgo.com.au/insights-replit-app-security">
+<meta property="og:site_name" content="Brolgo">
+<meta property="og:locale" content="en_AU">
+<meta property="og:image" content="https://brolgo.com.au/og/insights-replit-app-security.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Replit app security checklist (plus Bolt) | Brolgo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Replit app security checklist (plus Bolt) | Brolgo">
+<meta name="twitter:description" content="Replit app security checklist in plain English: secret keys, data rules, logins and what changes for Bolt apps. Check your app before customers arrive.">
+<meta name="twitter:image" content="https://brolgo.com.au/og/insights-replit-app-security.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Replit app security: a plain English checklist (plus Bolt)", "description": "Replit app security checklist in plain English: secret keys, data rules, logins and what changes for Bolt apps. Check your app before customers arrive.", "url": "https://brolgo.com.au/insights-replit-app-security", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "inLanguage": "en-AU", "author": {"@type": "Person", "name": "Taimoor Ahmed", "url": "https://brolgo.com.au/about"}, "publisher": {"@type": "Organization", "name": "Brolgo", "logo": {"@type": "ImageObject", "url": "https://brolgo.com.au/apple-touch-icon.png"}}, "mainEntityOfPage": "https://brolgo.com.au/insights-replit-app-security", "image": "https://brolgo.com.au/og/insights-replit-app-security.jpg"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Replit safe to use for a real business app?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, the platform is a reasonable place to build and host one. The risk sits in your app's own code: who can see which data, where keys are used and whether every action checks the user. Run the security scan, then do the two account test yourself."}}, {"@type": "Question", "name": "Is Bolt.new safe for production?", "acceptedAnswer": {"@type": "Answer", "text": "It can be, once you've checked it properly. Run Bolt's security audit before you publish, act on anything marked as needing your action, and check the rules on every table you added yourself. Apps with payments or personal data deserve a human review too."}}, {"@type": "Question", "name": "Does the built in security scan make my app secure?", "acceptedAnswer": {"@type": "Answer", "text": "It helps a lot, but it's not the whole job. Scans catch known patterns like exposed keys and risky packages. They usually can't tell whether your app's rules match your business, like which staff can see which customers."}}, {"@type": "Question", "name": "Do I need to follow Australian privacy law for my app?", "acceptedAnswer": {"@type": "Answer", "text": "If you collect personal information, you need to protect it, and some businesses have to report serious breaches under the Notifiable Data Breaches scheme. Locking down your database, storage and keys is the first step either way."}}]}</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Brolgo home">
+      <svg class="b-mark" viewBox="28 3 58 87" aria-hidden="true">
+        <circle class="head" cx="36" cy="13" r="8.5"></circle>
+        <rect x="30" y="27" width="12" height="63" rx="6" fill="currentColor"></rect>
+        <circle cx="60" cy="66" r="18" fill="none" stroke="currentColor" stroke-width="12"></circle>
+      </svg><span>rolgo</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="siteNav" aria-label="Main">
+      <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/work">Our work</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/insights" aria-current="page">Insights</a></li>
+          <li><a href="/contact">Contact</a></li>
+      </ul>
+      <a class="btn" href="/contact">Talk to us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Launching an AI built app</p>
+      <h1>Replit app security: a plain English checklist (plus Bolt)</h1>
+      <p class="meta">By Taimoor Ahmed · 6 min read</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <article class="article">
+<p>Is your Replit or Bolt app secure? Both platforms now give you real security tools, but <strong>they don't make your app secure on their own</strong>. Replit app security, and Bolt app security, come down to the same few things: secret keys kept off the browser, database rules that stop users seeing each other's data, and a check on every action, not just the login screen. This plain English checklist walks you through each one before real customers arrive.</p>
+<p>We review apps built with AI tools every week. The platforms have got much better at catching obvious problems. The gaps we still find are the ones a scanner can't see, because they depend on how your business works.</p>
+<h2>Is Replit safe for a business app?</h2>
+<p>Yes, Replit itself is a solid place to build and host an app. It serves apps over HTTPS by default, has a proper place for secret keys, and its Project Security Center can scan your code and the packages it uses. You can even switch on a setting that blocks publishing when a critical problem is found.</p>
+<p>But Replit is clear that some jobs stay with you. Its own <a href="https://docs.replit.com/learn/security-checklist" target="_blank" rel="noopener">security checklist</a> lists things like checking who is allowed to do what, protecting every endpoint, and adding rate limits. The platform keeps the building safe. You still decide who gets a key to which room.</p>
+<h2>Replit app security checklist: 8 things to check</h2>
+<p>Work through these in order. The first three cause most of the serious problems we see.</p>
+<ol>
+<li><strong>Put every key in Replit Secrets.</strong> API keys for Stripe, OpenAI, email and so on belong in Secrets, not typed into the code. Then check the key is only used on the server. A key stored safely but sent to the browser is still exposed.</li>
+<li><strong>Check who can see whose data.</strong> Create two test accounts. Log in as one and try to open the other's records, for example by changing the ID in the web address. If it works, any customer can do the same.</li>
+<li><strong>Protect every action, not just every page.</strong> Hiding an admin button doesn't stop someone calling the action behind it. Each server route should check who the user is and what they're allowed to do, every time. Replit Auth or another proven login handles the sign in part, but not this part.</li>
+<li><strong>Keep test data away from real data.</strong> When the AI agent experiments, it shouldn't be working on your live customer records. Know which database your published app uses and be careful with any prompt that changes it.</li>
+<li><strong>Run the security scan and read every finding.</strong> Use the Security pane, fix what's real, and only dismiss things you understand. Turn on the setting that blocks publishing with critical issues.</li>
+<li><strong>Add limits to forms and AI features.</strong> Bots love public sign up forms and anything that calls a paid AI service. Rate limits and a simple bot check stop a surprise bill.</li>
+<li><strong>Lock down file uploads.</strong> Limit file types and sizes, and keep personal documents like IDs or invoices private, not on a public link.</li>
+<li><strong>Back it up and watch it.</strong> Set up backups, test a restore once, and add error tracking so you hear about problems before your customers tell you.</li>
+</ol>
+<div class="cta-box"><p>Not sure your keys, logins and data rules would pass this checklist? Get a free app health check: a short recorded video of the top risks in your Replit or Bolt app, in plain English.</p><p><a class="btn" href="/contact?service=healthcheck">Get your free health check</a></p></div>
+<h2>Is Bolt.new safe? What's different for Bolt apps</h2>
+<p>Most of the checklist above applies to Bolt too. The big difference is the database. Bolt apps usually run on a Supabase style database, where row level security decides who can read and change each row. According to <a href="https://support.bolt.new/cloud/database/security" target="_blank" rel="noopener">Bolt's own help centre</a>, Bolt turns on row level security for tables it creates, but tables you add are yours to check. On sites with no sign in, Bolt may write rules that let any visitor view, add, change and delete data.</p>
+<p>Bolt also has a <strong>security audit</strong> you run from the Publish menu, plus a database security check. If you see a warning called "RLS Policy Always True", take it seriously. It means a rule exists but lets everyone through.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Replit</th><th>Bolt</th></tr></thead>
+<tbody>
+<tr><td>Where secret keys live</td><td>Replit Secrets</td><td>Kept out of the project code and the browser</td></tr>
+<tr><td>Who sees which data</td><td>Your server code has to check</td><td>Row level security rules on each table</td></tr>
+<tr><td>Built in check</td><td>Project Security Center scan</td><td>Security audit and database security check</td></tr>
+<tr><td>Can block a risky publish</td><td>Yes, if you turn the setting on</td><td>You run the audit before publishing</td></tr>
+<tr><td>Still your job</td><td>Permissions, rate limits, uploads, backups</td><td>Rules on tables you add, sign in, backups</td></tr>
+</tbody>
+</table></div>
+<p>If you built in Lovable instead, the database side works much the same way. Our <a href="/insights-lovable-app-security">Lovable app security checklist</a> goes deeper on row level security and keys.</p>
+<h2>What we check first in a Replit or Bolt app</h2>
+<p>Scanners are good at spotting a key pasted into the code or an old package with a known hole. They're not good at knowing that a staff member shouldn't see payroll, or that one customer's invoices belong to them alone. That's business logic, and it's where we find the worst problems.</p>
+<p>So the first thing we do is the <strong>two account test</strong> on every important screen and action. The second is tracing where each secret key travels, from storage to the code that uses it. The third is checking whether a later prompt quietly undid an earlier fix. This happens a lot. You ask the AI to fix the data rules, then a week later ask for a new feature, and the new code skips the check. In Bolt, rolling back to an older version also removes any security fixes made after it.</p>
+<p>A good habit: <strong>run the scan or audit again after every big change</strong>, not just once before launch. Our <a href="/insights-launch-checklist">launch checklist for AI built apps</a> covers the other gaps to close before go live, like hosting and backups.</p>
+<h2>Common questions</h2>
+<div class="faq">
+<h3>Is Replit safe to use for a real business app?</h3>
+<p>Yes, the platform is a reasonable place to build and host one. The risk sits in your app's own code: who can see which data, where keys are used and whether every action checks the user. Run the security scan, then do the two account test yourself.</p>
+<h3>Is Bolt.new safe for production?</h3>
+<p>It can be, once you've checked it properly. Run Bolt's security audit before you publish, act on anything marked as needing your action, and check the rules on every table you added yourself. Apps with payments or personal data deserve a human review too.</p>
+<h3>Does the built in security scan make my app secure?</h3>
+<p>It helps a lot, but it's not the whole job. Scans catch known patterns like exposed keys and risky packages. They usually can't tell whether your app's rules match your business, like which staff can see which customers.</p>
+<h3>Do I need to follow Australian privacy law for my app?</h3>
+<p>If you collect personal information, you need to protect it, and some businesses have to report serious breaches under the <a href="https://www.oaic.gov.au/privacy/notifiable-data-breaches/about-the-notifiable-data-breaches-scheme" target="_blank" rel="noopener">Notifiable Data Breaches scheme</a>. Locking down your database, storage and keys is the first step either way.</p>
+</div>
+<p>Wondering what fixing your app might cost? Most security fixes are small next to a full build, and our guide to <a href="/insights-app-development-cost-australia">app development costs in Australia</a> shows where the money usually goes. If you're still choosing a builder, see our <a href="/insights-lovable-vs-bolt-vs-replit">Lovable vs Bolt vs Replit comparison</a>.</p>
+<p>The easiest next step is a <a href="/contact?service=healthcheck">free app health check</a>. We record a short video walking through the top risks in your app, and if you want the full picture, our <a href="/services#review-offer">$990 app production review</a> gives you a written report and a fixed quote. You can also read how we take <a href="/lovable-developer-australia">Replit, Bolt and Lovable apps to production</a>. We're based in Brisbane, you deal with one local point of contact the whole way through, and you own your code and accounts from day one.</p>
+        <a class="back" href="/insights">← All insights</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap row">
+      <div class="sec-head" style="margin-bottom:0">
+        <p class="eyebrow">Let's talk</p>
+        <h2>Want a second pair of eyes?</h2>
+        <p>Tell us what you're working on and we'll give you an honest view.</p>
+      </div>
+      <a class="btn" href="/contact">Get in touch</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="about">
+      <a class="brand" href="/" aria-label="Brolgo home">
+      <svg class="b-mark" viewBox="28 3 58 87" aria-hidden="true">
+        <circle class="head" cx="36" cy="13" r="8.5"></circle>
+        <rect x="30" y="27" width="12" height="63" rx="6" fill="currentColor"></rect>
+        <circle cx="60" cy="66" r="18" fill="none" stroke="currentColor" stroke-width="12"></circle>
+      </svg><span>rolgo</span>
+      </a>
+      <p>Custom software for Australian businesses. We take vibe coded apps and MVPs to production, build software from scratch and help it scale.</p>
+    </div>
+    <div>
+      <p class="foot-h">Services</p>
+      <ul>
+        <li><a href="/lovable-developer-australia">Vibe coded apps to production</a></li>
+        <li><a href="/custom-software-brisbane">Custom software Brisbane</a></li>
+        <li><a href="/mvp-development-brisbane">MVP development Brisbane</a></li>
+        <li><a href="/services#automation">AI automation</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="foot-h">Company</p>
+      <ul>
+        <li><a href="/work">Our work</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/insights">Insights</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="https://www.linkedin.com/company/brolgo" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="legal">
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Brolgo</span>
+      <span><a href="mailto:info@brolgo.com.au">info@brolgo.com.au</a> · <a href="tel:+61492829450">0492 829 450</a> · Brisbane, Australia</span>
+    </div>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
