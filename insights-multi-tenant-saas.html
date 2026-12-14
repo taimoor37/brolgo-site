@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Multi tenant SaaS explained for founders | Brolgo</title>
+<meta name="description" content="Multi tenant SaaS explained in plain English: how it works, single vs multi tenant, keeping each customer&#x27;s data apart, and what to check before you scale.">
+<meta property="og:title" content="Multi tenant SaaS explained for founders | Brolgo">
+<meta property="og:description" content="Multi tenant SaaS explained in plain English: how it works, single vs multi tenant, keeping each customer&#x27;s data apart, and what to check before you scale.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://brolgo.com.au/insights-multi-tenant-saas">
+<meta property="og:url" content="https://brolgo.com.au/insights-multi-tenant-saas">
+<meta property="og:site_name" content="Brolgo">
+<meta property="og:locale" content="en_AU">
+<meta property="og:image" content="https://brolgo.com.au/og/insights-multi-tenant-saas.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Multi tenant SaaS explained for founders | Brolgo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Multi tenant SaaS explained for founders | Brolgo">
+<meta name="twitter:description" content="Multi tenant SaaS explained in plain English: how it works, single vs multi tenant, keeping each customer&#x27;s data apart, and what to check before you scale.">
+<meta name="twitter:image" content="https://brolgo.com.au/og/insights-multi-tenant-saas.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Multi tenant SaaS explained: a plain English guide for founders", "description": "Multi tenant SaaS explained in plain English: how it works, single vs multi tenant, keeping each customer's data apart, and what to check before you scale.", "url": "https://brolgo.com.au/insights-multi-tenant-saas", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "inLanguage": "en-AU", "author": {"@type": "Person", "name": "Taimoor Ahmed", "url": "https://brolgo.com.au/about"}, "publisher": {"@type": "Organization", "name": "Brolgo", "logo": {"@type": "ImageObject", "url": "https://brolgo.com.au/apple-touch-icon.png"}}, "mainEntityOfPage": "https://brolgo.com.au/insights-multi-tenant-saas", "image": "https://brolgo.com.au/og/insights-multi-tenant-saas.jpg"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an example of a multi tenant SaaS?", "acceptedAnswer": {"@type": "Answer", "text": "Most business software you already use is multi tenant. Accounting tools, project management apps and CRMs all serve thousands of businesses from one shared system. Each business logs in and only sees its own data, even though everyone is on the same software."}}, {"@type": "Question", "name": "Is multi tenant SaaS secure?", "acceptedAnswer": {"@type": "Answer", "text": "It can be very secure, but only if the rules that separate tenants are complete and tested. The risk isn't the shared design, it's a missing rule on one table or file bucket. That's why we test with two fake companies and try to read across before any launch."}}, {"@type": "Question", "name": "Can I add multi tenancy to an existing app?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in most cases. You add organisations, link users to them, add a tenant column to each table and write the rules that check it. It's easier the earlier you do it, because there's less existing data to sort into the right tenant."}}, {"@type": "Question", "name": "Do I need multi tenancy for my MVP?", "acceptedAnswer": {"@type": "Answer", "text": "If you plan to sell to more than one business, plan for it from the start, even if you only build the basics. Adding a tenant column on day one is cheap. Adding it after a year of real customer data is a much bigger job."}}]}</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Brolgo home">
+      <svg class="b-mark" viewBox="28 3 58 87" aria-hidden="true">
+        <circle class="head" cx="36" cy="13" r="8.5"></circle>
+        <rect x="30" y="27" width="12" height="63" rx="6" fill="currentColor"></rect>
+        <circle cx="60" cy="66" r="18" fill="none" stroke="currentColor" stroke-width="12"></circle>
+      </svg><span>rolgo</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="siteNav" aria-label="Main">
+      <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/work">Our work</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/insights" aria-current="page">Insights</a></li>
+          <li><a href="/contact">Contact</a></li>
+      </ul>
+      <a class="btn" href="/contact">Talk to us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Custom software and MVPs</p>
+      <h1>Multi tenant SaaS explained: a plain English guide for founders</h1>
+      <p class="meta">By Taimoor Ahmed · 7 min read</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <article class="article">
+<p>Multi tenant SaaS means one app serves many customer businesses at once, with each customer's data kept separate. Every customer (a "tenant") logs into the same software, but only ever sees their own team, their own records and their own settings. <strong>In short: one shared app and database, with strict rules that keep each customer's data walled off from everyone else's.</strong> It's how almost every modern SaaS product works, and it's the step most MVPs have to take before they can sell to more than a handful of businesses.</p>
+<p>We see this all the time. A founder builds a tool for one business, often in Lovable, Bolt or Replit, and it works. Then a second and third business want it, and suddenly the app has to handle many customers safely. Here's what that actually involves, in plain English.</p>
+<h2>What is multi tenant SaaS, in plain English?</h2>
+<p>Think of an apartment building. Everyone shares the same building, the same lifts and the same plumbing. But each apartment has its own front door and its own key, and you can't walk into your neighbour's place.</p>
+<p>A multi tenant app works the same way:</p>
+<ul>
+<li><strong>The building</strong> is your app, your server and your database. There's one of each.</li>
+<li><strong>Each apartment</strong> is a tenant: usually one customer business, with its own users, data and settings.</li>
+<li><strong>The locks</strong> are the rules in your code and database that make sure people only see data from their own tenant.</li>
+</ul>
+<p>The locks are the bit that matters. Shared everything is cheap and easy to run. But if a lock is missing, one customer can see another customer's data, and that's the kind of mistake that ends a SaaS business.</p>
+<h2>Single tenant vs multi tenant: which should you build?</h2>
+<p>The alternative is single tenant, where each customer gets their own copy of the app and their own database. Here's how the two compare for a founder.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Multi tenant</th><th>Single tenant</th></tr></thead>
+<tbody>
+<tr><td><strong>How it works</strong></td><td>One app and database shared by all customers</td><td>A separate copy for each customer</td></tr>
+<tr><td><strong>Running cost</strong></td><td>Low, and grows slowly as you add customers</td><td>Higher, and grows with every customer</td></tr>
+<tr><td><strong>Updates</strong></td><td>Ship once, everyone gets it</td><td>Roll out to every copy separately</td></tr>
+<tr><td><strong>Data separation</strong></td><td>Depends on your rules being right</td><td>Separate by design</td></tr>
+<tr><td><strong>Custom changes per customer</strong></td><td>Limited to settings</td><td>Possible, but gets messy fast</td></tr>
+<tr><td><strong>Best for</strong></td><td>Most startups and small business SaaS</td><td>A few large customers with strict security or contract needs</td></tr>
+</tbody>
+</table></div>
+<p><strong>For most founders, multi tenant is the right choice.</strong> It's cheaper to run, easier to update and it's what investors and buyers expect. Single tenant usually only makes sense if you're selling to a few big enterprise or government customers who insist on it. Some products mix the two later, keeping most customers shared and giving one large customer its own database. You don't need to plan for that on day one.</p>
+<h2>How multi tenant architecture keeps each customer's data separate</h2>
+<p>The most common setup for a new product is simple. Every table that holds customer data gets a column saying which tenant each row belongs to, often called <strong>tenant_id</strong> or organisation_id. Then every read and every write checks that column against the logged in user.</p>
+<p>If your app runs on Supabase, as most Lovable and Bolt apps do, this is done with row level security. Supabase's own guide to <a href="https://supabase.com/kb/faqs/database/multi-tenant-isolation" target="_blank" rel="noopener">isolating tenant data in a multi tenant app</a> recommends exactly this: a tenant column on every table, with policies that check it. The key detail is that the rules must cover writing data too, not just reading it, so nobody can sneak a record into another customer's account.</p>
+<p>Alongside the data rules, a multi tenant app usually needs:</p>
+<ul>
+<li><strong>Team accounts.</strong> A way to create an organisation and invite people into it.</li>
+<li><strong>Roles.</strong> Owner, admin and member at least, so not everyone can delete things or see billing.</li>
+<li><strong>Billing per tenant.</strong> The subscription belongs to the business, not to one person's login.</li>
+<li><strong>Per tenant settings.</strong> Logo, time zone, notification preferences and so on.</li>
+</ul>
+<h2>The mistake we see most in vibe coded apps</h2>
+<p>AI builders are good at making an app for one person. Ask for "team accounts" and you'll often get something that looks right on screen. The invite works, the team page shows the right names. But underneath, the database rules only check <strong>who you are</strong>, not <strong>which business you belong to</strong>.</p>
+<p>So the app looks multi tenant, but any logged in user could pull another company's records with a small change to a request. Nobody notices in testing because the founder only ever tests with one company.</p>
+<p>Other things we check first when a founder wants to turn their MVP into a proper SaaS:</p>
+<ol>
+<li><strong>Is the tenant column on every table?</strong> It's common to find it on the main tables but missing from things like comments, files or logs.</li>
+<li><strong>Is row level security switched on everywhere?</strong> Supabase's <a href="https://supabase.com/docs/guides/database/postgres/row-level-security" target="_blank" rel="noopener">row level security docs</a> say to enable it on every table in an exposed schema, because a table without it can be read and written by anyone with access.</li>
+<li><strong>Are uploaded files separated too?</strong> Storage often gets forgotten. Invoices and photos from one customer shouldn't be reachable by another.</li>
+<li><strong>Do server functions and background jobs respect tenants?</strong> These often run with full access and skip the rules entirely.</li>
+<li><strong>Can one person belong to two businesses?</strong> Accountants, contractors and consultants often do. If the app assumes one company per login, fixing it later is painful.</li>
+</ol>
+<p>Our <a href="/insights-lovable-app-security">Lovable app security checklist</a> and <a href="/insights-replit-app-security">Replit app security checklist</a> go deeper on the database rules side.</p>
+<div class="cta-box"><p>Not sure if your app keeps each customer's data properly separate? Get a free app health check: a short recorded video showing the top risks in your app, including any gaps between tenants.</p><p><a class="btn" href="/contact?service=healthcheck">Get your free health check</a></p></div>
+<h2>How to turn an MVP into a multi tenant SaaS</h2>
+<p>If your app was built for one business and you now want to sell it to many, this is the order we usually follow:</p>
+<ol>
+<li><strong>Decide what a tenant is.</strong> Usually a business or organisation. Write it down, because every later decision depends on it.</li>
+<li><strong>Add an organisations table and memberships.</strong> This links users to businesses, with a role for each.</li>
+<li><strong>Add the tenant column to every customer data table</strong> and fill it in for the data you already have.</li>
+<li><strong>Write and test the database rules.</strong> Test with two fake companies and try to read across. If you can, it's not done.</li>
+<li><strong>Lock down file storage and server functions</strong> the same way.</li>
+<li><strong>Move billing to the organisation</strong>, so the business pays, not one person.</li>
+<li><strong>Add invites and role management</strong> last, once the walls underneath are solid.</li>
+</ol>
+<p>For a small app this is often a few weeks of focused work rather than a rebuild. If the product has changed shape a lot since the MVP, it's worth reading <a href="/insights-rebuild-or-refactor-mvp">rebuild or refactor your MVP</a> before you start. And if you're wondering what this kind of work costs, our guide to <a href="/insights-app-development-cost-australia">app development cost in Australia</a> has current price ranges.</p>
+<h2>Common questions</h2>
+<div class="faq">
+<h3>What is an example of a multi tenant SaaS?</h3>
+<p>Most business software you already use is multi tenant. Accounting tools, project management apps and CRMs all serve thousands of businesses from one shared system. Each business logs in and only sees its own data, even though everyone is on the same software.</p>
+<h3>Is multi tenant SaaS secure?</h3>
+<p>It can be very secure, but only if the rules that separate tenants are complete and tested. The risk isn't the shared design, it's a missing rule on one table or file bucket. That's why we test with two fake companies and try to read across before any launch.</p>
+<h3>Can I add multi tenancy to an existing app?</h3>
+<p>Yes, in most cases. You add organisations, link users to them, add a tenant column to each table and write the rules that check it. It's easier the earlier you do it, because there's less existing data to sort into the right tenant.</p>
+<h3>Do I need multi tenancy for my MVP?</h3>
+<p>If you plan to sell to more than one business, plan for it from the start, even if you only build the basics. Adding a tenant column on day one is cheap. Adding it after a year of real customer data is a much bigger job.</p>
+</div>
+<h2>Your next step</h2>
+<p>If your app is about to go from one customer to many, start by checking the walls are actually there. Our <a href="/contact?service=healthcheck">free app health check</a> is a short video of the top risks in your app, and the <a href="/services#review-offer">$990 app production review</a> goes deeper with a full written report and a fixed quote. You can also read how we help with <a href="/mvp-development-brisbane">MVP development and scaling</a>. We're based in Brisbane, you deal with one local point of contact the whole way through, and you own your code and accounts from day one.</p>
+        <a class="back" href="/insights">← All insights</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap row">
+      <div class="sec-head" style="margin-bottom:0">
+        <p class="eyebrow">Let's talk</p>
+        <h2>Want a second pair of eyes?</h2>
+        <p>Tell us what you're working on and we'll give you an honest view.</p>
+      </div>
+      <a class="btn" href="/contact">Get in touch</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="about">
+      <a class="brand" href="/" aria-label="Brolgo home">
+      <svg class="b-mark" viewBox="28 3 58 87" aria-hidden="true">
+        <circle class="head" cx="36" cy="13" r="8.5"></circle>
+        <rect x="30" y="27" width="12" height="63" rx="6" fill="currentColor"></rect>
+        <circle cx="60" cy="66" r="18" fill="none" stroke="currentColor" stroke-width="12"></circle>
+      </svg><span>rolgo</span>
+      </a>
+      <p>Custom software for Australian businesses. We take vibe coded apps and MVPs to production, build software from scratch and help it scale.</p>
+    </div>
+    <div>
+      <p class="foot-h">Services</p>
+      <ul>
+        <li><a href="/lovable-developer-australia">Vibe coded apps to production</a></li>
+        <li><a href="/custom-software-brisbane">Custom software Brisbane</a></li>
+        <li><a href="/mvp-development-brisbane">MVP development Brisbane</a></li>
+        <li><a href="/services#automation">AI automation</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="foot-h">Company</p>
+      <ul>
+        <li><a href="/work">Our work</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/insights">Insights</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="https://www.linkedin.com/company/brolgo" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="legal">
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Brolgo</span>
+      <span><a href="mailto:info@brolgo.com.au">info@brolgo.com.au</a> · <a href="tel:+61492829450">0492 829 450</a> · Brisbane, Australia</span>
+    </div>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
