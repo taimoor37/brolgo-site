@@ -1,0 +1,171 @@
+"""Illustrated scene pictures for Insights articles (flat style, Brolgo colours).
+
+Usage: python3 tools/scenes.py /tmp/node_modules img [scene ...]
+Add a new scene as a function returning SVG markup (720 x 480) and list it in SCENES.
+Reuse person(), plant(), table(), paper() and the icons so every article looks the same.
+"""
+import sys, base64, io
+K, R, BG, SAND, LINE, TAN, W, GREY = '#141414', '#DB001B', '#FBFAF6', '#EFE9DB', '#DDD8CC', '#CDBFA3', '#FFFFFF', '#4A4844'
+SKIN = {'a': '#E8B48F', 'b': '#8D5A3B', 'c': '#C98A5E', 'd': '#F2C9A8'}
+
+
+def person(x, y, s=1, skin='a', shirt=R, pants=K, hair='short', hc=K, la=((-40, -135), (-36, -92)), ra=((40, -135), (36, -92)), look=0, mood='smile', legs=True, front=''):
+    """Standing figure, feet at (x, y). la and ra are (elbow, hand) points for each arm."""
+    sk = SKIN[skin]
+    arm = lambda sx, a: (f'<path d="M{sx} -160Q{a[0][0]} {a[0][1]} {a[1][0]} {a[1][1]}" stroke="{shirt}" stroke-width="19" fill="none" stroke-linecap="round"/>'
+                         f'<circle cx="{a[1][0]}" cy="{a[1][1]}" r="9.500" fill="{sk}"/>')
+    o = f'<g transform="translate({x} {y}) scale({s})">'
+    if legs:
+        o += f'<ellipse cx="0" cy="2" rx="46" ry="7" fill="{K}" opacity=".10"/>'
+        o += f'<path d="M-13 -92V-8M13 -92V-8" stroke="{pants}" stroke-width="23" fill="none"/>'
+        o += f'<path d="M-29 0q0 -13 13 -13h14v13zM2 0v-13h14q13 0 13 13z" fill="{GREY if pants == K else K}"/>'
+    back = {'long': f'<path d="M-29 -224q0 -34 29 -34t29 34v50h-58z" fill="{hc}"/>', 'bun': f'<circle cx="0" cy="-258" r="13" fill="{hc}"/>'}
+    o += back.get(hair, '')
+    o += f'<path d="M-8 -200h16v24h-16z" fill="{sk}"/><path d="M-8 -190q8 9 16 2v6h-16z" fill="{K}" opacity=".13"/>'
+    o += f'<path d="M-33 -152q0 -24 22 -26q11 10 22 0q22 2 22 26l-5 66h-56z" fill="{shirt}"/>'
+    o += f'<path d="M-24 -222q0 -26 24 -26t24 26v7q0 23 -24 23t-24 -23z" fill="{sk}"/>'
+    if hair == 'beard':
+        o += f'<path d="M-24 -216q5 8 12 4q12 -5 24 0q7 4 12 -4q1 29 -24 29t-24 -29z" fill="{hc}"/>'
+    if hair in ('short', 'beard'):
+        o += f'<path d="M-26 -219q-4 -35 26 -36q31 1 26 36q-5 -2 -6 -13q-18 4 -30 -5q-9 5 -10 13q-1 5 -6 5z" fill="{hc}"/>'
+    else:
+        o += f'<path d="M-26 -216q-4 -38 26 -38q30 0 26 38q-6 -4 -9 -17q-19 2 -27 -8q-5 13 -11 14q-2 8 -5 11z" fill="{hc}"/>'
+    o += f'<circle cx="{-8 + look}" cy="-217" r="2.700" fill="{K}"/><circle cx="{8 + look}" cy="-217" r="2.700" fill="{K}"/>'
+    m = {'smile': 'M-6 -206q6 6 12 0', 'worry': 'M-5 -203q5 -5 10 0', 'flat': 'M-5 -204h10'}[mood]
+    o += f'<path transform="translate({look} 0)" d="{m}" stroke="{W if hair == "beard" else K}" stroke-width="2.400" fill="none" stroke-linecap="round"/>'
+    return o + front + arm(-25, la) + arm(25, ra) + '</g>'
+
+
+def plant(x, y, s=1):
+    return f'<g transform="translate({x} {y}) scale({s})"><path d="M0 -40q-34 -22 -30 -66q30 14 30 66zM0 -40q34 -18 36 -56q-34 8 -36 56zM0 -38q-6 -50 4 -88q18 40 -4 88z" fill="{K}"/><path d="M-22 -44h44l-6 44h-32z" fill="{R}"/></g>'
+
+
+def table(x, y, w, h=96):
+    return f'<path d="M{x+26} {y}v{h}M{x+w-26} {y}v{h}" stroke="{K}" stroke-width="9"/><rect x="{x}" y="{y-7}" width="{w}" height="14" rx="7" fill="{K}"/>'
+
+
+def paper(x, y, w, h, rot=0, lines=4, extra=''):
+    l = ''.join(f'<path d="M{12} {20+i*15}H{w-12-(18 if i%2 else 0)}" stroke="{TAN}" stroke-width="5" stroke-linecap="round"/>' for i in range(lines))
+    return f'<g transform="translate({x} {y}) rotate({rot})"><rect width="{w}" height="{h}" rx="5" fill="{W}" stroke="{LINE}" stroke-width="2"/>{l}{extra}</g>'
+
+
+def ic(d, x, y, s=1, c=R, w=3):
+    return f'<path transform="translate({x} {y}) scale({s})" d="{d}" stroke="{c}" stroke-width="{w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+
+
+TICK, CROSS = 'M-11 1L-3 9L12 -8', 'M-9 -9L9 9M9 -9L-9 9'
+CARD = 'M-15 -10H15V10H-15ZM-15 -4H15M-9 4H-3'
+MAIL = 'M-15 -10H15V10H-15ZM-15 -9L0 3L15 -9'
+CHART = 'M-14 12H14M-9 12V2M0 12V-10M9 12V-4'
+CHAT = 'M-14 -10H14V6H-2L-9 13V6H-14Z'
+BACK = 'M-10 -3A11 11 0 1 1 -8 8M-11 -12V-3H-2'
+BILL = 'M-10 -14H10V14L5 10L0 14L-5 10L-10 14ZM-4 -6H4M-4 1H4'
+CALC = 'M-11 -14H11V14H-11ZM-6 -8H6M-5 0H-4M4 0H5M-5 7H-4M4 7H5'
+txt = lambda x, y, t, s=24, c=K, a='middle', wt=700: f'<text x="{x}" y="{y}" font-size="{s}" font-weight="{wt}" fill="{c}" text-anchor="{a}">{t}</text>'
+floor = lambda y=420: f'<rect y="{y}" width="720" height="{480-y}" fill="{SAND}"/>'
+window = lambda x, y: f'<rect x="{x}" y="{y}" width="112" height="126" rx="8" fill="{SAND}" stroke="{LINE}" stroke-width="5"/><path d="M{x+56} {y}v126M{x} {y+63}h112" stroke="{LINE}" stroke-width="5"/>'
+
+
+def bill():
+    o = floor() + window(60, 60)
+    o += f'<circle cx="360" cy="112" r="52" fill="{W}" stroke="{K}" stroke-width="8"/><path d="M360 80V112L384 126" stroke="{R}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+    o += plant(650, 420, 1.15)
+    o += person(170, 432, 1.12, 'c', TAN, K, 'long', '#3A241A', la=((-46, -130), (-40, -90)), ra=((48, -148), (78, -118)), look=5, mood='worry')
+    o += person(550, 432, 1.12, 'd', K, GREY, 'short', '#6B3F22', la=((-48, -148), (-78, -118)), ra=((46, -130), (40, -90)), look=-5, mood='worry')
+    o += table(236, 322, 250, 98)
+    # the long bill runs over the table and along the floor
+    o += f'<path d="M318 226q42 -16 84 0V316H318z" fill="{W}" stroke="{LINE}" stroke-width="2"/><path d="M318 313h84v96q0 22 26 22h148q14 0 14 12v10q0 12 -14 12H392q-74 0 -74 -60z" fill="{W}" stroke="{LINE}" stroke-width="2"/>'
+    o += txt(360, 262, 'Bill', 27, R) + ''.join(f'<path d="M334 {y}h{w}M378 {y}h10" stroke="{TAN}" stroke-width="5" stroke-linecap="round"/>' for y, w in [(282, 30), (299, 22), (342, 30), (361, 20), (380, 32), (399, 24)])
+    o += ''.join(f'<path d="M{x} 440v12" stroke="{TAN}" stroke-width="5" stroke-linecap="round"/>' for x in range(436, 570, 22))
+    return o
+
+
+def steps():
+    o = floor(430)
+    for x, y, f in [(60, 350, K), (230, 280, K)]:
+        o += f'<rect x="{x}" y="{y}" width="170" height="{430-y}" fill="{f}"/>'
+    o += f'<rect x="60" y="350" width="170" height="10" fill="{R}"/><rect x="230" y="280" width="170" height="10" fill="{R}"/>'
+    for x, y in [(400, 210), (570, 140)]:
+        o += f'<path d="M{x} 430V{y}H{x+(170 if x<500 else 160)}" fill="none" stroke="{TAN}" stroke-width="5" stroke-dasharray="4 13" stroke-linecap="round"/>'
+    o += txt(145, 405, '1', 36, W) + txt(315, 365, '2', 36, W) + txt(485, 325, '3', 36, TAN) + txt(650, 290, '4', 36, TAN)
+    o += f'<path d="M96 350V262" stroke="{K}" stroke-width="6" stroke-linecap="round"/><path d="M99 264h52l-12 17l12 17H99z" fill="{R}"/>' + ic(TICK, 121, 281, .85, W, 4)
+    o += person(305, 280, .84, 'b', R, GREY, 'bun', K, la=((-48, -128), (-30, -100)), ra=((62, -168), (60, -222)), look=6)
+    o += f'<path d="M505 196q0 -34 -27 -34" stroke="none" fill="none"/>' + ''.join(f'<circle cx="{x}" cy="{y}" r="4" fill="{R}"/>' for x, y in [(404, 168), (426, 152), (450, 143), (475, 143)]) + ic('M-9 -10L2 0L-9 10', 498, 147, 1, R, 5)
+    o += f'<circle cx="120" cy="110" r="38" fill="{SAND}"/>'
+    return o
+
+
+def iceberg():
+    o = f'<rect y="178" width="720" height="302" fill="{SAND}"/>'
+    o += f'<path d="M392 178L424 108L462 78L498 112L536 178z" fill="{W}" stroke="{LINE}" stroke-width="3"/>'
+    o += f'<path d="M314 178H622L664 262L640 392L516 458L370 420L288 290z" fill="{K}"/><path d="M314 178H622L664 262L566 232L470 258L376 228L288 290z" fill="#2A2927"/>'
+    o += f'<path d="M0 178H720" stroke="{TAN}" stroke-width="5"/>'
+    o += ''.join(f'<path d="M{x} {y}q10 -8 20 0t20 0" stroke="{TAN}" stroke-width="4" fill="none" stroke-linecap="round"/>' for x, y in [(60, 250), (190, 320), (90, 400), (680, 430), (238, 224)])
+    o += ic(CARD, 464, 144, 1.35, R, 2.8)
+    for d, x, y, t in [(BACK, 394, 296, 'Refunds'), (BILL, 560, 296, 'Receipts'), (CROSS, 452, 378, 'Failed cards'), (CALC, 588, 378, 'Xero')]:
+        o += ic(d, x, y - 14, 1.05, R, 3.2) + txt(x, y + 24, t, 22, W, wt=600)
+    o += f'<g>{person(150, 226, .62, "a", R, K, "short", "#6B3F22", la=((-44, -140), (-30, -106)), ra=((50, -158), (86, -176)), look=7, legs=False)}<path d="M64 162H240q-10 42 -44 42H104q-32 0 -40 -42z" fill="{K}"/><path d="M60 162H244" stroke="{R}" stroke-width="8" stroke-linecap="round"/></g>'
+    return o
+
+
+def dataout():
+    o = floor(400) + f'<circle cx="214" cy="200" r="150" fill="{SAND}"/>'
+    o += person(84, 432, 1.02, 'c', R, K, 'bun', '#3A241A', la=((-44, -130), (-38, -92)), ra=((48, -150), (84, -168)), look=6)
+    o += f'<rect x="166" y="92" width="168" height="340" rx="26" fill="{K}"/><rect x="178" y="108" width="144" height="306" rx="14" fill="{W}"/><rect x="224" y="98" width="52" height="5" rx="2" fill="{GREY}"/>'
+    o += f'<circle cx="250" cy="168" r="26" fill="{SAND}"/><circle cx="250" cy="161" r="9" fill="{TAN}"/><path d="M232 186q0 -15 18 -15t18 15q-18 12 -36 0z" fill="{TAN}"/>'
+    o += ''.join(f'<rect x="196" y="{y}" width="108" height="26" rx="7" fill="{SAND}"/><path d="M208 {y+13}h{w}" stroke="{TAN}" stroke-width="6" stroke-linecap="round"/>' for y, w in [(214, 60), (250, 76), (286, 48)]) + f'<rect x="196" y="330" width="108" height="34" rx="17" fill="{R}"/>' + txt(250, 354, 'Join', 22, W)
+    o += f'<circle cx="168" cy="262" r="10" fill="{SKIN["c"]}"/>'
+    for i, (y, d, x) in enumerate([(98, CARD, 560), (196, MAIL, 610), (294, CHART, 610), (392, CHAT, 560)]):
+        o += f'<path d="M346 {190+i*36}Q440 {y+(-14 if i<2 else 14)} {x-58} {y}" stroke="{R}" stroke-width="4" fill="none" stroke-dasharray="1 12" stroke-linecap="round"/>'
+        o += f'<path d="M{x-42} {y-22}L{x} {y-52}L{x+42} {y-22}z" fill="{R}"/><rect x="{x-36}" y="{y-24}" width="72" height="62" fill="{W}" stroke="{LINE}" stroke-width="2"/>' + ic(d, x, y + 8, 1.1, K, 3)
+    for x, y, r in [(424, 146, -14), (482, 208, 4), (430, 292, 10)]:
+        o += f'<g transform="translate({x} {y}) rotate({r})"><rect x="-21" y="-14" width="42" height="28" rx="4" fill="{W}" stroke="{K}" stroke-width="3"/><path d="M-20 -12L0 4L20 -12" stroke="{K}" stroke-width="3" fill="none"/></g>'
+    return o
+
+
+def machine():
+    o = floor(400)
+    o += person(64, 432, .98, 'b', GREY, K, 'beard', K, look=4)
+    o += person(166, 438, 1.02, 'd', R, K, 'long', '#6B3F22', la=((-44, -130), (-38, -92)), ra=((46, -150), (80, -146)), look=6, mood='flat')
+    o += paper(232, 262, 44, 54, 8, 3)
+    o += f'<path d="M372 118V82" stroke="{K}" stroke-width="7"/><circle cx="372" cy="74" r="13" fill="{R}"/>'
+    o += f'<rect x="284" y="118" width="176" height="300" rx="22" fill="{K}"/><rect x="306" y="142" width="132" height="92" rx="12" fill="{BG}"/><circle cx="346" cy="182" r="10" fill="{K}"/><circle cx="398" cy="182" r="10" fill="{K}"/><path d="M350 212h44" stroke="{K}" stroke-width="6" stroke-linecap="round"/>'
+    o += f'<rect x="276" y="268" width="66" height="12" rx="6" fill="{R}"/><path d="M330 340a42 42 0 0 1 84 0" stroke="{GREY}" stroke-width="13" fill="none"/><path d="M372 340L394 312" stroke="{R}" stroke-width="7" stroke-linecap="round"/><circle cx="372" cy="340" r="8" fill="{W}"/><path d="M320 382h104" stroke="{GREY}" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 17"/>'
+    for x, c, d, t in [(500, W, TICK, 'Yes'), (610, R, CROSS, 'No')]:
+        o += f'<rect x="{x}" y="196" width="88" height="222" rx="6" fill="{c}" stroke="{K}" stroke-width="6"/><circle cx="{x+72}" cy="318" r="6" fill="{K}"/>' + ic(d, x + 44, 256, 1.7, R if c == W else W, 4) + txt(x + 44, 174, t, 28)
+    return o
+
+
+def cupboard():
+    o = floor(400) + f'<rect x="60" y="40" width="250" height="112" rx="6" fill="{W}" stroke="{K}" stroke-width="8"/>' + txt(185, 84, 'Our policy', 22, GREY, wt=600) + txt(185, 122, 'We delete it all', 26, R)
+    o += person(222, 432, .93, 'a', K, GREY, 'short', '#6B3F22', la=((-52, -170), (-60, -222)), ra=((48, -140), (34, -100)), look=-4)
+    o += plant(82, 428, 1)
+    o += f'<rect x="404" y="112" width="226" height="310" rx="8" fill="{R}"/><rect x="420" y="128" width="194" height="278" fill="#A30014"/>'
+    for y in (214, 306): o += f'<rect x="420" y="{y}" width="194" height="9" fill="{R}"/>'
+    cols = [W, TAN, K, W, SAND, TAN, W, K]
+    for r, y in enumerate((214, 306, 406)):
+        x = 424
+        for i in range(8):
+            w = [22, 18, 25, 20, 26, 19, 24, 22][(i + r * 3) % 8]; h = [66, 58, 70, 62, 72, 56, 68, 60][(i * 3 + r) % 8]
+            o += f'<rect x="{x}" y="{y-h}" width="{w}" height="{h}" rx="2" fill="{cols[(i+r*3)%8]}"/>'; x += w + 1
+    o += f'<path d="M404 116L352 96V442L404 420z" fill="{K}"/><path d="M630 116L682 96V442L630 420z" fill="{K}"/><circle cx="364" cy="268" r="5" fill="{W}"/><circle cx="670" cy="268" r="5" fill="{W}"/>'
+    o += paper(430, 428, 52, 40, -8, 2) + paper(512, 420, 56, 42, 12, 2) + paper(590, 440, 46, 30, -14, 1) + paper(492, 72, 50, 40, -5, 2) + paper(540, 70, 56, 42, 4, 2)
+    return o
+
+
+SCENES = {'who-pays-long-software-bill': bill, 'build-software-in-stages': steps, 'hidden-work-in-software-scope': iceberg,
+          'where-app-data-goes': dataout, 'automated-decision-yes-or-no': machine, 'privacy-policy-not-matching-app': cupboard}
+
+if __name__ == '__main__':
+    from playwright.sync_api import sync_playwright
+    from PIL import Image
+    mods, out, only = sys.argv[1], sys.argv[2], sys.argv[3:]
+    b64 = lambda w: base64.b64encode(open(f'{mods}/@fontsource/montserrat/files/montserrat-latin-{w}-normal.woff2', 'rb').read()).decode()
+    css = ''.join('@font-face{font-family:M;font-weight:%d;src:url(data:font/woff2;base64,%s)}' % (w, b64(w)) for w in (600, 700))
+    with sync_playwright() as p:
+        b = p.chromium.launch(); pg = b.new_page(viewport={'width': 720, 'height': 480}, device_scale_factor=2)
+        for n, f in SCENES.items():
+            if only and n not in only: continue
+            pg.set_content(f'<meta charset="utf-8"><style>{css}body{{margin:0}}svg{{display:block;background:{BG};font-family:M}}</style><svg width="720" height="480" viewBox="0 0 720 480">{f()}</svg>')
+            pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(150)
+            Image.open(io.BytesIO(pg.screenshot())).convert('RGB').save(f'{out}/{n}.webp', quality=88); print(n)

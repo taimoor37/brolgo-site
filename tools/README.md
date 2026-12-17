@@ -9,3 +9,11 @@ python3 /path/to/brolgo-site/tools/make_og.py /tmp/node_modules /path/to/brolgo-
 ```
 
 `slug` is the page file name without `.html`. Wrap words in `<em>` to colour them red. Needs Python Playwright and Pillow.
+
+# Illustrated scenes for articles
+
+`tools/scenes.py` draws the pictures inside Insights articles (flat scenes with people, 1440x960). Add a scene function, list it in `SCENES`, then run it with the scene name.
+
+```
+python3 tools/scenes.py /tmp/node_modules img scene-name
+```
