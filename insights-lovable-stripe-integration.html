@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lovable Stripe Integration: 9 Checks to Go Live | Brolgo</title>
+<meta name="description" content="Lovable Stripe integration done right: 9 checks for webhooks, failed cards, refunds and live mode, plus Australian rules. Test yours before launch day.">
+<meta property="og:title" content="Lovable Stripe Integration: 9 Checks to Go Live | Brolgo">
+<meta property="og:description" content="Lovable Stripe integration done right: 9 checks for webhooks, failed cards, refunds and live mode, plus Australian rules. Test yours before launch day.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://brolgo.com.au/insights-lovable-stripe-integration">
+<meta property="og:url" content="https://brolgo.com.au/insights-lovable-stripe-integration">
+<meta property="og:site_name" content="Brolgo">
+<meta property="og:locale" content="en_AU">
+<meta property="og:image" content="https://brolgo.com.au/og/insights-lovable-stripe-integration.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lovable Stripe Integration: 9 Checks to Go Live | Brolgo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lovable Stripe Integration: 9 Checks to Go Live | Brolgo">
+<meta name="twitter:description" content="Lovable Stripe integration done right: 9 checks for webhooks, failed cards, refunds and live mode, plus Australian rules. Test yours before launch day.">
+<meta name="twitter:image" content="https://brolgo.com.au/og/insights-lovable-stripe-integration.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Lovable Stripe integration: 9 checks before you take real payments", "description": "Lovable Stripe integration done right: 9 checks for webhooks, failed cards, refunds and live mode, plus Australian rules. Test yours before launch day.", "url": "https://brolgo.com.au/insights-lovable-stripe-integration", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "inLanguage": "en-AU", "author": {"@type": "Person", "name": "Taimoor Ahmed", "url": "https://brolgo.com.au/about"}, "publisher": {"@type": "Organization", "name": "Brolgo", "logo": {"@type": "ImageObject", "url": "https://brolgo.com.au/apple-touch-icon.png"}}, "mainEntityOfPage": "https://brolgo.com.au/insights-lovable-stripe-integration", "image": "https://brolgo.com.au/og/insights-lovable-stripe-integration.jpg"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Lovable set up Stripe webhooks for me?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on which option you use. Built in payments set them up for you. If you connect your own Stripe account, webhooks aren't used by default. You ask Lovable to write the code, then add the webhook in your Stripe dashboard yourself."}}, {"@type": "Question", "name": "Is it safe to take payments in a Lovable app?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if it's set up properly. With Stripe's checkout, card details are entered with Stripe and not stored in your app. The risk is usually in your own app: exposed keys, prices set in the browser, or users who can change their own plan."}}, {"@type": "Question", "name": "Do these checks apply to Bolt and Replit apps?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Bolt's Stripe integration registers the webhook and checks signatures for you, but you still need to test refunds, failed cards and access. In Replit, check each one yourself. Our Replit and Bolt security checklist covers keys and logins."}}, {"@type": "Question", "name": "Do I need a developer to add Stripe to my app?", "acceptedAnswer": {"@type": "Answer", "text": "Not for a simple test or a first few sales. Get one to check it when you have subscriptions, several plans, or customers who rely on your app every day. A short review costs a lot less than refunding people and winning back their trust."}}]}</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Brolgo home">
+      <svg class="logo" viewBox="521.80 458.25 229.13 83.43" aria-hidden="true">
+        <path fill="currentColor" d="M682.75 517.04C681.25 517.57 679.61 517.69 678.74 517.86C672.88 517.66 669.05 515.54 666.24 510.71C664.79 508.22 664.50 505.19 665.56 502.51C669.38 492.89 681.16 491.17 687.58 497.49C694.02 503.85 691.47 513.94 682.75 517.04ZM692.70 490.57C691.39 489.76 690.40 489.07 689.35 488.51C682.48 484.83 675.41 484.51 668.36 487.81C655.26 493.94 652.41 510.17 662.62 520.00C669.44 526.58 680.75 527.94 689.14 523.19C690.30 522.54 690.80 522.17 692.07 521.37L692.09 532.95L665.11 532.95L665.11 541.68L692.20 541.68C696.98 541.68 701.52 537.70 701.52 532.92L701.52 485.96L692.70 485.96L692.70 490.57ZM549.54 517.05C548.08 517.54 546.51 517.71 545.00 518.03C540.85 517.80 537.31 516.44 534.66 513.23C530.67 508.40 530.96 501.94 535.50 497.59C539.33 493.91 543.95 492.80 549.04 494.46C553.84 496.03 556.96 499.24 557.77 504.42C558.61 509.70 555.10 515.17 549.54 517.05ZM538.11 486.72C536.04 487.43 534.07 488.49 531.83 489.49L531.82 473.46L522.96 473.46C522.96 483.13 522.96 496.82 523.01 506.49C523.04 510.29 524.30 513.76 526.48 516.84C534.14 527.66 550.70 529.24 560.34 520.09C568.30 512.55 568.90 501.11 561.78 493.05C556.06 486.57 546.28 483.91 538.11 486.72ZM630.72 508.31C629.51 513.91 623.97 517.97 616.69 517.83C612.36 517.52 608.13 515.32 605.98 510.24C604.06 505.74 605.09 501.57 608.28 497.94C611.76 493.99 617.94 492.68 623.04 494.74C628.78 497.06 631.94 502.64 630.72 508.31ZM618.04 485.54C616.70 485.68 615.34 485.75 614.02 485.99C612.69 486.23 611.37 486.56 610.10 487.01C596.04 491.94 591.78 508.79 601.89 519.42C610.09 528.04 625.14 528.27 633.60 519.90C637.98 515.56 640.32 510.30 639.59 504.15C638.29 493.20 629.37 485.70 618.04 485.54ZM728.89 517.82C728.22 517.89 727.54 517.91 727.28 517.93C719.47 517.87 713.87 512.36 714.13 505.30C714.26 501.81 715.88 499.01 718.56 496.89C722.58 493.71 727.09 492.92 731.89 494.81C736.39 496.59 739.17 499.89 739.79 504.77C740.59 511.05 735.55 517.04 728.89 517.82ZM746.78 497.79C742.85 489.65 735.82 486.08 727.01 485.69C723.48 485.67 720.18 486.52 717.02 487.96C706.03 492.95 702.06 506.40 708.58 516.54C715.19 526.80 730.32 529.30 740.44 521.80C748.19 516.06 750.93 506.40 746.78 497.79ZM643.67 473.66H652.52V525.59H643.67ZZM570.81 494.04C570.73 494.54 570.69 495.05 570.69 495.58L570.69 525.58L579.54 525.58L579.53 494.59L596.12 494.59L596.13 485.73L580.54 485.73C575.63 485.73 571.55 489.33 570.81 494.04Z"/>
+        <path class="head" d="M527.67 469.99C530.91 469.99 533.53 467.36 533.53 464.12C533.53 460.88 530.91 458.25 527.67 458.25C524.43 458.25 521.80 460.88 521.80 464.12C521.80 467.36 524.43 469.99 527.67 469.99Z"/>
+      </svg>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="siteNav" aria-label="Main">
+      <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/work">Our work</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/insights" aria-current="page">Insights</a></li>
+          <li><a href="/contact">Contact</a></li>
+      </ul>
+      <a class="btn" href="/contact">Talk to us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Vibe coded apps</p>
+      <h1>Lovable Stripe integration: 9 checks before you take real payments</h1>
+      <p class="meta">By Taimoor Ahmed · 7 min read</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <article class="article">
+<p>Getting a checkout page to appear is the easy part. Knowing who paid, who didn't and who should have access is where it goes wrong. <strong>A Lovable Stripe integration is ready for real customers when your app learns about payments from Stripe itself, not from the thank you page, runs on live keys and live prices, and has passed one real purchase on the published app.</strong></p>
+<p>Below are the nine checks to do first, why payments break after launch, and two Australian rules that your AI tool won't mention.</p>
+<figure><img src="img/lovable-stripe-paid-but-locked-out.webp" alt="Illustration of a woman holding a paid receipt in front of a red door with a large padlock on it" width="1440" height="960"><figcaption>The worst payment bug: the money arrives and the customer is still locked out.</figcaption></figure>
+<h2>How Lovable Stripe integration works: two options</h2>
+<p>Lovable gives you two ways to take payments, and a project can only use one of them. Check which one you have, because the weak spots are different.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Built in payments</th><th>Your own Stripe account</th></tr></thead>
+<tbody>
+<tr><td>Lovable plan</td><td>Pro or higher</td><td>Works on the free plan</td></tr>
+<tr><td>Best suited to</td><td>Digital products and subscriptions</td><td>Services, physical goods, or a Stripe account you already run</td></tr>
+<tr><td>Webhooks</td><td>Set up for you</td><td>Not used unless you ask for them</td></tr>
+<tr><td>Testing</td><td>The preview only takes test cards</td><td>The key you paste decides. With a live key, even the preview takes real money</td></tr>
+<tr><td>Tax and disputes</td><td>Often handled by the payment provider, so check your setup</td><td>Yours to look after in Stripe</td></tr>
+</tbody>
+</table></div>
+<p>A <strong>webhook</strong> is a message Stripe sends to your app when something happens, like a payment, a refund or a failed card. <a href="https://docs.lovable.dev/integrations/stripe" target="_blank" rel="noopener">Lovable's own Stripe guide</a> says the own account option doesn't use webhooks by default. That's fine for a simple start. It's not enough once your app needs to react when nobody is looking at the screen.</p>
+<figure><img src="img/stripe-webhook-message-delivery.webp" alt="Illustration of a postie putting a letter into a red letterbox outside a small house, with one letter dropped on the path" width="1440" height="960" loading="lazy"><figcaption>A webhook is like mail from Stripe. Someone has to make sure it arrives and gets read.</figcaption></figure>
+<h2>9 checks before you take Stripe payments in a vibe coded app</h2>
+<ol>
+<li><strong>Your secret key stays on the server.</strong> Enter it in Lovable's Stripe form, never in the chat and never in the code. If it has ever been pasted somewhere public, replace it in Stripe.</li>
+<li><strong>The server sets the price.</strong> The browser should only say which plan was picked. If it sends the dollar amount, a curious customer can change $99 to $1.</li>
+<li><strong>Webhooks are switched on and checked.</strong> Your app should confirm each message really came from Stripe by checking its signature. Otherwise anyone who finds the address can send a fake "paid" message.</li>
+<li><strong>Stripe's message unlocks access, not the thank you page.</strong> People close the tab, lose signal or bookmark that page. None of that should change what they paid for.</li>
+<li><strong>The same message twice does no harm.</strong> Stripe says it can occasionally send an event more than once, and not always in order. Save each event's ID and skip any you've already handled.</li>
+<li><strong>Customers are matched by account, not just email.</strong> Lovable's own account option matches subscriptions by email address. If someone signs up with a work email and pays with a personal one, your app may not find them.</li>
+<li><strong>Failed renewals have a plan.</strong> Cards expire. Decide how many days of grace you give, what email goes out, and when access stops.</li>
+<li><strong>Refunds, cancellations and disputes change access too.</strong> Try each one. Many apps handle the first payment well and ignore everything after it.</li>
+<li><strong>Everything has moved from test to live.</strong> Live keys, live price IDs and a live webhook are all separate from the test ones. Then buy your own product with a real card on the published app, and refund it.</li>
+</ol>
+<figure><img src="img/be-your-own-first-customer.webp" alt="Illustration of the same woman on both sides of a shop counter, paying herself with a card" width="1440" height="960" loading="lazy"><figcaption>Be your own first customer. Pay, check your access, then refund yourself.</figcaption></figure>
+<div class="cta-box"><p>Not sure if your payments would pass all nine? Send us your app. We'll record a free 15 minute video showing the top risks we find, and you'll have it within 3 business days.</p><p><a class="btn" href="/contact?service=healthcheck">Get your free health check</a></p></div>
+<h2>Customer paid but has no access? Where to look</h2>
+<p>Start in Stripe, not in your code. Open the payment, then look at the webhook deliveries. What you see there usually points to the cause.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>What you see in Stripe</th><th>What it usually means</th></tr></thead>
+<tbody>
+<tr><td>Payment worked, no webhook was sent</td><td>No live webhook was set up, or it isn't listening for that event</td></tr>
+<tr><td>Webhook sent, your app returned an error</td><td>Often the wrong signing secret, or the message goes to an old address</td></tr>
+<tr><td>Webhook delivered, still no access</td><td>Your app couldn't match the payment to a user, or the database blocked the update</td></tr>
+<tr><td>No payment at all</td><td>The app is still using test keys or test prices</td></tr>
+</tbody>
+</table></div>
+<p>Don't panic about a short outage. In live mode Stripe keeps trying to deliver a failed message for up to three days. Fix the problem inside that window and most customers sort themselves out.</p>
+<p>Changing your back end or domain is another common cause. The webhook address can change with it, and Stripe keeps posting to the old one. Add it to your list if you're planning to <a href="/insights-move-off-lovable">move your app off Lovable</a>.</p>
+<h2>What we check first in an app that takes payments</h2>
+<p>We log in as a normal user and try to upgrade for free. Many apps store the plan as a field on the user's own profile, and let users edit their own profile. Put those two together and <strong>anyone can make themselves a paid member without paying</strong>. The checkout is perfect. The side door is open.</p>
+<p>Only your server should be able to change someone's plan. It's the same kind of database rule we cover in our <a href="/insights-lovable-app-security">Lovable app security checklist</a>, and it takes minutes to test with a second account.</p>
+<h2>Australian rules to know before you charge customers</h2>
+<ul>
+<li><strong>No card surcharges.</strong> Since 1 October 2026, businesses can't add a surcharge for Visa, Mastercard, American Express, UnionPay or eftpos cards. The <a href="https://www.accc.gov.au/consumers/pricing/card-surcharges" target="_blank" rel="noopener">ACCC explains the change here</a>. Stripe says online payments are included, and that old surcharge code in your app won't remove itself.</li>
+<li><strong>Tax invoices.</strong> If you're registered for GST and a customer asks for a tax invoice on a sale over $82.50 including GST, you have 28 days to provide one. A basic payment receipt may not have everything it needs.</li>
+</ul>
+<p>Build the card fees into your price instead. In December 2026 Stripe's standard online rate in Australia is 1.65% plus 30 cents for local cards and 3.5% plus 30 cents for international cards. Each dispute costs $25. For the bigger budget picture, see our guide to <a href="/insights-app-development-cost-australia">app development cost in Australia</a>. This is general information, so check your own tax setup with your accountant.</p>
+<h2>Common questions</h2>
+<div class="faq">
+<h3>Does Lovable set up Stripe webhooks for me?</h3>
+<p>It depends on which option you use. Built in payments set them up for you. If you connect your own Stripe account, webhooks aren't used by default. You ask Lovable to write the code, then add the webhook in your Stripe dashboard yourself.</p>
+<h3>Is it safe to take payments in a Lovable app?</h3>
+<p>Yes, if it's set up properly. With Stripe's checkout, card details are entered with Stripe and not stored in your app. The risk is usually in your own app: exposed keys, prices set in the browser, or users who can change their own plan.</p>
+<h3>Do these checks apply to Bolt and Replit apps?</h3>
+<p>Yes. Bolt's Stripe integration registers the webhook and checks signatures for you, but you still need to test refunds, failed cards and access. In Replit, check each one yourself. Our <a href="/insights-replit-app-security">Replit and Bolt security checklist</a> covers keys and logins.</p>
+<h3>Do I need a developer to add Stripe to my app?</h3>
+<p>Not for a simple test or a first few sales. Get one to check it when you have subscriptions, several plans, or customers who rely on your app every day. A short review costs a lot less than refunding people and winning back their trust.</p>
+</div>
+<h2>Your next step</h2>
+<p>Do check nine today. Buy your own product, then refund it and see if your access goes away. If anything looks off, <a href="/contact?service=healthcheck">book a free app health check</a> and we'll show you what to fix first. If you want the full picture, our <a href="/services#review-offer">$990 app production review</a> gives you a written report and a fixed quote, and the fee comes off the build. We're Brisbane based, you deal with one local point of contact, and you own your code and accounts.</p>
+        <a class="back" href="/insights">← All insights</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap row">
+      <div class="sec-head" style="margin-bottom:0">
+        <p class="eyebrow">Let's talk</p>
+        <h2>Want a second pair of eyes?</h2>
+        <p>Tell us what you're working on and we'll give you an honest view.</p>
+      </div>
+      <a class="btn" href="/contact">Get in touch</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="about">
+      <a class="brand" href="/" aria-label="Brolgo home">
+      <svg class="logo" viewBox="521.80 458.25 229.13 83.43" aria-hidden="true">
+        <path fill="currentColor" d="M682.75 517.04C681.25 517.57 679.61 517.69 678.74 517.86C672.88 517.66 669.05 515.54 666.24 510.71C664.79 508.22 664.50 505.19 665.56 502.51C669.38 492.89 681.16 491.17 687.58 497.49C694.02 503.85 691.47 513.94 682.75 517.04ZM692.70 490.57C691.39 489.76 690.40 489.07 689.35 488.51C682.48 484.83 675.41 484.51 668.36 487.81C655.26 493.94 652.41 510.17 662.62 520.00C669.44 526.58 680.75 527.94 689.14 523.19C690.30 522.54 690.80 522.17 692.07 521.37L692.09 532.95L665.11 532.95L665.11 541.68L692.20 541.68C696.98 541.68 701.52 537.70 701.52 532.92L701.52 485.96L692.70 485.96L692.70 490.57ZM549.54 517.05C548.08 517.54 546.51 517.71 545.00 518.03C540.85 517.80 537.31 516.44 534.66 513.23C530.67 508.40 530.96 501.94 535.50 497.59C539.33 493.91 543.95 492.80 549.04 494.46C553.84 496.03 556.96 499.24 557.77 504.42C558.61 509.70 555.10 515.17 549.54 517.05ZM538.11 486.72C536.04 487.43 534.07 488.49 531.83 489.49L531.82 473.46L522.96 473.46C522.96 483.13 522.96 496.82 523.01 506.49C523.04 510.29 524.30 513.76 526.48 516.84C534.14 527.66 550.70 529.24 560.34 520.09C568.30 512.55 568.90 501.11 561.78 493.05C556.06 486.57 546.28 483.91 538.11 486.72ZM630.72 508.31C629.51 513.91 623.97 517.97 616.69 517.83C612.36 517.52 608.13 515.32 605.98 510.24C604.06 505.74 605.09 501.57 608.28 497.94C611.76 493.99 617.94 492.68 623.04 494.74C628.78 497.06 631.94 502.64 630.72 508.31ZM618.04 485.54C616.70 485.68 615.34 485.75 614.02 485.99C612.69 486.23 611.37 486.56 610.10 487.01C596.04 491.94 591.78 508.79 601.89 519.42C610.09 528.04 625.14 528.27 633.60 519.90C637.98 515.56 640.32 510.30 639.59 504.15C638.29 493.20 629.37 485.70 618.04 485.54ZM728.89 517.82C728.22 517.89 727.54 517.91 727.28 517.93C719.47 517.87 713.87 512.36 714.13 505.30C714.26 501.81 715.88 499.01 718.56 496.89C722.58 493.71 727.09 492.92 731.89 494.81C736.39 496.59 739.17 499.89 739.79 504.77C740.59 511.05 735.55 517.04 728.89 517.82ZM746.78 497.79C742.85 489.65 735.82 486.08 727.01 485.69C723.48 485.67 720.18 486.52 717.02 487.96C706.03 492.95 702.06 506.40 708.58 516.54C715.19 526.80 730.32 529.30 740.44 521.80C748.19 516.06 750.93 506.40 746.78 497.79ZM643.67 473.66H652.52V525.59H643.67ZZM570.81 494.04C570.73 494.54 570.69 495.05 570.69 495.58L570.69 525.58L579.54 525.58L579.53 494.59L596.12 494.59L596.13 485.73L580.54 485.73C575.63 485.73 571.55 489.33 570.81 494.04Z"/>
+        <path class="head" d="M527.67 469.99C530.91 469.99 533.53 467.36 533.53 464.12C533.53 460.88 530.91 458.25 527.67 458.25C524.43 458.25 521.80 460.88 521.80 464.12C521.80 467.36 524.43 469.99 527.67 469.99Z"/>
+      </svg>
+      </a>
+      <p>Custom software for Australian businesses. We take vibe coded apps and MVPs to production, build software from scratch and help it scale.</p>
+    </div>
+    <div>
+      <p class="foot-h">Services</p>
+      <ul>
+        <li><a href="/lovable-developer-australia">Vibe coded apps to production</a></li>
+        <li><a href="/custom-software-brisbane">Custom software Brisbane</a></li>
+        <li><a href="/mvp-development-brisbane">MVP development Brisbane</a></li>
+        <li><a href="/services#automation">AI automation</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="foot-h">Company</p>
+      <ul>
+        <li><a href="/work">Our work</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/insights">Insights</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="https://www.linkedin.com/company/brolgo" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="legal">
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Brolgo</span>
+      <span><a href="mailto:info@brolgo.com.au">info@brolgo.com.au</a> · <a href="tel:+61492829450">0492 829 450</a> · Brisbane, Australia</span>
+    </div>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

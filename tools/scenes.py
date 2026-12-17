@@ -153,8 +153,48 @@ def cupboard():
     return o
 
 
+def locked():
+    o = floor(410) + f'<circle cx="250" cy="200" r="140" fill="{SAND}"/>'
+    o += f'<rect x="402" y="78" width="196" height="340" rx="8" fill="{K}"/><rect x="418" y="94" width="164" height="324" fill="{R}"/>'
+    o += ''.join(f'<rect x="{x}" y="{y}" width="58" height="{h}" rx="5" fill="none" stroke="#A30014" stroke-width="5"/>' for x in (434, 508) for y, h in [(112, 84), (310, 92)])
+    o += f'<path d="M418 252H582" stroke="{K}" stroke-width="10"/><path d="M474 244v-22a26 26 0 0 1 52 0v22" stroke="{GREY}" stroke-width="11" fill="none"/><rect x="458" y="240" width="84" height="68" rx="11" fill="{TAN}" stroke="{K}" stroke-width="5"/><circle cx="500" cy="268" r="8" fill="{K}"/><path d="M500 270v18" stroke="{K}" stroke-width="7" stroke-linecap="round"/>'
+    o += f'<rect x="378" y="416" width="244" height="14" rx="7" fill="{TAN}"/>' + plant(662, 432, 1.05)
+    o += paper(300, 146, 80, 112, 7, 0, txt(40, 36, 'Paid', 26, R) + f'<path d="M14 54h52M14 70h38" stroke="{TAN}" stroke-width="5" stroke-linecap="round"/>')
+    o += person(228, 438, 1.28, 'b', TAN, K, 'long', K, la=((-58, -134), (-24, -106)), ra=((56, -126), (72, -150)), look=6, mood='worry')
+    return o
+
+
+def postie():
+    o = floor(400)
+    o += f'<path d="M440 214L566 112L692 214z" fill="{K}"/><rect x="462" y="212" width="208" height="190" fill="{W}" stroke="{LINE}" stroke-width="3"/><rect x="586" y="292" width="56" height="110" rx="4" fill="{K}"/><circle cx="630" cy="350" r="4" fill="{W}"/><rect x="490" y="250" width="66" height="60" rx="5" fill="{SAND}" stroke="{K}" stroke-width="5"/><path d="M523 250v60M490 280h66" stroke="{K}" stroke-width="4"/>'
+    o += f'<path d="M584 402h60l30 78H520z" fill="{W}" opacity=".7"/>'
+    o += f'<path d="M382 298V436" stroke="{K}" stroke-width="13"/><path d="M336 300v-40a30 30 0 0 1 30 -30h44a30 30 0 0 1 30 30v40z" fill="{R}"/><rect x="348" y="256" width="46" height="8" rx="4" fill="{K}"/><path d="M440 262h16v-26h-16" fill="{K}"/>'
+    let = lambda x, y, r: f'<g transform="translate({x} {y}) rotate({r})"><rect x="-27" y="-18" width="54" height="36" rx="4" fill="{W}" stroke="{K}" stroke-width="3"/><path d="M-26 -16L0 5L26 -16" stroke="{K}" stroke-width="3" fill="none"/></g>'
+    o += let(318, 256, -4) + let(296, 446, 14)
+    bag = f'<path d="M26 -172L-38 -100" stroke="{K}" stroke-width="7"/>'
+    o += person(188, 440, 1.24, 'c', R, GREY, 'short', K, la=((-46, -130), (-40, -90)), ra=((46, -132), (82, -146)), look=7, front=bag)
+    o += f'<g transform="translate(188 440) scale(1.24)"><path d="M-27 -228q0 -27 27 -27t27 27z" fill="{R}"/><path d="M-27 -230H42q0 8 -10 8H-27z" fill="{K}"/><rect x="-62" y="-112" width="46" height="44" rx="6" fill="{TAN}" stroke="{K}" stroke-width="4"/><path d="M-62 -98h46" stroke="{K}" stroke-width="4"/></g>'
+    o += f'<circle cx="92" cy="92" r="32" fill="{SAND}"/>'
+    return o
+
+
+def selfserve():
+    o = floor(400)
+    o += ''.join(f'<path d="M{160+i*50} 34h50v44a25 25 0 0 1 -50 0z" fill="{R if i%2 else W}" stroke="{K}" stroke-width="3"/>' for i in range(8)) + f'<rect x="152" y="24" width="416" height="14" rx="7" fill="{K}"/>'
+    o += person(486, 424, 1.14, 'd', K, GREY, 'bun', '#6B3F22', la=((-50, -146), (-76, -134)), ra=((46, -130), (40, -90)), look=-6)
+    o += f'<path d="M462 250h48l5 80h-58z" fill="{R}"/>'
+    o += f'<rect x="300" y="306" width="290" height="124" rx="4" fill="{TAN}"/><rect x="288" y="294" width="314" height="16" rx="8" fill="{K}"/>' + ''.join(f'<path d="M{x} 322v96" stroke="{W}" stroke-width="4" opacity=".45"/>' for x in (358, 416, 474, 532))
+    o += f'<path d="M534 294l8 -50h44l8 50z" fill="{K}"/><rect x="546" y="222" width="36" height="22" rx="4" fill="{W}" stroke="{K}" stroke-width="4"/>'
+    o += f'<rect x="352" y="262" width="46" height="32" rx="5" fill="{K}"/><rect x="359" y="268" width="32" height="10" rx="2" fill="{W}"/>'
+    o += person(206, 440, 1.2, 'd', K, GREY, 'bun', '#6B3F22', la=((-46, -130), (-40, -90)), ra=((52, -134), (92, -160)), look=6)
+    o += f'<g transform="translate(332 240) rotate(-12)"><rect x="-24" y="-16" width="48" height="32" rx="5" fill="{R}"/><path d="M-24 -6h48" stroke="{K}" stroke-width="6"/><path d="M-16 8h14" stroke="{W}" stroke-width="4" stroke-linecap="round"/></g>'
+    o += f'<path d="M158 340h-44q-2 -30 22 -30t22 30" fill="none" stroke="{K}" stroke-width="5"/><path d="M106 338h60l6 62h-72z" fill="{W}" stroke="{K}" stroke-width="4"/>' + plant(660, 430, 1.1)
+    return o
+
+
 SCENES = {'who-pays-long-software-bill': bill, 'build-software-in-stages': steps, 'hidden-work-in-software-scope': iceberg,
-          'where-app-data-goes': dataout, 'automated-decision-yes-or-no': machine, 'privacy-policy-not-matching-app': cupboard}
+          'where-app-data-goes': dataout, 'automated-decision-yes-or-no': machine, 'privacy-policy-not-matching-app': cupboard,
+          'lovable-stripe-paid-but-locked-out': locked, 'stripe-webhook-message-delivery': postie, 'be-your-own-first-customer': selfserve}
 
 if __name__ == '__main__':
     from playwright.sync_api import sync_playwright
