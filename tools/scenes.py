@@ -192,9 +192,59 @@ def selfserve():
     return o
 
 
+def laptop(x, y, s=1):
+    """Open laptop sitting on a surface, base centre at (x, y)."""
+    return (f'<g transform="translate({x} {y}) scale({s})"><path d="M-46 -4L-38 -66H38L46 -4z" fill="{K}"/><path d="M-33 -12L-27 -58H27L33 -12z" fill="{W}"/>'
+            f'<path d="M-20 -46h26M-20 -36h34M-20 -26h18" stroke="{R}" stroke-width="4" stroke-linecap="round"/><rect x="-60" y="-6" width="120" height="8" rx="4" fill="{GREY}"/></g>')
+
+
+def crowd():
+    o = floor(410) + f'<circle cx="200" cy="170" r="120" fill="{SAND}"/>'
+    o += table(150, 322, 220, 96) + laptop(270, 314, 1.1) + plant(60, 428, .9)
+    o += person(118, 438, 1.12, 'a', K, GREY, 'short', '#6B3F22', la=((-44, -130), (-38, -92)), ra=((50, -150), (92, -150)), look=6)
+    o += f'<rect x="452" y="92" width="210" height="330" rx="6" fill="{K}"/><rect x="468" y="108" width="178" height="314" fill="{W}"/><rect x="440" y="414" width="234" height="12" rx="6" fill="{TAN}"/>'
+    o += person(608, 420, .78, 'b', TAN, K, 'bun', K, look=-5)
+    o += person(500, 424, .82, 'd', R, K, 'long', '#6B3F22', look=-4)
+    o += person(560, 440, .9, 'c', GREY, K, 'beard', K, look=-6)
+    return o
+
+
+def doormat():
+    o = floor(400)
+    o += f'<rect x="330" y="70" width="330" height="332" fill="{W}" stroke="{LINE}" stroke-width="3"/><path d="M310 74H680" stroke="{K}" stroke-width="12" stroke-linecap="round"/>'
+    o += f'<rect x="506" y="150" width="112" height="252" rx="4" fill="{R}"/><rect x="522" y="168" width="80" height="94" rx="4" fill="none" stroke="#A30014" stroke-width="5"/><rect x="522" y="282" width="80" height="94" rx="4" fill="none" stroke="#A30014" stroke-width="5"/><circle cx="600" cy="286" r="6" fill="{K}"/>'
+    o += window(360, 170)
+    # the mat, with a key poking out from under its front edge
+    o += f'<path d="M486 410H638L654 450H470z" fill="{K}"/><path d="M496 420H628" stroke="{GREY}" stroke-width="4" stroke-dasharray="10 8"/>'
+    o += f'<g transform="translate(520 456) rotate(-10)"><circle cx="0" cy="0" r="12" fill="none" stroke="{R}" stroke-width="7"/><path d="M12 0H52M40 0v10M50 0v8" stroke="{R}" stroke-width="7" stroke-linecap="round"/></g>'
+    o += plant(684, 432, .8)
+    o += person(190, 444, 1.16, 'c', R, K, 'long', K, la=((-46, -130), (-40, -90)), ra=((52, -142), (92, -118)), look=7, mood='worry')
+    o += f'<circle cx="110" cy="90" r="34" fill="{SAND}"/>'
+    return o
+
+
+def gardener():
+    o = floor(410)
+    o += f'<rect x="512" y="60" width="182" height="170" rx="8" fill="{W}" stroke="{K}" stroke-width="6"/><rect x="512" y="60" width="182" height="34" rx="6" fill="{R}"/><circle cx="550" cy="60" r="7" fill="{K}"/><circle cx="656" cy="60" r="7" fill="{K}"/>'
+    for i in range(12):
+        cx, cy = 538 + (i % 4) * 43, 120 + (i // 4) * 38
+        o += f'<rect x="{cx-16}" y="{cy-13}" width="32" height="26" rx="4" fill="{SAND}"/>' + (ic(TICK, cx, cy, .8, R, 4) if i < 9 else '')
+    # growing plant in a big pot
+    o += f'<path d="M430 300q-60 -40 -56 -130q56 28 56 130zM430 300q62 -30 70 -112q-64 16 -70 112zM430 296q-14 -90 8 -170q34 80 -8 170z" fill="{K}"/><path d="M430 260q-34 -20 -40 -60q36 10 40 60z" fill="{TAN}"/>'
+    o += f'<path d="M376 300h108l-14 120h-80z" fill="{R}"/><rect x="368" y="292" width="124" height="18" rx="6" fill="#A30014"/>'
+    # watering can held by the person
+    o += person(146, 440, 1.16, 'b', GREY, K, 'short', K, la=((-44, -130), (-38, -92)), ra=((58, -168), (90, -214)), look=6)
+    o += f'<g transform="translate(250 232)"><path d="M-22 -20q22 -40 44 0" stroke="{K}" stroke-width="7" fill="none"/><path d="M28 14L82 -26" stroke="{K}" stroke-width="9" stroke-linecap="round"/><ellipse cx="86" cy="-29" rx="7" ry="12" transform="rotate(-37 86 -29)" fill="{K}"/><path d="M-32 -20H30L36 36H-38z" fill="{TAN}" stroke="{K}" stroke-width="5" stroke-linejoin="round"/></g>'
+    o += f'<circle cx="250" cy="192" r="11" fill="{SKIN["b"]}"/>'
+    o += ''.join(f'<circle cx="{x}" cy="{y}" r="4" fill="{TAN}"/>' for x, y in [(346, 214), (354, 232), (342, 246), (360, 258), (348, 272)])
+    o += plant(50, 430, .8)
+    return o
+
+
 SCENES = {'who-pays-long-software-bill': bill, 'build-software-in-stages': steps, 'hidden-work-in-software-scope': iceberg,
           'where-app-data-goes': dataout, 'automated-decision-yes-or-no': machine, 'privacy-policy-not-matching-app': cupboard,
-          'lovable-stripe-paid-but-locked-out': locked, 'stripe-webhook-message-delivery': postie, 'be-your-own-first-customer': selfserve}
+          'lovable-stripe-paid-but-locked-out': locked, 'stripe-webhook-message-delivery': postie, 'be-your-own-first-customer': selfserve,
+          'cursor-app-ready-for-real-customers': crowd, 'secret-key-left-under-the-mat': doormat, 'app-needs-care-after-launch': gardener}
 
 if __name__ == '__main__':
     from playwright.sync_api import sync_playwright

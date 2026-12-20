@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cursor App to Production: What to Fix First (2026) | Brolgo</title>
+<meta name="description" content="Taking a Cursor app to production? Fix these 7 things first, from secret keys and logins to backups and hosting. Plain English steps. Get yours checked.">
+<meta property="og:title" content="Cursor App to Production: What to Fix First (2026) | Brolgo">
+<meta property="og:description" content="Taking a Cursor app to production? Fix these 7 things first, from secret keys and logins to backups and hosting. Plain English steps. Get yours checked.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://brolgo.com.au/insights-cursor-app-to-production">
+<meta property="og:url" content="https://brolgo.com.au/insights-cursor-app-to-production">
+<meta property="og:site_name" content="Brolgo">
+<meta property="og:locale" content="en_AU">
+<meta property="og:image" content="https://brolgo.com.au/og/insights-cursor-app-to-production.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cursor App to Production: What to Fix First (2026) | Brolgo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cursor App to Production: What to Fix First (2026) | Brolgo">
+<meta name="twitter:description" content="Taking a Cursor app to production? Fix these 7 things first, from secret keys and logins to backups and hosting. Plain English steps. Get yours checked.">
+<meta name="twitter:image" content="https://brolgo.com.au/og/insights-cursor-app-to-production.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Cursor app to production: what to fix first (2026)", "description": "Taking a Cursor app to production? Fix these 7 things first, from secret keys and logins to backups and hosting. Plain English steps. Get yours checked.", "url": "https://brolgo.com.au/insights-cursor-app-to-production", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "inLanguage": "en-AU", "author": {"@type": "Person", "name": "Taimoor Ahmed", "url": "https://brolgo.com.au/about"}, "publisher": {"@type": "Organization", "name": "Brolgo", "logo": {"@type": "ImageObject", "url": "https://brolgo.com.au/apple-touch-icon.png"}}, "mainEntityOfPage": "https://brolgo.com.au/insights-cursor-app-to-production", "image": "https://brolgo.com.au/og/insights-cursor-app-to-production.jpg"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Cursor safe for production apps?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, Cursor is a code editor and the code it writes can run safely in production. The risks come from what the app does with keys, logins and data, and how it's hosted. Have the code checked before real customers arrive, especially if it handles payments or personal details."}}, {"@type": "Question", "name": "Is Cursor now called Grok Build, and does my app change?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, Cursor was renamed Grok Build on 30 November 2026. Your code and your app don't change, because the code lives in your own folder and GitHub repo. The editor works as before. Keep an eye on your plan and the AI models you use, as those can change."}}, {"@type": "Question", "name": "Can I deploy straight from Cursor?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Cursor's live apps feature can host an app with a database and sign in, on paid plans. It suits internal tools and demos. For a customer facing business app, most teams still deploy from GitHub to a host they control."}}, {"@type": "Question", "name": "How long does it take to get a Cursor app production ready?", "acceptedAnswer": {"@type": "Answer", "text": "For most apps it's a few days to a couple of weeks of fixes, not a rebuild. It depends on how many of the seven gaps apply and how much real data the app already holds. A review first tells you exactly what's needed."}}]}</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Brolgo home">
+      <svg class="logo" viewBox="521.80 458.25 229.13 83.43" aria-hidden="true">
+        <path fill="currentColor" d="M682.75 517.04C681.25 517.57 679.61 517.69 678.74 517.86C672.88 517.66 669.05 515.54 666.24 510.71C664.79 508.22 664.50 505.19 665.56 502.51C669.38 492.89 681.16 491.17 687.58 497.49C694.02 503.85 691.47 513.94 682.75 517.04ZM692.70 490.57C691.39 489.76 690.40 489.07 689.35 488.51C682.48 484.83 675.41 484.51 668.36 487.81C655.26 493.94 652.41 510.17 662.62 520.00C669.44 526.58 680.75 527.94 689.14 523.19C690.30 522.54 690.80 522.17 692.07 521.37L692.09 532.95L665.11 532.95L665.11 541.68L692.20 541.68C696.98 541.68 701.52 537.70 701.52 532.92L701.52 485.96L692.70 485.96L692.70 490.57ZM549.54 517.05C548.08 517.54 546.51 517.71 545.00 518.03C540.85 517.80 537.31 516.44 534.66 513.23C530.67 508.40 530.96 501.94 535.50 497.59C539.33 493.91 543.95 492.80 549.04 494.46C553.84 496.03 556.96 499.24 557.77 504.42C558.61 509.70 555.10 515.17 549.54 517.05ZM538.11 486.72C536.04 487.43 534.07 488.49 531.83 489.49L531.82 473.46L522.96 473.46C522.96 483.13 522.96 496.82 523.01 506.49C523.04 510.29 524.30 513.76 526.48 516.84C534.14 527.66 550.70 529.24 560.34 520.09C568.30 512.55 568.90 501.11 561.78 493.05C556.06 486.57 546.28 483.91 538.11 486.72ZM630.72 508.31C629.51 513.91 623.97 517.97 616.69 517.83C612.36 517.52 608.13 515.32 605.98 510.24C604.06 505.74 605.09 501.57 608.28 497.94C611.76 493.99 617.94 492.68 623.04 494.74C628.78 497.06 631.94 502.64 630.72 508.31ZM618.04 485.54C616.70 485.68 615.34 485.75 614.02 485.99C612.69 486.23 611.37 486.56 610.10 487.01C596.04 491.94 591.78 508.79 601.89 519.42C610.09 528.04 625.14 528.27 633.60 519.90C637.98 515.56 640.32 510.30 639.59 504.15C638.29 493.20 629.37 485.70 618.04 485.54ZM728.89 517.82C728.22 517.89 727.54 517.91 727.28 517.93C719.47 517.87 713.87 512.36 714.13 505.30C714.26 501.81 715.88 499.01 718.56 496.89C722.58 493.71 727.09 492.92 731.89 494.81C736.39 496.59 739.17 499.89 739.79 504.77C740.59 511.05 735.55 517.04 728.89 517.82ZM746.78 497.79C742.85 489.65 735.82 486.08 727.01 485.69C723.48 485.67 720.18 486.52 717.02 487.96C706.03 492.95 702.06 506.40 708.58 516.54C715.19 526.80 730.32 529.30 740.44 521.80C748.19 516.06 750.93 506.40 746.78 497.79ZM643.67 473.66H652.52V525.59H643.67ZZM570.81 494.04C570.73 494.54 570.69 495.05 570.69 495.58L570.69 525.58L579.54 525.58L579.53 494.59L596.12 494.59L596.13 485.73L580.54 485.73C575.63 485.73 571.55 489.33 570.81 494.04Z"/>
+        <path class="head" d="M527.67 469.99C530.91 469.99 533.53 467.36 533.53 464.12C533.53 460.88 530.91 458.25 527.67 458.25C524.43 458.25 521.80 460.88 521.80 464.12C521.80 467.36 524.43 469.99 527.67 469.99Z"/>
+      </svg>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="siteNav" aria-label="Main">
+      <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/work">Our work</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/insights" aria-current="page">Insights</a></li>
+          <li><a href="/contact">Contact</a></li>
+      </ul>
+      <a class="btn" href="/contact">Talk to us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Vibe coded apps</p>
+      <h1>Cursor app to production: what to fix first (2026)</h1>
+      <p class="meta">By Taimoor Ahmed · 7 min read</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <article class="article">
+<p>Cursor gets you a working app fast. Getting it ready for paying customers is a different job. <strong>To take a Cursor app to production, fix seven things first: get secret keys out of the code, check every request on the server, lock down who can see which data, move to a real database with backups, stop running the dev server in public, add error alerts, and put every account in your own name.</strong></p>
+<p>This guide is for founders and business owners who built something in Cursor and now want real people to use it. It also covers what changed when Cursor became Grok Build, and a live security flaw you should check today.</p>
+<figure><img src="img/cursor-app-ready-for-real-customers.webp" alt="Illustration of a man proudly showing an app on his laptop while three new customers wait at an open door" width="1440" height="960"><figcaption>On your laptop there's one user. In production, everyone turns up at once.</figcaption></figure>
+<h2>Why a Cursor app needs different checks</h2>
+<p>Lovable, Bolt and Replit build and host your app in one place, with some guardrails built in. Cursor is a code editor. It writes code into a folder on your computer, and what happens next is up to you. That's great for freedom. It also means <strong>nobody has set up hosting, database rules or backups for you</strong> unless you asked.</p>
+<p>Two recent changes are worth knowing:</p>
+<ul>
+<li><strong>Cursor is now called Grok Build.</strong> The product was renamed on 30 November 2026 after SpaceX bought it. The editor and your projects work as before, so everything in this guide still applies.</li>
+<li><strong>Cursor can now publish apps itself.</strong> Since November 2026, <a href="https://cursor.com/changelog/build-live-apps" target="_blank" rel="noopener">Cursor's live apps feature</a> can set up hosting, a database and sign in, and runs security checks before it publishes. That's handy for internal tools. For an app your customers rely on, you still need to know where the data lives, who can reach it and how to get it back if something breaks.</li>
+</ul>
+<h2>Cursor app to production: 7 things to fix first</h2>
+<ol>
+<li><strong>Get secret keys out of the code and out of git history.</strong> AI often pastes keys straight into files to make things work. Keys belong in environment variables on your host. If a key was ever committed to GitHub, deleting the file isn't enough. Replace the key with a new one.</li>
+<li><strong>Check every request on the server.</strong> Hiding a button doesn't block anything. Each API route should check who the user is and what they're allowed to do, every time.</li>
+<li><strong>Lock down who can see which data.</strong> Log in as two different users and try to open each other's records. If your app serves several businesses, read how <a href="/insights-multi-tenant-saas">multi tenant SaaS keeps each customer's data separate</a>.</li>
+<li><strong>Move to a real database, with backups.</strong> Many Cursor apps start on a small file based database that lives on your laptop. Move to a hosted database, turn on daily backups and try a restore before you need one.</li>
+<li><strong>Stop running the dev server in public.</strong> The command you use while building is not meant for the internet. Build the app properly and serve that version instead.</li>
+<li><strong>Add error alerts and logs.</strong> You should hear about a crash before your customer emails you. An error tracking tool takes about an hour to set up.</li>
+<li><strong>Put every account in your own name.</strong> GitHub, hosting, the domain, the database and any AI keys. If a contractor holds them, you don't fully own your app.</li>
+</ol>
+<figure><img src="img/secret-key-left-under-the-mat.webp" alt="Illustration of a woman pointing at a red key poking out from under a doormat in front of a house" width="1440" height="960" loading="lazy"><figcaption>A secret key in your code is like a spare key under the mat. Easy to find if you know where to look.</figcaption></figure>
+<div class="cta-box"><p>Not sure how your Cursor app stacks up against these seven? Send it to us. We'll record a free 15 minute video showing the top risks we find, and you'll have it within 3 business days.</p><p><a class="btn" href="/contact?service=healthcheck">Get your free health check</a></p></div>
+<h2>Is Cursor safe for production? Check this flaw today</h2>
+<p>The tool itself is fine. The risk is in how the app is run. A clear example is the Vite flaw being exploited right now. Vite is the tool behind many React apps that Cursor builds, and it's what runs when you type <code>npm run dev</code>.</p>
+<p>The flaw, CVE-2026-140097, lets an attacker run code on a Vite dev server that can be reached over a network. <a href="https://www.helpnetsecurity.com/2026/12/15/cve-2026-140097-vite-dev-server-vulnerability-exploited/" target="_blank" rel="noopener">Help Net Security reports</a> that attackers are using it to plant backdoors and steal AI keys, cloud keys, GitHub tokens and .env files. Here's what to do:</p>
+<ul>
+<li><strong>Check if you're exposed.</strong> It only matters if the dev server was reachable from outside your computer, for example started with the host option, put behind a proxy, or left running on a cloud server.</li>
+<li><strong>Update Vite.</strong> The fixed versions are 6.4.6, 7.3.8, 8.1.7, 8.2.5 and 8.3.7.</li>
+<li><strong>Replace your keys if you were exposed.</strong> Updating doesn't undo a break in that has already happened.</li>
+<li><strong>Never use the dev server as your live app.</strong> We still see apps "launched" this way on a cheap cloud server.</li>
+</ul>
+<h2>How to deploy a Cursor app: three common routes</h2>
+<p>Pick a host based on what your app does and who will look after it.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Route</th><th>Good for</th><th>Watch out for</th></tr></thead>
+<tbody>
+<tr><td>Publishing from Cursor</td><td>Internal tools and quick demos for your team</td><td>Your app is tied to your Cursor account and plan</td></tr>
+<tr><td>A web app host such as Vercel or Netlify</td><td>Most web apps with a separate hosted database</td><td>Free plans are often not for commercial use, and keys must be set in the host</td></tr>
+<tr><td>A server or container host</td><td>Apps with background jobs, long tasks or special needs</td><td>More setup, and someone has to keep it patched</td></tr>
+</tbody>
+</table></div>
+<p>Whichever you pick, the app should deploy from GitHub, not from someone's laptop. That way every change is recorded and anyone you hire later can pick it up. For budgets, see our guide to <a href="/insights-app-development-cost-australia">app development cost in Australia</a>.</p>
+<h2>What we check first in a Cursor built app</h2>
+<p>We start with the git history, not the app. A .env file committed months ago and deleted later is still sitting there, keys and all. It's the most common find in Cursor projects, because the code lives in a normal repo that people push to GitHub without a second thought.</p>
+<p>Next we log out and call the app's API directly. AI is good at building a login page. It's less reliable at protecting every route behind it. <strong>The page asks for a password, but the data underneath answers anyone who asks.</strong></p>
+<p>Then we look for the same job done three different ways. Cursor edits whatever files are open, so a fix in one place often misses the copy somewhere else. If there's a lot of it, read our guide on whether to <a href="/insights-rebuild-or-refactor-mvp">rebuild or refactor your MVP</a>. Our <a href="/insights-launch-checklist">launch checklist for AI built apps</a> covers the rest of the basics.</p>
+<figure><img src="img/app-needs-care-after-launch.webp" alt="Illustration of a man watering a large potted plant next to a wall calendar full of ticks" width="1440" height="960" loading="lazy"><figcaption>Launch day is planting. Production is the steady care that comes after.</figcaption></figure>
+<h2>Common questions</h2>
+<div class="faq">
+<h3>Is Cursor safe for production apps?</h3>
+<p>Yes, Cursor is a code editor and the code it writes can run safely in production. The risks come from what the app does with keys, logins and data, and how it's hosted. Have the code checked before real customers arrive, especially if it handles payments or personal details.</p>
+<h3>Is Cursor now called Grok Build, and does my app change?</h3>
+<p>Yes, Cursor was renamed Grok Build on 30 November 2026. Your code and your app don't change, because the code lives in your own folder and GitHub repo. The editor works as before. Keep an eye on your plan and the AI models you use, as those can change.</p>
+<h3>Can I deploy straight from Cursor?</h3>
+<p>Yes. Cursor's live apps feature can host an app with a database and sign in, on paid plans. It suits internal tools and demos. For a customer facing business app, most teams still deploy from GitHub to a host they control.</p>
+<h3>How long does it take to get a Cursor app production ready?</h3>
+<p>For most apps it's a few days to a couple of weeks of fixes, not a rebuild. It depends on how many of the seven gaps apply and how much real data the app already holds. A review first tells you exactly what's needed.</p>
+</div>
+<h2>Your next step</h2>
+<p>Check the Vite version in your project today, then work down the seven fixes above. If you'd like a second opinion, <a href="/contact?service=healthcheck">book a free app health check</a> and we'll show you what to fix first. For the full picture, our <a href="/services#review-offer">$990 app production review</a> gives you a written report and a fixed quote, and the fee comes off the build. You can also read more about how we take <a href="/lovable-developer-australia">vibe coded apps to production</a>. We're Brisbane based, you deal with one local point of contact, and you own your code and accounts.</p>
+        <a class="back" href="/insights">← All insights</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap row">
+      <div class="sec-head" style="margin-bottom:0">
+        <p class="eyebrow">Let's talk</p>
+        <h2>Want a second pair of eyes?</h2>
+        <p>Tell us what you're working on and we'll give you an honest view.</p>
+      </div>
+      <a class="btn" href="/contact">Get in touch</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="about">
+      <a class="brand" href="/" aria-label="Brolgo home">
+      <svg class="logo" viewBox="521.80 458.25 229.13 83.43" aria-hidden="true">
+        <path fill="currentColor" d="M682.75 517.04C681.25 517.57 679.61 517.69 678.74 517.86C672.88 517.66 669.05 515.54 666.24 510.71C664.79 508.22 664.50 505.19 665.56 502.51C669.38 492.89 681.16 491.17 687.58 497.49C694.02 503.85 691.47 513.94 682.75 517.04ZM692.70 490.57C691.39 489.76 690.40 489.07 689.35 488.51C682.48 484.83 675.41 484.51 668.36 487.81C655.26 493.94 652.41 510.17 662.62 520.00C669.44 526.58 680.75 527.94 689.14 523.19C690.30 522.54 690.80 522.17 692.07 521.37L692.09 532.95L665.11 532.95L665.11 541.68L692.20 541.68C696.98 541.68 701.52 537.70 701.52 532.92L701.52 485.96L692.70 485.96L692.70 490.57ZM549.54 517.05C548.08 517.54 546.51 517.71 545.00 518.03C540.85 517.80 537.31 516.44 534.66 513.23C530.67 508.40 530.96 501.94 535.50 497.59C539.33 493.91 543.95 492.80 549.04 494.46C553.84 496.03 556.96 499.24 557.77 504.42C558.61 509.70 555.10 515.17 549.54 517.05ZM538.11 486.72C536.04 487.43 534.07 488.49 531.83 489.49L531.82 473.46L522.96 473.46C522.96 483.13 522.96 496.82 523.01 506.49C523.04 510.29 524.30 513.76 526.48 516.84C534.14 527.66 550.70 529.24 560.34 520.09C568.30 512.55 568.90 501.11 561.78 493.05C556.06 486.57 546.28 483.91 538.11 486.72ZM630.72 508.31C629.51 513.91 623.97 517.97 616.69 517.83C612.36 517.52 608.13 515.32 605.98 510.24C604.06 505.74 605.09 501.57 608.28 497.94C611.76 493.99 617.94 492.68 623.04 494.74C628.78 497.06 631.94 502.64 630.72 508.31ZM618.04 485.54C616.70 485.68 615.34 485.75 614.02 485.99C612.69 486.23 611.37 486.56 610.10 487.01C596.04 491.94 591.78 508.79 601.89 519.42C610.09 528.04 625.14 528.27 633.60 519.90C637.98 515.56 640.32 510.30 639.59 504.15C638.29 493.20 629.37 485.70 618.04 485.54ZM728.89 517.82C728.22 517.89 727.54 517.91 727.28 517.93C719.47 517.87 713.87 512.36 714.13 505.30C714.26 501.81 715.88 499.01 718.56 496.89C722.58 493.71 727.09 492.92 731.89 494.81C736.39 496.59 739.17 499.89 739.79 504.77C740.59 511.05 735.55 517.04 728.89 517.82ZM746.78 497.79C742.85 489.65 735.82 486.08 727.01 485.69C723.48 485.67 720.18 486.52 717.02 487.96C706.03 492.95 702.06 506.40 708.58 516.54C715.19 526.80 730.32 529.30 740.44 521.80C748.19 516.06 750.93 506.40 746.78 497.79ZM643.67 473.66H652.52V525.59H643.67ZZM570.81 494.04C570.73 494.54 570.69 495.05 570.69 495.58L570.69 525.58L579.54 525.58L579.53 494.59L596.12 494.59L596.13 485.73L580.54 485.73C575.63 485.73 571.55 489.33 570.81 494.04Z"/>
+        <path class="head" d="M527.67 469.99C530.91 469.99 533.53 467.36 533.53 464.12C533.53 460.88 530.91 458.25 527.67 458.25C524.43 458.25 521.80 460.88 521.80 464.12C521.80 467.36 524.43 469.99 527.67 469.99Z"/>
+      </svg>
+      </a>
+      <p>Custom software for Australian businesses. We take vibe coded apps and MVPs to production, build software from scratch and help it scale.</p>
+    </div>
+    <div>
+      <p class="foot-h">Services</p>
+      <ul>
+        <li><a href="/lovable-developer-australia">Vibe coded apps to production</a></li>
+        <li><a href="/custom-software-brisbane">Custom software Brisbane</a></li>
+        <li><a href="/mvp-development-brisbane">MVP development Brisbane</a></li>
+        <li><a href="/services#automation">AI automation</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="foot-h">Company</p>
+      <ul>
+        <li><a href="/work">Our work</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/insights">Insights</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="https://www.linkedin.com/company/brolgo" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="legal">
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Brolgo</span>
+      <span><a href="mailto:info@brolgo.com.au">info@brolgo.com.au</a> · <a href="tel:+61492829450">0492 829 450</a> · Brisbane, Australia</span>
+    </div>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
