@@ -240,6 +240,46 @@ def gardener():
     o += plant(50, 430, .8)
     return o
 
+def crossroads():
+    o = f'<rect y="250" width="720" height="230" fill="{SAND}"/><circle cx="610" cy="96" r="40" fill="{SAND}"/>'
+    o += f'<path d="M360 490Q360 330 90 262M360 490Q360 330 630 262" stroke="{W}" stroke-width="64" fill="none"/>'
+    o += f'<path d="M360 470Q360 340 120 272M360 470Q360 340 600 272" stroke="{TAN}" stroke-width="4" fill="none" stroke-dasharray="14 14"/>'
+    o += f'<path d="M362 420V138" stroke="{K}" stroke-width="11" stroke-linecap="round"/><ellipse cx="362" cy="422" rx="26" ry="6" fill="{K}" opacity=".12"/>'
+    o += f'<path d="M352 150H214L188 176L214 202H352z" fill="{R}"/>' + txt(276, 186, 'Web', 27, W)
+    o += f'<path d="M372 216H566L592 242L566 268H372z" fill="{K}"/>' + txt(474, 251, 'App Store', 24, W)
+    o += person(104, 446, 1.04, 'b', TAN, K, 'short', K, la=((-44, -130), (-38, -92)), ra=((48, -140), (66, -164)), look=6, mood='flat')
+    o += f'<rect x="164" y="242" width="22" height="36" rx="4" fill="{K}"/><rect x="167" y="246" width="16" height="26" rx="2" fill="{W}"/>'
+    o += plant(668, 444, .95)
+    return o
+
+
+def updates():
+    o = floor(410) + f'<circle cx="190" cy="190" r="130" fill="{SAND}"/>'
+    o += person(110, 440, 1.08, 'd', R, K, 'long', '#6B3F22', la=((-44, -130), (-38, -92)), ra=((52, -170), (62, -222)), look=6)
+    o += f'<path d="M186 178Q204 112 262 96" stroke="{TAN}" stroke-width="4" fill="none" stroke-dasharray="3 11" stroke-linecap="round"/>'
+    o += f'<g transform="translate(290 86) rotate(-18)"><path d="M-30 9L30 -9L-12 -2z" fill="{R}"/><path d="M-12 -2L-7 14L30 -9z" fill="#A30014"/></g>'
+    o += f'<rect x="510" y="150" width="170" height="270" rx="6" fill="{K}"/><rect x="538" y="206" width="114" height="70" rx="5" fill="{SAND}"/>'
+    o += ''.join(f'<path d="M{500+i*38} 122h38v22a19 19 0 0 1 -38 0z" fill="{R if i%2==0 else W}" stroke="{K}" stroke-width="3"/>' for i in range(5)) + f'<rect x="494" y="114" width="202" height="12" rx="6" fill="{K}"/>'
+    o += f'<circle cx="595" cy="62" r="32" fill="{W}" stroke="{K}" stroke-width="7"/><path d="M595 42V62L610 72" stroke="{R}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+    for x, s_, sk, sh, pa, hr, hc, md in [(318, .96, 'c', GREY, K, 'beard', K, 'flat'), (452, 1.04, 'a', K, GREY, 'short', '#3A241A', 'worry')]:
+        o += person(x, 440, s_, sk, sh, pa, hr, hc, ra=((46, -128), (56, -104)), look=5, mood=md)
+        hx, hy = x + 56 * s_, 440 - 104 * s_
+        o += f'<rect x="{hx-10}" y="{hy-36}" width="20" height="34" rx="4" fill="{K}"/><rect x="{hx-7}" y="{hy-32}" width="14" height="24" rx="2" fill="{W}"/>'
+    return o
+
+
+def upstairs():
+    o = floor(410) + f'<circle cx="150" cy="150" r="110" fill="{SAND}"/>'
+    o += f'<path d="M402 132L520 62L638 132" stroke="{TAN}" stroke-width="5" fill="none" stroke-dasharray="12 10" stroke-linecap="round"/><rect x="410" y="134" width="220" height="114" fill="none" stroke="{TAN}" stroke-width="5" stroke-dasharray="12 10"/>'
+    o += f'<rect x="400" y="262" width="240" height="158" fill="{W}" stroke="{LINE}" stroke-width="3"/><rect x="388" y="250" width="264" height="16" rx="4" fill="{K}"/>'
+    o += f'<rect x="540" y="326" width="62" height="94" rx="4" fill="{R}"/><circle cx="590" cy="376" r="5" fill="{K}"/><rect x="428" y="296" width="82" height="70" rx="5" fill="{SAND}" stroke="{K}" stroke-width="5"/><path d="M469 296v70M428 331h82" stroke="{K}" stroke-width="4"/>'
+    o += f'<path d="M286 422L356 150M330 422L400 150" stroke="{K}" stroke-width="7" stroke-linecap="round"/>' + ''.join(f'<path d="M{286+70*t+3} {422-272*t}H{330+70*t-3}" stroke="{K}" stroke-width="6"/>' for t in (.1, .25, .4, .55, .7, .85))
+    o += person(352, 314, .78, 'b', R, K, 'short', K, la=((-36, -128), (-2, -120)), ra=((52, -176), (66, -222)), look=6)
+    o += f'<rect x="398" y="118" width="86" height="104" rx="4" fill="{R}"/><rect x="424" y="136" width="34" height="60" rx="6" fill="none" stroke="{W}" stroke-width="4"/><circle cx="441" cy="186" r="3" fill="{W}"/>'
+    o += person(150, 440, 1.08, 'c', TAN, K, 'bun', '#3A241A', la=((-44, -130), (-38, -92)), ra=((48, -136), (74, -118)), look=6)
+    o += paper(214, 296, 54, 44, -6, 2) + plant(684, 440, .9)
+    return o
+
 
 def locksmith():
     o = floor(410) + f'<circle cx="150" cy="120" r="70" fill="{SAND}"/>'
@@ -293,7 +333,8 @@ SCENES = {'who-pays-long-software-bill': bill, 'build-software-in-stages': steps
           'where-app-data-goes': dataout, 'automated-decision-yes-or-no': machine, 'privacy-policy-not-matching-app': cupboard,
           'lovable-stripe-paid-but-locked-out': locked, 'stripe-webhook-message-delivery': postie, 'be-your-own-first-customer': selfserve,
           'cursor-app-ready-for-real-customers': crowd, 'secret-key-left-under-the-mat': doormat, 'app-needs-care-after-launch': gardener,
-          'leaked-api-key-change-the-locks': locksmith, 'deleted-commit-copies-already-taken': noticeboard, 'check-logs-for-who-used-the-key': footprints}
+          'leaked-api-key-change-the-locks': locksmith, 'deleted-commit-copies-already-taken': noticeboard, 'check-logs-for-who-used-the-key': footprints,
+          'web-app-or-mobile-app-crossroads': crossroads, 'web-update-live-app-store-wait': updates, 'add-mobile-app-later': upstairs}
 
 if __name__ == '__main__':
     from playwright.sync_api import sync_playwright
