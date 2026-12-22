@@ -329,12 +329,60 @@ def footprints():
     return o
 
 
+def inspector():
+    """Code audit: a house looks tidy from the front, but the cut away wall shows tangled wiring."""
+    o = floor(410) + f'<circle cx="170" cy="150" r="110" fill="{SAND}"/>'
+    o += f'<path d="M356 206L530 96L704 206z" fill="{K}"/><rect x="378" y="204" width="304" height="206" fill="{W}" stroke="{LINE}" stroke-width="3"/>'
+    o += window(398, 238)
+    # the cut away part of the wall, with tangled wiring inside
+    o += f'<path d="M528 214L548 232L536 262L552 300L534 340L550 372L532 400H672V214z" fill="{K}"/>'
+    for d, c in [('M560 236q60 10 30 50t50 30q40 30 -10 54', R), ('M660 230q-80 20 -40 60t-50 40q-20 40 40 50', TAN), ('M572 300q40 -50 70 -20t-20 60q-30 30 30 40', R), ('M590 226q10 40 50 30q30 0 10 40', W)]:
+        o += f'<path d="{d}" stroke="{c}" stroke-width="5" fill="none" stroke-linecap="round"/>'
+    # torch beam from the inspector's hand
+    o += f'<path d="M318 238L548 222L560 396L318 252z" fill="{R}" opacity=".10"/>'
+    o += person(206, 440, 1.15, 'b', TAN, K, 'short', K, la=((-44, -130), (-38, -92)), ra=((54, -150), (92, -170)), look=7)
+    o += f'<g transform="translate(312 245) rotate(-4)"><rect x="-10" y="-8" width="26" height="16" rx="3" fill="{K}"/><rect x="14" y="-11" width="8" height="22" rx="2" fill="{R}"/></g>'
+    o += plant(60, 430, .9)
+    return o
+
+
+def handover():
+    """Inheriting an app: the old developer walks out the door, the owner is left holding a box of keys and cables."""
+    o = floor(402) + f'<circle cx="250" cy="170" r="130" fill="{SAND}"/>'
+    o += f'<rect x="508" y="96" width="140" height="306" fill="{K}"/><rect x="520" y="108" width="116" height="294" fill="#2A2927"/>'
+    o += person(586, 404, .9, 'c', TAN, K, 'beard', K, la=((-52, -170), (-66, -222)), ra=((40, -130), (36, -92)), look=8)
+    o += f'<path d="M636 108L700 88V420L636 402z" fill="{R}"/><circle cx="648" cy="262" r="5" fill="{W}"/>'
+    cable = ''.join(f'<path d="{d}" stroke="{c}" stroke-width="5" fill="none" stroke-linecap="round"/>' for d, c in [('M-30 -150q-30 -40 0 -50t10 30q-10 30 30 10', K), ('M10 -150q20 -50 40 -30t-20 30', K), ('M30 -150q30 -10 40 20', TAN)])
+    key = f'<g transform="translate(-6 -176)"><circle r="11" fill="none" stroke="{K}" stroke-width="5"/><path d="M8 8l22 22M22 22l-6 6M28 28l-6 6" stroke="{K}" stroke-width="5" stroke-linecap="round"/></g>'
+    box = cable + key + f'<path d="M-58 -152H58L52 -74H-52z" fill="{TAN}" stroke="{K}" stroke-width="4" stroke-linejoin="round"/><path d="M-58 -152L-70 -132H-46zM58 -152L70 -132H46z" fill="{TAN}" stroke="{K}" stroke-width="3"/>'
+    box += f'<g transform="rotate(-5 0 -112)"><rect x="-40" y="-130" width="80" height="36" rx="3" fill="{W}"/>' + txt(0, -104, 'Logins?', 19, R) + '</g>'
+    o += person(250, 440, 1.18, 'd', R, GREY, 'long', '#6B3F22', la=((-44, -138), (-52, -112)), ra=((44, -138), (52, -112)), look=5, mood='worry', front=box)
+    o += plant(70, 430, .9)
+    return o
+
+
+def sorting():
+    """Audit findings sorted by urgency: one person drops a page into Now, Soon and Later crates."""
+    o = floor(410) + f'<circle cx="190" cy="160" r="120" fill="{SAND}"/>'
+    bins = [(330, R, W, 'Now'), (464, TAN, K, 'Soon'), (598, K, W, 'Later')]
+    for i, (x, c, tc, t) in enumerate(bins):
+        for j in range(3 - i):
+            o += paper(x + 18 + j * 26, 268 - j * 4, 40, 52, [-10, 6, -4][j], 2)
+    for x, c, tc, t in bins:
+        o += f'<path d="M{x-4} 300H{x+114}L{x+106} 420H{x+4}z" fill="{c}"/><path d="M{x-4} 300H{x+114}" stroke="{K}" stroke-width="6" stroke-linecap="round"/>' + txt(x + 55, 374, t, 28, tc)
+    o += person(180, 440, 1.16, 'a', R, K, 'bun', '#3A241A', la=((-44, -130), (-38, -92)), ra=((56, -156), (98, -150)), look=7)
+    o += paper(286, 236, 44, 56, 14, 2, f'<circle cx="34" cy="10" r="7" fill="{R}"/>')
+    o += f'<circle cx="294" cy="268" r="11" fill="{SKIN["a"]}"/>'
+    return o
+
+
 SCENES = {'who-pays-long-software-bill': bill, 'build-software-in-stages': steps, 'hidden-work-in-software-scope': iceberg,
           'where-app-data-goes': dataout, 'automated-decision-yes-or-no': machine, 'privacy-policy-not-matching-app': cupboard,
           'lovable-stripe-paid-but-locked-out': locked, 'stripe-webhook-message-delivery': postie, 'be-your-own-first-customer': selfserve,
           'cursor-app-ready-for-real-customers': crowd, 'secret-key-left-under-the-mat': doormat, 'app-needs-care-after-launch': gardener,
           'leaked-api-key-change-the-locks': locksmith, 'deleted-commit-copies-already-taken': noticeboard, 'check-logs-for-who-used-the-key': footprints,
-          'web-app-or-mobile-app-crossroads': crossroads, 'web-update-live-app-store-wait': updates, 'add-mobile-app-later': upstairs}
+          'web-app-or-mobile-app-crossroads': crossroads, 'web-update-live-app-store-wait': updates, 'add-mobile-app-later': upstairs,
+          'code-audit-looking-behind-the-wall': inspector, 'inheriting-an-app-from-old-developer': handover, 'code-audit-findings-now-soon-later': sorting}
 
 if __name__ == '__main__':
     from playwright.sync_api import sync_playwright

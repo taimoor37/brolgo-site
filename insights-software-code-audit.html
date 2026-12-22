@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Software Code Audit: What It Is and When to Get One | Brolgo</title>
+<meta name="description" content="A software code audit shows what's really inside your app before it costs you. See when you need one, what it covers and what to get back. Read the guide.">
+<meta property="og:title" content="Software Code Audit: What It Is and When to Get One | Brolgo">
+<meta property="og:description" content="A software code audit shows what's really inside your app before it costs you. See when you need one, what it covers and what to get back. Read the guide.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://brolgo.com.au/insights-software-code-audit">
+<meta property="og:url" content="https://brolgo.com.au/insights-software-code-audit">
+<meta property="og:site_name" content="Brolgo">
+<meta property="og:locale" content="en_AU">
+<meta property="og:image" content="https://brolgo.com.au/og/insights-software-code-audit.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Software code audit: what it is, what you get and when you need one">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Software Code Audit: What It Is and When to Get One | Brolgo">
+<meta name="twitter:description" content="A software code audit shows what's really inside your app before it costs you. See when you need one, what it covers and what to get back. Read the guide.">
+<meta name="twitter:image" content="https://brolgo.com.au/og/insights-software-code-audit.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Software code audit: what it is, what you get and when you need one", "description": "A software code audit shows what's really inside your app before it costs you. See when you need one, what it covers and what to get back. Read the guide.", "url": "https://brolgo.com.au/insights-software-code-audit", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "inLanguage": "en-AU", "author": {"@type": "Person", "name": "Taimoor Ahmed", "url": "https://brolgo.com.au/about"}, "publisher": {"@type": "Organization", "name": "Brolgo", "logo": {"@type": "ImageObject", "url": "https://brolgo.com.au/apple-touch-icon.png"}}, "mainEntityOfPage": "https://brolgo.com.au/insights-software-code-audit", "image": "https://brolgo.com.au/og/insights-software-code-audit.jpg"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long does a code audit take?", "acceptedAnswer": {"@type": "Answer", "text": "For a typical small business or startup app, a few days to a couple of weeks, depending on its size and how many services it connects to. Our free health check comes back within 3 business days and shows whether a deeper look is needed."}}, {"@type": "Question", "name": "How much does a software code audit cost?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the size of the app and how deep the audit goes. Our app production review is a fixed $990 for a full written report and a fixed quote, and the fee is credited if we do the work. For wider budgets, see our app development cost guide."}}, {"@type": "Question", "name": "What is the difference between a code review and a code audit?", "acceptedAnswer": {"@type": "Answer", "text": "A code review checks one change at a time, usually by someone on the same team. A code audit is a one off, independent look at the whole app, including its data, hosting and accounts. Teams need reviews every day, while audits are for big moments like launch or handover."}}, {"@type": "Question", "name": "Can AI tools audit my code?", "acceptedAnswer": {"@type": "Answer", "text": "AI tools and scanners catch common issues quickly and are worth running. What they miss is business context: who should see what, how money moves through the app, and who owns the accounts. Use them as a first pass, not the final word."}}]}</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Brolgo home">
+      <svg class="logo" viewBox="521.80 458.25 229.13 83.43" aria-hidden="true">
+        <path fill="currentColor" d="M682.75 517.04C681.25 517.57 679.61 517.69 678.74 517.86C672.88 517.66 669.05 515.54 666.24 510.71C664.79 508.22 664.50 505.19 665.56 502.51C669.38 492.89 681.16 491.17 687.58 497.49C694.02 503.85 691.47 513.94 682.75 517.04ZM692.70 490.57C691.39 489.76 690.40 489.07 689.35 488.51C682.48 484.83 675.41 484.51 668.36 487.81C655.26 493.94 652.41 510.17 662.62 520.00C669.44 526.58 680.75 527.94 689.14 523.19C690.30 522.54 690.80 522.17 692.07 521.37L692.09 532.95L665.11 532.95L665.11 541.68L692.20 541.68C696.98 541.68 701.52 537.70 701.52 532.92L701.52 485.96L692.70 485.96L692.70 490.57ZM549.54 517.05C548.08 517.54 546.51 517.71 545.00 518.03C540.85 517.80 537.31 516.44 534.66 513.23C530.67 508.40 530.96 501.94 535.50 497.59C539.33 493.91 543.95 492.80 549.04 494.46C553.84 496.03 556.96 499.24 557.77 504.42C558.61 509.70 555.10 515.17 549.54 517.05ZM538.11 486.72C536.04 487.43 534.07 488.49 531.83 489.49L531.82 473.46L522.96 473.46C522.96 483.13 522.96 496.82 523.01 506.49C523.04 510.29 524.30 513.76 526.48 516.84C534.14 527.66 550.70 529.24 560.34 520.09C568.30 512.55 568.90 501.11 561.78 493.05C556.06 486.57 546.28 483.91 538.11 486.72ZM630.72 508.31C629.51 513.91 623.97 517.97 616.69 517.83C612.36 517.52 608.13 515.32 605.98 510.24C604.06 505.74 605.09 501.57 608.28 497.94C611.76 493.99 617.94 492.68 623.04 494.74C628.78 497.06 631.94 502.64 630.72 508.31ZM618.04 485.54C616.70 485.68 615.34 485.75 614.02 485.99C612.69 486.23 611.37 486.56 610.10 487.01C596.04 491.94 591.78 508.79 601.89 519.42C610.09 528.04 625.14 528.27 633.60 519.90C637.98 515.56 640.32 510.30 639.59 504.15C638.29 493.20 629.37 485.70 618.04 485.54ZM728.89 517.82C728.22 517.89 727.54 517.91 727.28 517.93C719.47 517.87 713.87 512.36 714.13 505.30C714.26 501.81 715.88 499.01 718.56 496.89C722.58 493.71 727.09 492.92 731.89 494.81C736.39 496.59 739.17 499.89 739.79 504.77C740.59 511.05 735.55 517.04 728.89 517.82ZM746.78 497.79C742.85 489.65 735.82 486.08 727.01 485.69C723.48 485.67 720.18 486.52 717.02 487.96C706.03 492.95 702.06 506.40 708.58 516.54C715.19 526.80 730.32 529.30 740.44 521.80C748.19 516.06 750.93 506.40 746.78 497.79ZM643.67 473.66H652.52V525.59H643.67ZZM570.81 494.04C570.73 494.54 570.69 495.05 570.69 495.58L570.69 525.58L579.54 525.58L579.53 494.59L596.12 494.59L596.13 485.73L580.54 485.73C575.63 485.73 571.55 489.33 570.81 494.04Z"/>
+        <path class="head" d="M527.67 469.99C530.91 469.99 533.53 467.36 533.53 464.12C533.53 460.88 530.91 458.25 527.67 458.25C524.43 458.25 521.80 460.88 521.80 464.12C521.80 467.36 524.43 469.99 527.67 469.99Z"/>
+      </svg>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="siteNav" aria-label="Main">
+      <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/work">Our work</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/insights" aria-current="page">Insights</a></li>
+          <li><a href="/contact">Contact</a></li>
+      </ul>
+      <a class="btn" href="/contact">Talk to us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Vibe coded apps</p>
+      <h1>Software code audit: what it is, what you get and when you need one</h1>
+      <p class="meta">By Taimoor Ahmed · 7 min read</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <article class="article">
+<p>A <strong>software code audit</strong> is an independent check of the code, database, hosting and accounts behind your app, done by someone who didn't build it. <strong>You need one before real customers arrive, before you raise money or sell, when you take over an app from another developer, or when every change seems to break something.</strong> A good audit ends with a short, ranked list of what to fix now, what can wait, and roughly what it will take.</p>
+<p>We do this work most weeks, mostly on apps built with Lovable, Bolt, Replit and Cursor, and on apps handed over by freelancers. Here's what an audit really covers, what you should walk away with, and how to tell a useful one from a box ticking exercise.</p>
+<figure><img src="img/code-audit-looking-behind-the-wall.webp" alt="Illustration of a man shining a torch at a tidy house where a cut away wall shows tangled wiring inside" width="1440" height="960"><figcaption>From the front your app looks fine. An audit looks behind the wall.</figcaption></figure>
+<h2>What a software code audit actually checks</h2>
+<p>The code is only part of it. Most of the serious problems we find live around the code, not in it. A proper audit looks at seven things:</p>
+<ol>
+<li><strong>Security.</strong> Who can see whose data, where secret keys live, how logins work, and whether every page and action checks the user. In vibe coded apps, missing row level security is still the most common problem, and our <a href="/insights-lovable-app-security">Lovable app security checklist</a> explains why.</li>
+<li><strong>Data and backups.</strong> How the database is set up, whether backups exist, and whether anyone has ever tried restoring one.</li>
+<li><strong>Accounts and ownership.</strong> Who owns the GitHub repository, hosting, domain, database and payment accounts. Shared logins and a freelancer's personal account are very common.</li>
+<li><strong>Code quality.</strong> Duplicate logic, dead code, old packages with known flaws, and whether another developer could pick it up without starting again.</li>
+<li><strong>Hosting and releases.</strong> How changes go live, whether there's a test version, and what happens when a release goes wrong.</li>
+<li><strong>Monitoring.</strong> Whether you'd know about an error before a customer emails you.</li>
+<li><strong>Fit for what's next.</strong> Whether the structure can carry the features on your roadmap, such as team accounts, payments or a lot more users.</li>
+</ol>
+<h2>When do you need a code audit?</h2>
+<p>Not every app needs one. A weekend prototype with three test users doesn't. These are the moments when an app code audit pays for itself:</p>
+<ul>
+<li><strong>Before real customers or their data arrive.</strong> Fixing a hole before launch is far cheaper than fixing it after a breach. Our <a href="/insights-launch-checklist">launch checklist for Lovable and Bolt apps</a> covers the basics you can check yourself first.</li>
+<li><strong>When you inherit an app.</strong> A freelancer moved on, a cofounder left, or you bought a business that came with software nobody fully understands.</li>
+<li><strong>Before you raise money or sell.</strong> Investors and buyers ask technical questions, and a big customer may send you a security questionnaire.</li>
+<li><strong>When every fix breaks something else.</strong> That's a sign the structure needs attention. An audit tells you whether to <a href="/insights-rebuild-or-refactor-mvp">rebuild or refactor your MVP</a>, based on facts rather than gut feel.</li>
+<li><strong>Before you choose a new developer.</strong> An audit gives every developer the same facts to quote against, so you can compare quotes fairly. It also helps when deciding between a <a href="/insights-freelance-developer-vs-agency">freelance developer or an agency</a>.</li>
+</ul>
+<figure><img src="img/inheriting-an-app-from-old-developer.webp" alt="Illustration of a worried woman holding a box of tangled cables labelled Logins while a man waves goodbye from a doorway" width="1440" height="960" loading="lazy"><figcaption>When a developer moves on, you often inherit a box of loose ends.</figcaption></figure>
+<div class="cta-box"><p>Not sure what's hiding in your app? Start with our free app health check: a short recorded video walking through the top risks we find in your app, so you know if a full audit is worth it.</p><p><a class="btn" href="/contact?service=healthcheck">Get your free health check</a></p></div>
+<h2>Code audit vs code review vs penetration test</h2>
+<p>These get mixed up a lot, but they answer different questions.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Check</th><th>What it is</th><th>Question it answers</th><th>Best for</th></tr></thead>
+<tbody>
+<tr><td>Code review</td><td>A developer checks one change before it goes live</td><td>Is this change safe and sensible?</td><td>Day to day work in a team</td></tr>
+<tr><td>Software code audit</td><td>An independent look at the whole app, its data and its accounts</td><td>Is this app safe, owned and ready for what's next?</td><td>Launch, handover, investment and big decisions</td></tr>
+<tr><td>Penetration test</td><td>Security specialists try to break in from outside</td><td>Can an attacker get in?</td><td>Apps holding sensitive data, or when a contract requires it</td></tr>
+<tr><td>Automated scan</td><td>A tool flags known issues in the code and packages</td><td>Are there obvious known flaws?</td><td>A cheap first pass, not a verdict</td></tr>
+</tbody>
+</table></div>
+<p>For most small business and startup apps, the audit comes first. A penetration test on an app with obvious holes mostly confirms what an audit would have found for less money.</p>
+<h2>What you should get back from a code audit</h2>
+<p>The report is the product. If you can't act on it, it wasn't worth paying for. A good one gives you five things:</p>
+<ol>
+<li><strong>A plain English summary</strong> a non technical owner can read in five minutes.</li>
+<li><strong>Findings ranked by risk</strong>, so you know what to fix now, what to fix soon and what can wait.</li>
+<li><strong>Why each problem matters to your business</strong>, not just to developers.</li>
+<li><strong>A rough effort or cost for the fixes</strong>, so you can plan. Our <a href="/insights-app-development-cost-australia">app development cost guide for Australia</a> helps you sense check the bigger numbers.</li>
+<li><strong>A clear recommendation</strong>: keep going, refactor, or rebuild parts of it.</li>
+</ol>
+<figure><img src="img/code-audit-findings-now-soon-later.webp" alt="Illustration of a woman dropping a page into the first of three crates labelled Now, Soon and Later" width="1440" height="960" loading="lazy"><figcaption>A useful audit sorts problems by urgency, so you know where to start.</figcaption></figure>
+<h2>The mistake we see most: an audit that's just a scanner report</h2>
+<p>Some audits are a 60 page export from an automated tool. Hundreds of "issues", most of them noise, none of them ranked by what matters to your business. Owners either panic or ignore the lot.</p>
+<p>Tools are useful, and we use them too. But the problems that hurt small apps are usually ones a tool can't see. A database rule that lets any logged in user read every customer's records. A payment webhook nobody checks. A production database that only exists in a former contractor's account. Finding those takes a person who reads the code and asks how your business really uses the app.</p>
+<p>So <strong>what we check first</strong>, in this order: who owns the accounts, whether one customer can see another customer's data, where the secret keys are, and whether a backup has ever been restored. Those four answers tell us most of what we need to know in the first hour.</p>
+<h2>How to prepare for a source code review</h2>
+<p>A little preparation saves time and money, whoever does the audit.</p>
+<ul>
+<li>Give read access to the code repository, ideally one that sits in your own GitHub account.</li>
+<li>List every service the app uses: hosting, database, email, payments and any AI tools.</li>
+<li>Note the features that matter most, and anything that's broken or worrying you.</li>
+<li>Share what's coming next on your roadmap, so the audit can judge whether the foundations will hold.</li>
+<li>Think about what personal information your app holds. The Australian Government's voluntary <a href="https://www.homeaffairs.gov.au/about-us/our-portfolios/cyber-security/app-code-of-practice" target="_blank" rel="noopener">app code of practice for developers</a> is a handy reference for good privacy and security habits.</li>
+</ul>
+<h2>Common questions</h2>
+<div class="faq">
+<h3>How long does a code audit take?</h3>
+<p>For a typical small business or startup app, a few days to a couple of weeks, depending on its size and how many services it connects to. Our free health check comes back within 3 business days and shows whether a deeper look is needed.</p>
+<h3>How much does a software code audit cost?</h3>
+<p>It depends on the size of the app and how deep the audit goes. Our app production review is a fixed $990 for a full written report and a fixed quote, and the fee is credited if we do the work. For wider budgets, see our app development cost guide.</p>
+<h3>What is the difference between a code review and a code audit?</h3>
+<p>A code review checks one change at a time, usually by someone on the same team. A code audit is a one off, independent look at the whole app, including its data, hosting and accounts. Teams need reviews every day, while audits are for big moments like launch or handover.</p>
+<h3>Can AI tools audit my code?</h3>
+<p>AI tools and scanners catch common issues quickly and are worth running. What they miss is business context: who should see what, how money moves through the app, and who owns the accounts. Use them as a first pass, not the final word.</p>
+</div>
+<h2>Your next step</h2>
+<p>If you're about to launch, take over an app or make a big decision about one, start with facts. Our <a href="/contact?service=healthcheck">free app health check</a> is a 15 minute recorded video of the top 3 to 5 risks in your app, delivered in 3 business days. If you want the full picture, our <a href="/services#review-offer">$990 app production review</a> is a complete software code audit with a written report and a fixed quote. You can also read how we take <a href="/lovable-developer-australia">vibe coded apps to production</a>. We're based in Brisbane, you deal with one local point of contact the whole way through, and you own your code and accounts.</p>
+        <a class="back" href="/insights">← All insights</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap row">
+      <div class="sec-head" style="margin-bottom:0">
+        <p class="eyebrow">Let's talk</p>
+        <h2>Want a second pair of eyes?</h2>
+        <p>Tell us what you're working on and we'll give you an honest view.</p>
+      </div>
+      <a class="btn" href="/contact">Get in touch</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="about">
+      <a class="brand" href="/" aria-label="Brolgo home">
+      <svg class="logo" viewBox="521.80 458.25 229.13 83.43" aria-hidden="true">
+        <path fill="currentColor" d="M682.75 517.04C681.25 517.57 679.61 517.69 678.74 517.86C672.88 517.66 669.05 515.54 666.24 510.71C664.79 508.22 664.50 505.19 665.56 502.51C669.38 492.89 681.16 491.17 687.58 497.49C694.02 503.85 691.47 513.94 682.75 517.04ZM692.70 490.57C691.39 489.76 690.40 489.07 689.35 488.51C682.48 484.83 675.41 484.51 668.36 487.81C655.26 493.94 652.41 510.17 662.62 520.00C669.44 526.58 680.75 527.94 689.14 523.19C690.30 522.54 690.80 522.17 692.07 521.37L692.09 532.95L665.11 532.95L665.11 541.68L692.20 541.68C696.98 541.68 701.52 537.70 701.52 532.92L701.52 485.96L692.70 485.96L692.70 490.57ZM549.54 517.05C548.08 517.54 546.51 517.71 545.00 518.03C540.85 517.80 537.31 516.44 534.66 513.23C530.67 508.40 530.96 501.94 535.50 497.59C539.33 493.91 543.95 492.80 549.04 494.46C553.84 496.03 556.96 499.24 557.77 504.42C558.61 509.70 555.10 515.17 549.54 517.05ZM538.11 486.72C536.04 487.43 534.07 488.49 531.83 489.49L531.82 473.46L522.96 473.46C522.96 483.13 522.96 496.82 523.01 506.49C523.04 510.29 524.30 513.76 526.48 516.84C534.14 527.66 550.70 529.24 560.34 520.09C568.30 512.55 568.90 501.11 561.78 493.05C556.06 486.57 546.28 483.91 538.11 486.72ZM630.72 508.31C629.51 513.91 623.97 517.97 616.69 517.83C612.36 517.52 608.13 515.32 605.98 510.24C604.06 505.74 605.09 501.57 608.28 497.94C611.76 493.99 617.94 492.68 623.04 494.74C628.78 497.06 631.94 502.64 630.72 508.31ZM618.04 485.54C616.70 485.68 615.34 485.75 614.02 485.99C612.69 486.23 611.37 486.56 610.10 487.01C596.04 491.94 591.78 508.79 601.89 519.42C610.09 528.04 625.14 528.27 633.60 519.90C637.98 515.56 640.32 510.30 639.59 504.15C638.29 493.20 629.37 485.70 618.04 485.54ZM728.89 517.82C728.22 517.89 727.54 517.91 727.28 517.93C719.47 517.87 713.87 512.36 714.13 505.30C714.26 501.81 715.88 499.01 718.56 496.89C722.58 493.71 727.09 492.92 731.89 494.81C736.39 496.59 739.17 499.89 739.79 504.77C740.59 511.05 735.55 517.04 728.89 517.82ZM746.78 497.79C742.85 489.65 735.82 486.08 727.01 485.69C723.48 485.67 720.18 486.52 717.02 487.96C706.03 492.95 702.06 506.40 708.58 516.54C715.19 526.80 730.32 529.30 740.44 521.80C748.19 516.06 750.93 506.40 746.78 497.79ZM643.67 473.66H652.52V525.59H643.67ZZM570.81 494.04C570.73 494.54 570.69 495.05 570.69 495.58L570.69 525.58L579.54 525.58L579.53 494.59L596.12 494.59L596.13 485.73L580.54 485.73C575.63 485.73 571.55 489.33 570.81 494.04Z"/>
+        <path class="head" d="M527.67 469.99C530.91 469.99 533.53 467.36 533.53 464.12C533.53 460.88 530.91 458.25 527.67 458.25C524.43 458.25 521.80 460.88 521.80 464.12C521.80 467.36 524.43 469.99 527.67 469.99Z"/>
+      </svg>
+      </a>
+      <p>Custom software for Australian businesses. We take vibe coded apps and MVPs to production, build software from scratch and help it scale.</p>
+    </div>
+    <div>
+      <p class="foot-h">Services</p>
+      <ul>
+        <li><a href="/lovable-developer-australia">Vibe coded apps to production</a></li>
+        <li><a href="/custom-software-brisbane">Custom software Brisbane</a></li>
+        <li><a href="/mvp-development-brisbane">MVP development Brisbane</a></li>
+        <li><a href="/services#automation">AI automation</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="foot-h">Company</p>
+      <ul>
+        <li><a href="/work">Our work</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/insights">Insights</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="https://www.linkedin.com/company/brolgo" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="legal">
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Brolgo</span>
+      <span><a href="mailto:info@brolgo.com.au">info@brolgo.com.au</a> · <a href="tel:+61492829450">0492 829 450</a> · Brisbane, Australia</span>
+    </div>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
