@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leaked API Key? What to Do in the First Hour | Brolgo</title>
+<meta name="description" content="Leaked an API key or pushed your .env file to GitHub? What to do in the first hour, step by step, for Supabase, Stripe and AI keys. Get help fast.">
+<meta property="og:title" content="Leaked API Key? What to Do in the First Hour | Brolgo">
+<meta property="og:description" content="Leaked an API key or pushed your .env file to GitHub? What to do in the first hour, step by step, for Supabase, Stripe and AI keys. Get help fast.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://brolgo.com.au/insights-leaked-api-key">
+<meta property="og:url" content="https://brolgo.com.au/insights-leaked-api-key">
+<meta property="og:site_name" content="Brolgo">
+<meta property="og:locale" content="en_AU">
+<meta property="og:image" content="https://brolgo.com.au/og/insights-leaked-api-key.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Leaked API Key? What to Do in the First Hour | Brolgo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Leaked API Key? What to Do in the First Hour | Brolgo">
+<meta name="twitter:description" content="Leaked an API key or pushed your .env file to GitHub? What to do in the first hour, step by step, for Supabase, Stripe and AI keys. Get help fast.">
+<meta name="twitter:image" content="https://brolgo.com.au/og/insights-leaked-api-key.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Leaked API key? What to do in the first hour", "description": "Leaked an API key or pushed your .env file to GitHub? What to do in the first hour, step by step, for Supabase, Stripe and AI keys. Get help fast.", "url": "https://brolgo.com.au/insights-leaked-api-key", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "inLanguage": "en-AU", "author": {"@type": "Person", "name": "Taimoor Ahmed", "url": "https://brolgo.com.au/about"}, "publisher": {"@type": "Organization", "name": "Brolgo", "logo": {"@type": "ImageObject", "url": "https://brolgo.com.au/apple-touch-icon.png"}}, "mainEntityOfPage": "https://brolgo.com.au/insights-leaked-api-key", "image": "https://brolgo.com.au/og/insights-leaked-api-key.jpg"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happens if my API key is leaked?", "acceptedAnswer": {"@type": "Answer", "text": "Anyone who finds it can use it as if they were your app. Depending on the key, that could mean running up an AI bill, reading or deleting your data, or sending emails in your name. The fix is to replace the key and switch the old one off straight away."}}, {"@type": "Question", "name": "Is it safe to have my Supabase anon key in the frontend?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, the anon or publishable key is designed to be public. It's only safe if row level security is turned on for every table, because the key gets whatever your rules allow. The service_role or secret key must never be in the browser."}}, {"@type": "Question", "name": "I pushed my .env file to GitHub. Should I delete the repo?", "acceptedAnswer": {"@type": "Answer", "text": "Deleting the repo doesn't help, because copies may already exist. Rotate every key in that file first. Then remove the file, add .env to your .gitignore, and clean the history later if you want to."}}, {"@type": "Question", "name": "Do I have to report a leaked API key?", "acceptedAnswer": {"@type": "Answer", "text": "A leaked key on its own usually isn't something you report. If it could reach customers' personal information and someone may have used it, check whether the Notifiable Data Breaches scheme applies to your business. When in doubt, get advice."}}]}</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Brolgo home">
+      <svg class="logo" viewBox="521.80 458.25 229.13 83.43" aria-hidden="true">
+        <path fill="currentColor" d="M682.75 517.04C681.25 517.57 679.61 517.69 678.74 517.86C672.88 517.66 669.05 515.54 666.24 510.71C664.79 508.22 664.50 505.19 665.56 502.51C669.38 492.89 681.16 491.17 687.58 497.49C694.02 503.85 691.47 513.94 682.75 517.04ZM692.70 490.57C691.39 489.76 690.40 489.07 689.35 488.51C682.48 484.83 675.41 484.51 668.36 487.81C655.26 493.94 652.41 510.17 662.62 520.00C669.44 526.58 680.75 527.94 689.14 523.19C690.30 522.54 690.80 522.17 692.07 521.37L692.09 532.95L665.11 532.95L665.11 541.68L692.20 541.68C696.98 541.68 701.52 537.70 701.52 532.92L701.52 485.96L692.70 485.96L692.70 490.57ZM549.54 517.05C548.08 517.54 546.51 517.71 545.00 518.03C540.85 517.80 537.31 516.44 534.66 513.23C530.67 508.40 530.96 501.94 535.50 497.59C539.33 493.91 543.95 492.80 549.04 494.46C553.84 496.03 556.96 499.24 557.77 504.42C558.61 509.70 555.10 515.17 549.54 517.05ZM538.11 486.72C536.04 487.43 534.07 488.49 531.83 489.49L531.82 473.46L522.96 473.46C522.96 483.13 522.96 496.82 523.01 506.49C523.04 510.29 524.30 513.76 526.48 516.84C534.14 527.66 550.70 529.24 560.34 520.09C568.30 512.55 568.90 501.11 561.78 493.05C556.06 486.57 546.28 483.91 538.11 486.72ZM630.72 508.31C629.51 513.91 623.97 517.97 616.69 517.83C612.36 517.52 608.13 515.32 605.98 510.24C604.06 505.74 605.09 501.57 608.28 497.94C611.76 493.99 617.94 492.68 623.04 494.74C628.78 497.06 631.94 502.64 630.72 508.31ZM618.04 485.54C616.70 485.68 615.34 485.75 614.02 485.99C612.69 486.23 611.37 486.56 610.10 487.01C596.04 491.94 591.78 508.79 601.89 519.42C610.09 528.04 625.14 528.27 633.60 519.90C637.98 515.56 640.32 510.30 639.59 504.15C638.29 493.20 629.37 485.70 618.04 485.54ZM728.89 517.82C728.22 517.89 727.54 517.91 727.28 517.93C719.47 517.87 713.87 512.36 714.13 505.30C714.26 501.81 715.88 499.01 718.56 496.89C722.58 493.71 727.09 492.92 731.89 494.81C736.39 496.59 739.17 499.89 739.79 504.77C740.59 511.05 735.55 517.04 728.89 517.82ZM746.78 497.79C742.85 489.65 735.82 486.08 727.01 485.69C723.48 485.67 720.18 486.52 717.02 487.96C706.03 492.95 702.06 506.40 708.58 516.54C715.19 526.80 730.32 529.30 740.44 521.80C748.19 516.06 750.93 506.40 746.78 497.79ZM643.67 473.66H652.52V525.59H643.67ZZM570.81 494.04C570.73 494.54 570.69 495.05 570.69 495.58L570.69 525.58L579.54 525.58L579.53 494.59L596.12 494.59L596.13 485.73L580.54 485.73C575.63 485.73 571.55 489.33 570.81 494.04Z"/>
+        <path class="head" d="M527.67 469.99C530.91 469.99 533.53 467.36 533.53 464.12C533.53 460.88 530.91 458.25 527.67 458.25C524.43 458.25 521.80 460.88 521.80 464.12C521.80 467.36 524.43 469.99 527.67 469.99Z"/>
+      </svg>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="siteNav" aria-label="Main">
+      <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/work">Our work</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/insights" aria-current="page">Insights</a></li>
+          <li><a href="/contact">Contact</a></li>
+      </ul>
+      <a class="btn" href="/contact">Talk to us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Vibe coded apps</p>
+      <h1>Leaked API key? What to do in the first hour</h1>
+      <p class="meta">By Taimoor Ahmed · 6 min read</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <article class="article">
+<p>You open GitHub and there it is: your secret key, sitting in a public file. Or a friend points out that your app's code shows a key anyone can copy. Don't panic, but don't wait either. <strong>If you've leaked an API key, replace it straight away: make a new key, put it in your app, switch the old one off, then check what the old key was used for. Deleting the file or the commit doesn't fix it, because copies may already exist.</strong></p>
+<p>This guide walks through the first hour, step by step, in plain English. It's written for founders and business owners with apps built in Lovable, Bolt, Replit or Cursor, where we see this happen most.</p>
+<figure><img src="img/leaked-api-key-change-the-locks.webp" alt="Illustration of a woman at her front door holding up a new red key, with the old lock and key left on the ground" width="1440" height="960"><figcaption>A leaked key is a lost house key. You don't hide it better, you change the lock.</figcaption></figure>
+<h2>First, is it really a leak?</h2>
+<p>Some keys are made to sit in the browser, and we often hear from people worried about a key that's perfectly safe. Others are the keys to everything. Here's how to tell them apart.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Key</th><th>Safe in the browser?</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Supabase anon or publishable key</td><td>Yes, if your database rules are on</td><td>It only gets what your row level security allows</td></tr>
+<tr><td>Supabase service_role or secret key</td><td>No</td><td>It skips every database rule and can read or delete anything</td></tr>
+<tr><td>Stripe publishable key (pk_)</td><td>Yes</td><td>It can only start a payment, not move money</td></tr>
+<tr><td>Stripe secret key (sk_ or rk_)</td><td>No</td><td>It can see customers, issue refunds and change your account</td></tr>
+<tr><td>OpenAI, Anthropic or other AI keys</td><td>No</td><td>Anyone holding it can run up your bill</td></tr>
+<tr><td>Email, SMS or database passwords</td><td>No</td><td>They can send messages as you or open your data</td></tr>
+</tbody>
+</table></div>
+<p>A safe key in the browser is fine. <strong>A safe key with no database rules behind it is not.</strong> If you're unsure about yours, our <a href="/insights-lovable-app-security">Lovable app security checklist</a> explains row level security in plain words.</p>
+<h2>Leaked API key: what to do in the first hour</h2>
+<p>Work through these in order. The first three take minutes, not days.</p>
+<ol>
+<li><strong>Make a new key.</strong> Create a replacement in the provider's dashboard before you switch anything off, so you're ready to swap it in.</li>
+<li><strong>Put the new key where it belongs.</strong> Add it to your host's environment variables or your server functions, never into the code or the browser. Redeploy so the app uses it.</li>
+<li><strong>Switch the old key off.</strong> Revoke, delete or roll it. If you can see it being misused right now, switch it off first, even if part of your app breaks for a few minutes. A short outage beats a stranger with your keys.</li>
+<li><strong>Check what the old key did.</strong> Look at usage, logs and billing for the time the key was exposed. More on this below.</li>
+<li><strong>Find how it got out.</strong> A public repo, a key pasted into frontend code, a screenshot, a screen recording or a shared chat. Close that gap, or the new key will leak the same way.</li>
+<li><strong>Write down what happened.</strong> Note when you found it, what the key could reach and what you changed. You'll need this if customer data was involved.</li>
+</ol>
+<div class="cta-box"><p>Found one leaked key? There are often others nearby. We'll look over your app and record a free 15 minute video showing the top risks we find, keys included, within 3 business days.</p><p><a class="btn" href="/contact?service=healthcheck">Get your free health check</a></p></div>
+<h2>Why deleting the commit doesn't fix an exposed API key</h2>
+<p>This is the mistake we see most. Someone spots a pushed .env file on GitHub, deletes it, and thinks the problem is gone. It isn't.</p>
+<ul>
+<li><strong>Git keeps history.</strong> Deleting a file only hides it from the latest version. The old commit still holds the key.</li>
+<li><strong>Copies spread fast.</strong> Forks, clones and automated scanners can grab a public key within minutes. You can't take back what's already been copied.</li>
+<li><strong>Rewriting history is slow and risky.</strong> It can break things for anyone else working on the code, and it still doesn't touch the copies.</li>
+</ul>
+<p><a href="https://docs.github.com/en/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret" target="_blank" rel="noopener">GitHub's own guide to a leaked secret</a> says the same thing: revoking the key is the most important step, and removing it from your code is not enough.</p>
+<figure><img src="img/deleted-commit-copies-already-taken.webp" alt="Illustration of a man taking a notice off a public board while two people beside him already hold copies" width="1440" height="960" loading="lazy"><figcaption>Taking the notice down doesn't help if people already copied it.</figcaption></figure>
+<h2>How to rotate API keys in Supabase, Stripe and AI tools</h2>
+<ul>
+<li><strong>Supabase secret keys.</strong> If you use the newer secret keys, you can create a new one and delete the leaked one on its own. Follow <a href="https://supabase.com/docs/guides/security/rotate-leaked-api-keys" target="_blank" rel="noopener">Supabase's guide to rotating a leaked key</a>, and remember deleting a secret key can't be undone.</li>
+<li><strong>Supabase legacy service_role key.</strong> This one is trickier. Turning off the legacy keys turns off the old anon key too, so your app's browser code has to move to a publishable key first. Plan for a short window where things may break.</li>
+<li><strong>Stripe.</strong> Roll the secret key in the dashboard and choose when the old one stops working. Then update your server and any webhook code. If payments run through your app, our <a href="/insights-lovable-stripe-integration">Lovable Stripe integration guide</a> covers what else to test.</li>
+<li><strong>AI keys.</strong> Delete the old key, make a new one, and set a monthly spending limit while you're there. Leaked AI keys are usually abused to run up a bill on your account.</li>
+</ul>
+<h2>After the first hour: check for damage</h2>
+<p>Once the old key is dead, find out if anyone used it. Look at:</p>
+<ul>
+<li><strong>Billing and usage</strong> for spikes you can't explain, especially on AI and SMS accounts.</li>
+<li><strong>Database and auth logs</strong> for reads, exports or new admin users you didn't create.</li>
+<li><strong>Stripe events</strong> for refunds, payouts or changed bank details.</li>
+</ul>
+<p>If the key could reach customers' personal details and someone may have used it, Australian privacy law may come into play. Businesses covered by the Privacy Act have to assess a suspected data breach and tell people if it's likely to cause serious harm. Our guide to an <a href="/insights-app-privacy-policy-australia">app privacy policy in Australia</a> explains who's covered.</p>
+<figure><img src="img/check-logs-for-who-used-the-key.webp" alt="Illustration of a man with a magnifying glass following footprints from an open door to a pulled out drawer" width="1440" height="960" loading="lazy"><figcaption>Changing the key stops new visits. The logs tell you who already came in.</figcaption></figure>
+<h2>How keys leak in vibe coded apps, and how to stop the next one</h2>
+<p>When we review an app, we start with the git history and the code that reaches the browser. In AI built apps, the same few leaks come up again and again:</p>
+<ul>
+<li><strong>The AI put the key in the frontend</strong> to make a feature work quickly. It runs fine, and the key ships to every visitor.</li>
+<li><strong>A .env file was committed</strong> months ago and deleted later, still sitting in history.</li>
+<li><strong>A key was pasted into a chat or prompt</strong> and then copied into code by the tool.</li>
+<li><strong>A dev server was left open on the internet.</strong> The recent Vite flaw was used to steal exactly these keys, which we cover in our <a href="/insights-cursor-app-to-production">Cursor app to production guide</a>.</li>
+</ul>
+<p>To stop the next one: keep secret keys only in server functions and host settings, add .env to your .gitignore, turn on GitHub secret scanning and push protection, give each key the smallest access it needs, and set spending limits. Our <a href="/insights-launch-checklist">launch checklist for AI built apps</a> covers the rest.</p>
+<h2>Common questions</h2>
+<div class="faq">
+<h3>What happens if my API key is leaked?</h3>
+<p>Anyone who finds it can use it as if they were your app. Depending on the key, that could mean running up an AI bill, reading or deleting your data, or sending emails in your name. The fix is to replace the key and switch the old one off straight away.</p>
+<h3>Is it safe to have my Supabase anon key in the frontend?</h3>
+<p>Yes, the anon or publishable key is designed to be public. It's only safe if row level security is turned on for every table, because the key gets whatever your rules allow. The service_role or secret key must never be in the browser.</p>
+<h3>I pushed my .env file to GitHub. Should I delete the repo?</h3>
+<p>Deleting the repo doesn't help, because copies may already exist. Rotate every key in that file first. Then remove the file, add .env to your .gitignore, and clean the history later if you want to.</p>
+<h3>Do I have to report a leaked API key?</h3>
+<p>A leaked key on its own usually isn't something you report. If it could reach customers' personal information and someone may have used it, check whether the Notifiable Data Breaches scheme applies to your business. When in doubt, get advice.</p>
+</div>
+<h2>Your next step</h2>
+<p>Change the key first, then work out how it got out. If you'd like a second set of eyes, <a href="/contact?service=healthcheck">book a free app health check</a> and we'll show you the biggest risks in your app, leaked keys included. For the full picture, our <a href="/services#review-offer">$990 app production review</a> gives you a written report and a fixed quote, and the fee comes off the build. You can read more about how we take <a href="/lovable-developer-australia">vibe coded apps to production</a>. We're Brisbane based, you deal with one local point of contact, and you own your code and accounts.</p>
+        <a class="back" href="/insights">← All insights</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap row">
+      <div class="sec-head" style="margin-bottom:0">
+        <p class="eyebrow">Let's talk</p>
+        <h2>Want a second pair of eyes?</h2>
+        <p>Tell us what you're working on and we'll give you an honest view.</p>
+      </div>
+      <a class="btn" href="/contact">Get in touch</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="about">
+      <a class="brand" href="/" aria-label="Brolgo home">
+      <svg class="logo" viewBox="521.80 458.25 229.13 83.43" aria-hidden="true">
+        <path fill="currentColor" d="M682.75 517.04C681.25 517.57 679.61 517.69 678.74 517.86C672.88 517.66 669.05 515.54 666.24 510.71C664.79 508.22 664.50 505.19 665.56 502.51C669.38 492.89 681.16 491.17 687.58 497.49C694.02 503.85 691.47 513.94 682.75 517.04ZM692.70 490.57C691.39 489.76 690.40 489.07 689.35 488.51C682.48 484.83 675.41 484.51 668.36 487.81C655.26 493.94 652.41 510.17 662.62 520.00C669.44 526.58 680.75 527.94 689.14 523.19C690.30 522.54 690.80 522.17 692.07 521.37L692.09 532.95L665.11 532.95L665.11 541.68L692.20 541.68C696.98 541.68 701.52 537.70 701.52 532.92L701.52 485.96L692.70 485.96L692.70 490.57ZM549.54 517.05C548.08 517.54 546.51 517.71 545.00 518.03C540.85 517.80 537.31 516.44 534.66 513.23C530.67 508.40 530.96 501.94 535.50 497.59C539.33 493.91 543.95 492.80 549.04 494.46C553.84 496.03 556.96 499.24 557.77 504.42C558.61 509.70 555.10 515.17 549.54 517.05ZM538.11 486.72C536.04 487.43 534.07 488.49 531.83 489.49L531.82 473.46L522.96 473.46C522.96 483.13 522.96 496.82 523.01 506.49C523.04 510.29 524.30 513.76 526.48 516.84C534.14 527.66 550.70 529.24 560.34 520.09C568.30 512.55 568.90 501.11 561.78 493.05C556.06 486.57 546.28 483.91 538.11 486.72ZM630.72 508.31C629.51 513.91 623.97 517.97 616.69 517.83C612.36 517.52 608.13 515.32 605.98 510.24C604.06 505.74 605.09 501.57 608.28 497.94C611.76 493.99 617.94 492.68 623.04 494.74C628.78 497.06 631.94 502.64 630.72 508.31ZM618.04 485.54C616.70 485.68 615.34 485.75 614.02 485.99C612.69 486.23 611.37 486.56 610.10 487.01C596.04 491.94 591.78 508.79 601.89 519.42C610.09 528.04 625.14 528.27 633.60 519.90C637.98 515.56 640.32 510.30 639.59 504.15C638.29 493.20 629.37 485.70 618.04 485.54ZM728.89 517.82C728.22 517.89 727.54 517.91 727.28 517.93C719.47 517.87 713.87 512.36 714.13 505.30C714.26 501.81 715.88 499.01 718.56 496.89C722.58 493.71 727.09 492.92 731.89 494.81C736.39 496.59 739.17 499.89 739.79 504.77C740.59 511.05 735.55 517.04 728.89 517.82ZM746.78 497.79C742.85 489.65 735.82 486.08 727.01 485.69C723.48 485.67 720.18 486.52 717.02 487.96C706.03 492.95 702.06 506.40 708.58 516.54C715.19 526.80 730.32 529.30 740.44 521.80C748.19 516.06 750.93 506.40 746.78 497.79ZM643.67 473.66H652.52V525.59H643.67ZZM570.81 494.04C570.73 494.54 570.69 495.05 570.69 495.58L570.69 525.58L579.54 525.58L579.53 494.59L596.12 494.59L596.13 485.73L580.54 485.73C575.63 485.73 571.55 489.33 570.81 494.04Z"/>
+        <path class="head" d="M527.67 469.99C530.91 469.99 533.53 467.36 533.53 464.12C533.53 460.88 530.91 458.25 527.67 458.25C524.43 458.25 521.80 460.88 521.80 464.12C521.80 467.36 524.43 469.99 527.67 469.99Z"/>
+      </svg>
+      </a>
+      <p>Custom software for Australian businesses. We take vibe coded apps and MVPs to production, build software from scratch and help it scale.</p>
+    </div>
+    <div>
+      <p class="foot-h">Services</p>
+      <ul>
+        <li><a href="/lovable-developer-australia">Vibe coded apps to production</a></li>
+        <li><a href="/custom-software-brisbane">Custom software Brisbane</a></li>
+        <li><a href="/mvp-development-brisbane">MVP development Brisbane</a></li>
+        <li><a href="/services#automation">AI automation</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="foot-h">Company</p>
+      <ul>
+        <li><a href="/work">Our work</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/insights">Insights</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="https://www.linkedin.com/company/brolgo" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="legal">
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Brolgo</span>
+      <span><a href="mailto:info@brolgo.com.au">info@brolgo.com.au</a> · <a href="tel:+61492829450">0492 829 450</a> · Brisbane, Australia</span>
+    </div>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

@@ -241,10 +241,59 @@ def gardener():
     return o
 
 
+def locksmith():
+    o = floor(410) + f'<circle cx="150" cy="120" r="70" fill="{SAND}"/>'
+    o += f'<rect x="370" y="60" width="320" height="352" fill="{W}" stroke="{LINE}" stroke-width="3"/><path d="M350 64H710" stroke="{K}" stroke-width="12" stroke-linecap="round"/>'
+    o += f'<rect x="440" y="140" width="130" height="272" rx="4" fill="{R}"/><rect x="456" y="160" width="98" height="96" rx="4" fill="none" stroke="#A30014" stroke-width="5"/><rect x="456" y="276" width="98" height="110" rx="4" fill="none" stroke="#A30014" stroke-width="5"/>'
+    o += f'<rect x="452" y="268" width="26" height="44" rx="6" fill="{TAN}" stroke="{K}" stroke-width="4"/><circle cx="465" cy="284" r="5" fill="{K}"/><path d="M465 286v12" stroke="{K}" stroke-width="4" stroke-linecap="round"/>'
+    o += window(596, 150) if False else f'<rect x="596" y="150" width="70" height="110" rx="6" fill="{SAND}" stroke="{LINE}" stroke-width="5"/><path d="M631 150v110" stroke="{LINE}" stroke-width="5"/>'
+    # old lock and old key on the ground
+    o += f'<g transform="translate(560 446)"><rect x="-18" y="-14" width="36" height="28" rx="5" fill="{GREY}"/><path d="M-10 -14v-10a10 10 0 0 1 20 0v10" stroke="{GREY}" stroke-width="6" fill="none"/></g>'
+    o += f'<g transform="translate(620 452) rotate(14)"><circle r="8" fill="none" stroke="{GREY}" stroke-width="5"/><path d="M8 0H34M28 0v7" stroke="{GREY}" stroke-width="5" stroke-linecap="round"/></g>'
+    o += plant(80, 432, .95)
+    o += person(330, 440, 1.12, 'b', K, GREY, 'bun', K, la=((-48, -172), (-58, -224)), ra=((60, -150), (106, -142)), look=7)
+    # new key held up high, other hand on the lock
+    o += f'<g transform="translate(265 186) rotate(-30)"><circle r="13" fill="none" stroke="{R}" stroke-width="8"/><path d="M13 0H56M44 0v11M54 0v9" stroke="{R}" stroke-width="8" stroke-linecap="round"/></g>'
+    o += f'<circle cx="449" cy="281" r="10.6" fill="{SKIN["b"]}"/>'
+    return o
+
+
+def noticeboard():
+    o = floor(410) + f'<circle cx="600" cy="110" r="60" fill="{SAND}"/>'
+    o += f'<path d="M110 300V432M330 300V432" stroke="{K}" stroke-width="12"/><rect x="80" y="86" width="280" height="220" rx="8" fill="{TAN}" stroke="{K}" stroke-width="8"/>'
+    o += paper(104, 112, 70, 86, -4, 4) + paper(180, 200, 66, 84, 5, 4) + paper(110, 214, 50, 62, 3, 3)
+    o += f'<rect x="300" y="110" width="44" height="10" rx="3" fill="{K}" opacity=".12"/>'
+    o += person(420, 444, 1.1, 'a', TAN, K, 'beard', '#6B3F22', la=((-44, -184), (-70, -236)), ra=((44, -130), (38, -92)), look=-6, mood='worry')
+    o += f'<g transform="translate(330 190) rotate(-8)"><rect x="-34" y="-46" width="68" height="88" rx="5" fill="{R}"/><path d="M-22 -26h44M-22 -10h32M-22 6h40M-22 22h26" stroke="{W}" stroke-width="5" stroke-linecap="round"/></g>'
+    o += f'<circle cx="343" cy="180" r="10.5" fill="{SKIN["a"]}"/>'
+    copy = lambda x, y, r: f'<g transform="translate({x} {y}) rotate({r})"><rect x="-17" y="-22" width="34" height="44" rx="3" fill="{R}"/><path d="M-10 -11h20M-10 -2h14M-10 7h18" stroke="{W}" stroke-width="3" stroke-linecap="round"/></g>'
+    o += person(556, 436, .94, 'c', GREY, K, 'long', K, la=((-44, -130), (-38, -92)), ra=((50, -132), (78, -112)), look=8)
+    o += copy(562, 322, 8) + f'<circle cx="549" cy="330" r="9" fill="{SKIN["c"]}"/>'
+    o += person(660, 440, .98, 'd', K, GREY, 'short', '#3A241A', la=((-44, -130), (-38, -92)), ra=((44, -130), (38, -92)), look=8)
+    o += copy(668, 318, -6)
+    o += ''.join(f'<path d="M{x} {y}h-26" stroke="{TAN}" stroke-width="5" stroke-linecap="round"/>' for x, y in [(508, 250), (500, 272), (612, 240), (604, 262)])
+    return o
+
+
+def footprints():
+    o = floor(380) + f'<circle cx="400" cy="100" r="56" fill="{SAND}"/>'
+    o += f'<rect x="36" y="110" width="128" height="272" fill="{K}"/><path d="M164 110L222 128V364L164 382z" fill="{R}"/><circle cx="210" cy="250" r="6" fill="{K}"/><rect x="26" y="100" width="148" height="12" rx="6" fill="{K}"/>'
+    o += f'<rect x="548" y="150" width="140" height="232" rx="6" fill="{K}"/><rect x="560" y="164" width="116" height="60" rx="4" fill="{GREY}"/><path d="M548 270H688" stroke="{GREY}" stroke-width="5"/>'
+    o += f'<path d="M540 272H684L670 290H526z" fill="#A30014"/><rect x="526" y="290" width="144" height="54" rx="4" fill="{R}"/><rect x="578" y="310" width="40" height="9" rx="4" fill="{K}"/>' + paper(590, 254, 40, 34, -12, 2) + paper(552, 360, 46, 34, 16, 2)
+    for i, (x, y, r) in enumerate([(206, 400), (246, 424), (288, 444), (334, 458), (384, 462), (436, 454), (484, 436), (526, 412)][::1] and [(206, 400, 30), (246, 424, 24), (288, 444, 16), (334, 458, 6), (384, 462, -4), (436, 454, -14), (484, 436, -24), (526, 410, -32)]):
+        dy = -8 if i % 2 else 8
+        o += f'<g transform="translate({x} {y + dy}) rotate({r + 90})"><ellipse rx="11" ry="7" fill="{TAN}"/><ellipse cx="-17" rx="6" ry="6" fill="{TAN}"/></g>'
+    o += person(380, 400, .98, 'c', R, K, 'short', K, la=((-44, -130), (-38, -92)), ra=((56, -128), (84, -100)), look=-6)
+    o += f'<path d="M462 302L474 326" stroke="{K}" stroke-width="9" stroke-linecap="round"/><circle cx="484" cy="350" r="24" fill="{W}" fill-opacity=".6" stroke="{K}" stroke-width="7"/><circle cx="462" cy="302" r="9.3" fill="{SKIN["c"]}"/>'
+    o += plant(704, 392, .7)
+    return o
+
+
 SCENES = {'who-pays-long-software-bill': bill, 'build-software-in-stages': steps, 'hidden-work-in-software-scope': iceberg,
           'where-app-data-goes': dataout, 'automated-decision-yes-or-no': machine, 'privacy-policy-not-matching-app': cupboard,
           'lovable-stripe-paid-but-locked-out': locked, 'stripe-webhook-message-delivery': postie, 'be-your-own-first-customer': selfserve,
-          'cursor-app-ready-for-real-customers': crowd, 'secret-key-left-under-the-mat': doormat, 'app-needs-care-after-launch': gardener}
+          'cursor-app-ready-for-real-customers': crowd, 'secret-key-left-under-the-mat': doormat, 'app-needs-care-after-launch': gardener,
+          'leaked-api-key-change-the-locks': locksmith, 'deleted-commit-copies-already-taken': noticeboard, 'check-logs-for-who-used-the-key': footprints}
 
 if __name__ == '__main__':
     from playwright.sync_api import sync_playwright
