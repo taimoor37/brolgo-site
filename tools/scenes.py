@@ -376,13 +376,60 @@ def sorting():
     return o
 
 
+def onepage():
+    """App brief: a tower of paper tips over while the owner hands the developer one clear page."""
+    o = floor(410) + f'<circle cx="470" cy="150" r="120" fill="{SAND}"/>'
+    import random
+    rnd = random.Random(7)
+    y = 414
+    for i in range(30):
+        rot = rnd.uniform(-3, 3) + (i - 18) * 0.9 if i > 18 else rnd.uniform(-2.5, 2.5)
+        dx = (i - 18) * 4 if i > 18 else rnd.uniform(-4, 4)
+        o += f'<g transform="translate({120 + dx} {y}) rotate({rot:.1f})"><rect x="-58" y="-10" width="116" height="10" rx="2" fill="{W}" stroke="{LINE}" stroke-width="2"/></g>'
+        y -= 10.5
+    o += person(300, 440, 1.1, 'c', R, K, 'short', K, la=((-44, -130), (-38, -92)), ra=((56, -150), (98, -150)), look=6)
+    o += person(560, 440, 1.1, 'b', TAN, K, 'bun', K, la=((-56, -150), (-98, -150)), ra=((40, -130), (36, -92)), look=-6)
+    o += paper(392, 238, 48, 62, -4, 3, ic(TICK, 34, 50, .7, R, 4))
+    o += f'<circle cx="408" cy="275" r="10.5" fill="{SKIN["c"]}"/><circle cx="452" cy="275" r="10.5" fill="{SKIN["b"]}"/>'
+    o += plant(670, 432, .85)
+    return o
+
+
+def river():
+    """Describe the problem: the owner points to a customer across the river; the developer holds the planks and picks the bridge."""
+    o = f'<circle cx="620" cy="90" r="40" fill="{SAND}"/>'
+    o += f'<path d="M0 300H300Q330 390 290 480H0z" fill="{SAND}"/><path d="M450 300H720V480H420Q470 390 450 300z" fill="{SAND}"/>'
+    o += f'<path d="M300 300H450Q470 390 420 480H290Q330 390 300 300z" fill="{W}"/>'
+    o += ''.join(f'<path d="M{x} {y}q12 -8 24 0t24 0" stroke="{TAN}" stroke-width="4" fill="none" stroke-linecap="round"/>' for x, y in [(330, 340), (350, 390), (320, 440), (370, 460)])
+    o += person(196, 448, 1.04, 'd', R, K, 'long', '#6B3F22', la=((-44, -130), (-38, -92)), ra=((54, -166), (98, -196)), look=6)
+    plank = f'<g transform="rotate(-8 0 -128)"><rect x="-74" y="-140" width="148" height="22" rx="4" fill="{TAN}" stroke="{K}" stroke-width="3"/><path d="M-50 -129h20M10 -129h26" stroke="{K}" stroke-width="2" opacity=".35"/></g>'
+    o += person(82, 456, 1.04, 'a', GREY, K, 'beard', '#3A241A', la=((-40, -128), (-52, -124)), ra=((40, -132), (52, -138)), look=4, front=plank)
+    o += person(580, 380, .8, 'b', K, GREY, 'short', K, la=((-40, -135), (-36, -92)), ra=((44, -176), (54, -222)), look=-5)
+    o += plant(684, 420, .7)
+    return o
+
+
+def modelhouse():
+    """A working prototype is the best brief: the owner shows a small model house, the developer takes notes."""
+    o = floor(410) + window(210, 64)
+    o += table(200, 330, 320, 88)
+    o += f'<path d="M318 256L362 220L406 256z" fill="{K}"/><rect x="326" y="254" width="72" height="66" fill="{W}" stroke="{LINE}" stroke-width="3"/><rect x="354" y="282" width="18" height="38" fill="{R}"/><rect x="334" y="266" width="14" height="14" fill="{SAND}"/><rect x="378" y="266" width="14" height="14" fill="{SAND}"/>'
+    o += f'<ellipse cx="362" cy="322" rx="54" ry="5" fill="{K}" opacity=".12"/>'
+    o += person(128, 440, 1.12, 'b', R, K, 'long', K, la=((-44, -130), (-38, -92)), ra=((56, -156), (100, -166)), look=7)
+    pad = f'<g transform="rotate(-6 0 -120)"><rect x="-36" y="-150" width="50" height="62" rx="4" fill="{W}" stroke="{LINE}" stroke-width="2"/><path d="M-28 -136h32M-28 -124h24M-28 -112h30" stroke="{TAN}" stroke-width="4" stroke-linecap="round"/></g>'
+    o += person(596, 440, 1.12, 'd', TAN, K, 'short', '#6B3F22', la=((-40, -128), (-30, -112)), ra=((40, -128), (14, -136)), look=-6, front=pad)
+    o += plant(684, 432, .85)
+    return o
+
+
 SCENES = {'who-pays-long-software-bill': bill, 'build-software-in-stages': steps, 'hidden-work-in-software-scope': iceberg,
           'where-app-data-goes': dataout, 'automated-decision-yes-or-no': machine, 'privacy-policy-not-matching-app': cupboard,
           'lovable-stripe-paid-but-locked-out': locked, 'stripe-webhook-message-delivery': postie, 'be-your-own-first-customer': selfserve,
           'cursor-app-ready-for-real-customers': crowd, 'secret-key-left-under-the-mat': doormat, 'app-needs-care-after-launch': gardener,
           'leaked-api-key-change-the-locks': locksmith, 'deleted-commit-copies-already-taken': noticeboard, 'check-logs-for-who-used-the-key': footprints,
           'web-app-or-mobile-app-crossroads': crossroads, 'web-update-live-app-store-wait': updates, 'add-mobile-app-later': upstairs,
-          'code-audit-looking-behind-the-wall': inspector, 'inheriting-an-app-from-old-developer': handover, 'code-audit-findings-now-soon-later': sorting}
+          'code-audit-looking-behind-the-wall': inspector, 'inheriting-an-app-from-old-developer': handover, 'code-audit-findings-now-soon-later': sorting,
+          'one-page-app-brief-not-a-stack': onepage, 'app-brief-describe-the-problem': river, 'prototype-as-app-brief': modelhouse}
 
 if __name__ == '__main__':
     from playwright.sync_api import sync_playwright
