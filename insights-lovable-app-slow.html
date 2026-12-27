@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lovable App Slow? 8 Fixes That Actually Work | Brolgo</title>
+<meta name="description" content="Lovable app slow now real users have arrived? Find the cause in 10 minutes, then use 8 proven Supabase fixes to speed it up. See what to check first.">
+<meta property="og:title" content="Lovable App Slow? 8 Fixes That Actually Work | Brolgo">
+<meta property="og:description" content="Lovable app slow now real users have arrived? Find the cause in 10 minutes, then use 8 proven Supabase fixes to speed it up. See what to check first.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://brolgo.com.au/insights-lovable-app-slow">
+<meta property="og:url" content="https://brolgo.com.au/insights-lovable-app-slow">
+<meta property="og:site_name" content="Brolgo">
+<meta property="og:locale" content="en_AU">
+<meta property="og:image" content="https://brolgo.com.au/og/insights-lovable-app-slow.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lovable App Slow? 8 Fixes That Actually Work | Brolgo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lovable App Slow? 8 Fixes That Actually Work | Brolgo">
+<meta name="twitter:description" content="Lovable app slow now real users have arrived? Find the cause in 10 minutes, then use 8 proven Supabase fixes to speed it up. See what to check first.">
+<meta name="twitter:image" content="https://brolgo.com.au/og/insights-lovable-app-slow.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Lovable app slow? 8 fixes for when real users arrive", "description": "Lovable app slow now real users have arrived? Find the cause in 10 minutes, then use 8 proven Supabase fixes to speed it up. See what to check first.", "url": "https://brolgo.com.au/insights-lovable-app-slow", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "inLanguage": "en-AU", "author": {"@type": "Person", "name": "Taimoor Ahmed", "url": "https://brolgo.com.au/about"}, "publisher": {"@type": "Organization", "name": "Brolgo", "logo": {"@type": "ImageObject", "url": "https://brolgo.com.au/apple-touch-icon.png"}}, "mainEntityOfPage": "https://brolgo.com.au/insights-lovable-app-slow", "image": "https://brolgo.com.au/og/insights-lovable-app-slow.jpg"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is my Lovable app so slow?", "acceptedAnswer": {"@type": "Answer", "text": "Usually because the database isn't set up for real amounts of data. The most common causes are missing indexes, row level security policies that run once per row, and pages that load every record at once. Lovable itself is rarely the bottleneck."}}, {"@type": "Question", "name": "Will upgrading my Supabase plan make my app faster?", "acceptedAnswer": {"@type": "Answer", "text": "Sometimes, but it's rarely the first fix. If a query is slow because of a missing index or a slow policy, more compute only helps a little and costs you every month. Check the Query Performance report and Performance Advisor first."}}, {"@type": "Question", "name": "Can I just ask Lovable to make my app faster?", "acceptedAnswer": {"@type": "Answer", "text": "You can try, but vague prompts often lead to big rewrites that break other features and burn credits. Find the slow query or page first, then ask for one specific change. For anything touching security policies, have someone review it before it goes live."}}, {"@type": "Question", "name": "How many users can a Lovable app handle?", "acceptedAnswer": {"@type": "Answer", "text": "There's no fixed limit. A well built Lovable app on Supabase can serve thousands of users, because the database underneath is standard Postgres. What decides it is how the queries, indexes and policies are written, not the tool that wrote them."}}]}</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Brolgo home">
+      <svg class="logo" viewBox="521.80 458.25 229.13 83.43" aria-hidden="true">
+        <path fill="currentColor" d="M682.75 517.04C681.25 517.57 679.61 517.69 678.74 517.86C672.88 517.66 669.05 515.54 666.24 510.71C664.79 508.22 664.50 505.19 665.56 502.51C669.38 492.89 681.16 491.17 687.58 497.49C694.02 503.85 691.47 513.94 682.75 517.04ZM692.70 490.57C691.39 489.76 690.40 489.07 689.35 488.51C682.48 484.83 675.41 484.51 668.36 487.81C655.26 493.94 652.41 510.17 662.62 520.00C669.44 526.58 680.75 527.94 689.14 523.19C690.30 522.54 690.80 522.17 692.07 521.37L692.09 532.95L665.11 532.95L665.11 541.68L692.20 541.68C696.98 541.68 701.52 537.70 701.52 532.92L701.52 485.96L692.70 485.96L692.70 490.57ZM549.54 517.05C548.08 517.54 546.51 517.71 545.00 518.03C540.85 517.80 537.31 516.44 534.66 513.23C530.67 508.40 530.96 501.94 535.50 497.59C539.33 493.91 543.95 492.80 549.04 494.46C553.84 496.03 556.96 499.24 557.77 504.42C558.61 509.70 555.10 515.17 549.54 517.05ZM538.11 486.72C536.04 487.43 534.07 488.49 531.83 489.49L531.82 473.46L522.96 473.46C522.96 483.13 522.96 496.82 523.01 506.49C523.04 510.29 524.30 513.76 526.48 516.84C534.14 527.66 550.70 529.24 560.34 520.09C568.30 512.55 568.90 501.11 561.78 493.05C556.06 486.57 546.28 483.91 538.11 486.72ZM630.72 508.31C629.51 513.91 623.97 517.97 616.69 517.83C612.36 517.52 608.13 515.32 605.98 510.24C604.06 505.74 605.09 501.57 608.28 497.94C611.76 493.99 617.94 492.68 623.04 494.74C628.78 497.06 631.94 502.64 630.72 508.31ZM618.04 485.54C616.70 485.68 615.34 485.75 614.02 485.99C612.69 486.23 611.37 486.56 610.10 487.01C596.04 491.94 591.78 508.79 601.89 519.42C610.09 528.04 625.14 528.27 633.60 519.90C637.98 515.56 640.32 510.30 639.59 504.15C638.29 493.20 629.37 485.70 618.04 485.54ZM728.89 517.82C728.22 517.89 727.54 517.91 727.28 517.93C719.47 517.87 713.87 512.36 714.13 505.30C714.26 501.81 715.88 499.01 718.56 496.89C722.58 493.71 727.09 492.92 731.89 494.81C736.39 496.59 739.17 499.89 739.79 504.77C740.59 511.05 735.55 517.04 728.89 517.82ZM746.78 497.79C742.85 489.65 735.82 486.08 727.01 485.69C723.48 485.67 720.18 486.52 717.02 487.96C706.03 492.95 702.06 506.40 708.58 516.54C715.19 526.80 730.32 529.30 740.44 521.80C748.19 516.06 750.93 506.40 746.78 497.79ZM643.67 473.66H652.52V525.59H643.67ZZM570.81 494.04C570.73 494.54 570.69 495.05 570.69 495.58L570.69 525.58L579.54 525.58L579.53 494.59L596.12 494.59L596.13 485.73L580.54 485.73C575.63 485.73 571.55 489.33 570.81 494.04Z"/>
+        <path class="head" d="M527.67 469.99C530.91 469.99 533.53 467.36 533.53 464.12C533.53 460.88 530.91 458.25 527.67 458.25C524.43 458.25 521.80 460.88 521.80 464.12C521.80 467.36 524.43 469.99 527.67 469.99Z"/>
+      </svg>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="siteNav" aria-label="Main">
+      <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/work">Our work</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/insights" aria-current="page">Insights</a></li>
+          <li><a href="/contact">Contact</a></li>
+      </ul>
+      <a class="btn" href="/contact">Talk to us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Vibe coded apps</p>
+      <h1>Lovable app slow? 8 fixes for when real users arrive</h1>
+      <p class="meta">By Taimoor Ahmed · 7 min read</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <article class="article">
+<p>Is your Lovable app slow now that real people are using it? You're not alone, and it's rarely Lovable's fault. <strong>In most slow Lovable apps the problem is the database: missing indexes, security rules that run once for every row, and pages that load every record at once.</strong> All of these can be fixed without a rebuild, usually in days rather than months.</p>
+<p>Here's how to find the slow part, the eight fixes that make the biggest difference, and the mistake that wastes the most money.</p>
+<h2>Why a Lovable app gets slow as users grow</h2>
+<p>Most Lovable apps keep their data in a Supabase database, which runs on Postgres. Postgres is fast and handles millions of rows easily. But it needs to be told how your data will be searched, and the AI doesn't always do that.</p>
+<p>The AI writes code that works in the preview, where there are ten test records. With ten thousand rows and a few hundred users, the same code starts to drag, usually on your busiest pages: dashboards, lists, search and reports.</p>
+<h2>Find the slow part first: a 10 minute check</h2>
+<ol>
+<li><strong>Write down which pages are slow, and for whom.</strong> Is it every page or just the dashboard? Is it slow for everyone, or only for users with lots of data?</li>
+<li><strong>Open your browser's developer tools and click the Network tab.</strong> Reload the slow page. Look for single requests taking more than a second, or dozens of requests firing one after another.</li>
+<li><strong>Open the Query Performance report in Supabase.</strong> It's under Advisors in your project dashboard. Sort by total time to see which database queries cost you the most.</li>
+<li><strong>Run the Performance Advisor.</strong> It's in the same place and flags common problems, like missing indexes on linked tables and slow security policies.</li>
+</ol>
+<p>Then match what you see to the likely cause:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>What you see</th><th>Likely cause</th><th>Fix below</th></tr></thead>
+<tbody>
+<tr><td>Pages get a little slower every week</td><td>Missing indexes</td><td>1</td></tr>
+<tr><td>Admins are fast but normal users are slow</td><td>Slow row level security policies</td><td>2 and 3</td></tr>
+<tr><td>Lists take longer as they grow</td><td>Loading every row and every column</td><td>4</td></tr>
+<tr><td>Dozens of requests on one page</td><td>One query for every item in a list</td><td>5</td></tr>
+<tr><td>The same data loads again on every click</td><td>No caching</td><td>6</td></tr>
+<tr><td>Slow first load, fine after that</td><td>Big images or a heavy first download</td><td>7</td></tr>
+<tr><td>Buttons hang while something "thinks"</td><td>Heavy work done while the user waits</td><td>8</td></tr>
+</tbody>
+</table></div>
+<div class="cta-box"><p>Not sure which of these is slowing your app down? Our free app health check is a short recorded video walking through the top risks in your app, speed included, delivered in 3 business days.</p><p><a class="btn" href="/contact?service=healthcheck">Get your free health check</a></p></div>
+<h2>8 fixes for a slow Lovable app</h2>
+<p>These are in the order we usually apply them, because the first few give the biggest wins for the least risk.</p>
+<ol>
+<li><strong>Add indexes to the columns you filter and join on.</strong> Without an index, the database reads every row to find a match. Supabase's <a href="https://supabase.com/docs/guides/database/extensions/index_advisor" target="_blank" rel="noopener">index advisor</a> suggests indexes for a slow query, and the Performance Advisor flags linked tables with no index.</li>
+<li><strong>Fix slow row level security policies.</strong> Row level security is what stops users seeing each other's data, so keep it on. But a policy written as <code>auth.uid() = user_id</code> can run that check once for every row. <a href="https://supabase.com/docs/guides/database/postgres/row-level-security-performance" target="_blank" rel="noopener">Supabase's own guidance</a> is to write it as <code>(select auth.uid()) = user_id</code>, so it runs once per query. Their example of a 150,000 row table drops from seconds of overhead to microseconds.</li>
+<li><strong>Add a filter to your queries, even when security already does it.</strong> If a page shows "my projects", the query should ask for the current user's projects, not all projects and let the policy sort it out. It gives the database a much faster way in.</li>
+<li><strong>Stop loading everything at once.</strong> AI written code often asks for every row and every column, then shows twenty. Add pagination or "load more", and select only the columns the page needs.</li>
+<li><strong>Get rid of one query per item.</strong> A list of 50 orders that makes a separate request for each customer's name is 51 requests. Fetch the related data in one query instead.</li>
+<li><strong>Stop fetching the same data again and again.</strong> If your plan list or user profile reloads on every click, cache it. A caching library such as TanStack Query keeps data for a short time so pages feel instant.</li>
+<li><strong>Shrink images and the first download.</strong> Huge uploaded photos and one giant bundle of code make the first visit slow, especially on phones. Resize images on upload, load them as they scroll into view, and split the code by page.</li>
+<li><strong>Move heavy work off the page.</strong> Reports, AI calls, emails and big exports shouldn't make the user wait. Run them in the background and show the result when it's ready.</li>
+</ol>
+<h2>Bolt or Replit app slow too? The same fixes apply</h2>
+<p>None of this is unique to Lovable. Bolt and Replit apps that use Supabase or another Postgres database slow down for exactly the same reasons, and the same check and fixes work. On something else, like Firebase, the ideas still hold: index what you search, load less, and stop asking for the same thing twice.</p>
+<h2>The mistake we see most: paying for a bigger plan first</h2>
+<p>The first instinct is to upgrade the database to a bigger size. Sometimes that's needed. But if the real cause is a missing index or a slow policy, a bigger database only makes the slow query a little less slow, you pay for it every month, and as your data grows you're back where you started.</p>
+<p>The second most common mistake is prompting Lovable to "make the app faster". The AI may rewrite working code, break other features and burn credits without touching the real cause.</p>
+<p>So the first thing we check in a slow app is <strong>the Query Performance report, then the security policies</strong>. Between them, they explain most of the slow apps we open. We make changes on a copy of the database first, measure before and after, and only then touch the live app. The same policies are often too loose as well, so our <a href="/insights-lovable-app-security">Lovable app security checklist</a> covers what to look for.</p>
+<h2>When a slow app means a bigger fix</h2>
+<p>Most speed problems are fixed with the steps above. Sometimes, though, slowness is a symptom of something deeper:</p>
+<ul>
+<li><strong>The data model no longer fits the product.</strong> For example, an app built for one business now serves many, and every query has to dig through everyone's data. Our guide to <a href="/insights-multi-tenant-saas">multi tenant SaaS</a> explains how to set that up properly.</li>
+<li><strong>Fixing one slow page keeps breaking another.</strong> The code needs tests and a cleaner structure, not more patches.</li>
+<li><strong>Lovable is slowing you down, not just the app.</strong> If you're fighting the tool on every change, read <a href="/insights-move-off-lovable">signs your app has outgrown Lovable</a>.</li>
+</ul>
+<p>If you're weighing up a bigger change, our guide on whether to <a href="/insights-rebuild-or-refactor-mvp">rebuild or refactor your MVP</a> helps you decide, and our <a href="/insights-app-development-cost-australia">app development cost guide</a> gives realistic budgets for Australian businesses.</p>
+<h2>Common questions</h2>
+<div class="faq">
+<h3>Why is my Lovable app so slow?</h3>
+<p>Usually because the database isn't set up for real amounts of data. The most common causes are missing indexes, row level security policies that run once per row, and pages that load every record at once. Lovable itself is rarely the bottleneck.</p>
+<h3>Will upgrading my Supabase plan make my app faster?</h3>
+<p>Sometimes, but it's rarely the first fix. If a query is slow because of a missing index or a slow policy, more compute only helps a little and costs you every month. Check the Query Performance report and Performance Advisor first.</p>
+<h3>Can I just ask Lovable to make my app faster?</h3>
+<p>You can try, but vague prompts often lead to big rewrites that break other features and burn credits. Find the slow query or page first, then ask for one specific change. For anything touching security policies, have someone review it before it goes live.</p>
+<h3>How many users can a Lovable app handle?</h3>
+<p>There's no fixed limit. A well built Lovable app on Supabase can serve thousands of users, because the database underneath is standard Postgres. What decides it is how the queries, indexes and policies are written, not the tool that wrote them.</p>
+</div>
+<h2>Your next step</h2>
+<p>If your app is slowing down as you grow, start by finding the real cause. Our <a href="/contact?service=healthcheck">free app health check</a> is a short recorded video of the top risks we see in your app. If you want the full picture, the <a href="/services#review-offer">$990 app production review</a> gives you a written report and a fixed quote, with the fee credited to the work. You can also read how we help with <a href="/lovable-developer-australia">Lovable, Bolt and Replit apps</a>. We're based in Brisbane, you deal with one local point of contact the whole way through, and you own your code and accounts.</p>
+        <a class="back" href="/insights">← All insights</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap row">
+      <div class="sec-head" style="margin-bottom:0">
+        <p class="eyebrow">Let's talk</p>
+        <h2>Want a second pair of eyes?</h2>
+        <p>Tell us what you're working on and we'll give you an honest view.</p>
+      </div>
+      <a class="btn" href="/contact">Get in touch</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="about">
+      <a class="brand" href="/" aria-label="Brolgo home">
+      <svg class="logo" viewBox="521.80 458.25 229.13 83.43" aria-hidden="true">
+        <path fill="currentColor" d="M682.75 517.04C681.25 517.57 679.61 517.69 678.74 517.86C672.88 517.66 669.05 515.54 666.24 510.71C664.79 508.22 664.50 505.19 665.56 502.51C669.38 492.89 681.16 491.17 687.58 497.49C694.02 503.85 691.47 513.94 682.75 517.04ZM692.70 490.57C691.39 489.76 690.40 489.07 689.35 488.51C682.48 484.83 675.41 484.51 668.36 487.81C655.26 493.94 652.41 510.17 662.62 520.00C669.44 526.58 680.75 527.94 689.14 523.19C690.30 522.54 690.80 522.17 692.07 521.37L692.09 532.95L665.11 532.95L665.11 541.68L692.20 541.68C696.98 541.68 701.52 537.70 701.52 532.92L701.52 485.96L692.70 485.96L692.70 490.57ZM549.54 517.05C548.08 517.54 546.51 517.71 545.00 518.03C540.85 517.80 537.31 516.44 534.66 513.23C530.67 508.40 530.96 501.94 535.50 497.59C539.33 493.91 543.95 492.80 549.04 494.46C553.84 496.03 556.96 499.24 557.77 504.42C558.61 509.70 555.10 515.17 549.54 517.05ZM538.11 486.72C536.04 487.43 534.07 488.49 531.83 489.49L531.82 473.46L522.96 473.46C522.96 483.13 522.96 496.82 523.01 506.49C523.04 510.29 524.30 513.76 526.48 516.84C534.14 527.66 550.70 529.24 560.34 520.09C568.30 512.55 568.90 501.11 561.78 493.05C556.06 486.57 546.28 483.91 538.11 486.72ZM630.72 508.31C629.51 513.91 623.97 517.97 616.69 517.83C612.36 517.52 608.13 515.32 605.98 510.24C604.06 505.74 605.09 501.57 608.28 497.94C611.76 493.99 617.94 492.68 623.04 494.74C628.78 497.06 631.94 502.64 630.72 508.31ZM618.04 485.54C616.70 485.68 615.34 485.75 614.02 485.99C612.69 486.23 611.37 486.56 610.10 487.01C596.04 491.94 591.78 508.79 601.89 519.42C610.09 528.04 625.14 528.27 633.60 519.90C637.98 515.56 640.32 510.30 639.59 504.15C638.29 493.20 629.37 485.70 618.04 485.54ZM728.89 517.82C728.22 517.89 727.54 517.91 727.28 517.93C719.47 517.87 713.87 512.36 714.13 505.30C714.26 501.81 715.88 499.01 718.56 496.89C722.58 493.71 727.09 492.92 731.89 494.81C736.39 496.59 739.17 499.89 739.79 504.77C740.59 511.05 735.55 517.04 728.89 517.82ZM746.78 497.79C742.85 489.65 735.82 486.08 727.01 485.69C723.48 485.67 720.18 486.52 717.02 487.96C706.03 492.95 702.06 506.40 708.58 516.54C715.19 526.80 730.32 529.30 740.44 521.80C748.19 516.06 750.93 506.40 746.78 497.79ZM643.67 473.66H652.52V525.59H643.67ZZM570.81 494.04C570.73 494.54 570.69 495.05 570.69 495.58L570.69 525.58L579.54 525.58L579.53 494.59L596.12 494.59L596.13 485.73L580.54 485.73C575.63 485.73 571.55 489.33 570.81 494.04Z"/>
+        <path class="head" d="M527.67 469.99C530.91 469.99 533.53 467.36 533.53 464.12C533.53 460.88 530.91 458.25 527.67 458.25C524.43 458.25 521.80 460.88 521.80 464.12C521.80 467.36 524.43 469.99 527.67 469.99Z"/>
+      </svg>
+      </a>
+      <p>Custom software for Australian businesses. We take vibe coded apps and MVPs to production, build software from scratch and help it scale.</p>
+    </div>
+    <div>
+      <p class="foot-h">Services</p>
+      <ul>
+        <li><a href="/vibe-coding-developers-australia">Vibe coded apps to production</a></li>
+        <li><a href="/lovable-developer-australia">Lovable, Bolt and Replit apps</a></li>
+        <li><a href="/custom-software-brisbane">Custom software Brisbane</a></li>
+        <li><a href="/mvp-development-brisbane">MVP development Brisbane</a></li>
+        <li><a href="/services#automation">AI automation</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="foot-h">Company</p>
+      <ul>
+        <li><a href="/work">Our work</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/insights">Insights</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="https://www.linkedin.com/company/brolgo" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="legal">
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Brolgo</span>
+      <span><a href="mailto:info@brolgo.com.au">info@brolgo.com.au</a> · <a href="tel:+61492829450">0492 829 450</a> · Brisbane, Australia</span>
+    </div>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
