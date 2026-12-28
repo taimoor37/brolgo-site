@@ -1,0 +1,29 @@
+# Card photos on /insights
+
+All from Unsplash under the free Unsplash License (commercial use, no credit needed). None are Unsplash+.
+
+| Article | Photographer | Photo page |
+|---|---|---|
+| insights-lovable-app-slow | Zdeněk Macháček | https://unsplash.com/photos/brown-snail-on-rock-_9bRrDyOQTQ |
+| insights-how-to-write-an-app-brief | Scott Graham | https://unsplash.com/photos/person-holding-pencil-near-laptop-computer-5fNmWej4tAA |
+| insights-leaked-api-key | Dima Solomin | https://unsplash.com/photos/a-close-up-of-a-key-on-a-door-LkoDqb5E3zg |
+| insights-software-code-audit | MJ Duford | https://unsplash.com/photos/magnifying-glass-sits-near-a-laptop-on-a-table-P_5mirRrg0k |
+| insights-web-app-vs-mobile-app | Ben Kolde | https://unsplash.com/photos/space-gray-iphone-x-beside-turned-on-laptop-beside-coffee-and-succulent-plant-FaPxZ88yZrw |
+| insights-cursor-app-to-production | Vitaly Gariev | https://unsplash.com/photos/fashion-designer-on-the-phone-working-on-a-laptop-kk4J92iaSBk |
+| insights-lovable-stripe-integration | Clay Banks | https://unsplash.com/photos/person-paying-with-credit-card-tgquMvhNLc4 |
+| insights-fixed-price-vs-time-and-materials | Scott Graham | https://unsplash.com/photos/man-writing-on-paper-OQMZwNd3ThU |
+| insights-app-privacy-policy-australia | Maksym Kaharlytskyi | https://unsplash.com/photos/file-cabinet-Q9y3LRuuxmg |
+| insights-multi-tenant-saas | Giulia May | https://unsplash.com/photos/brown-apartment-building-kHAeCxTmXDI |
+| insights-replit-app-security | FlyD | https://unsplash.com/photos/red-padlock-on-black-computer-keyboard-mT7lXZPjk7U |
+| insights-freelance-developer-vs-agency | Annie Spratt | https://unsplash.com/photos/group-of-people-using-laptop-computer-QckxruozjRg |
+| insights-no-code-to-custom-code | Imagine Buddy | https://unsplash.com/photos/a-person-placing-a-block-into-a-pile-of-wooden-blocks-bTMTggEt5s4 |
+| insights-move-off-lovable | Vitaly Gariev | https://unsplash.com/photos/a-woman-moving-boxes-in-a-living-room-wS40ELZROLE |
+| insights-rebuild-or-refactor-mvp | Benjamin Lehman | https://unsplash.com/photos/a-couple-of-tools-that-are-sitting-on-a-table-EJU7A__krX0 |
+| insights-choosing-software-developer-brisbane | Ericko Tandayu | https://unsplash.com/photos/a-bridge-over-a-river-with-a-city-in-the-background-h-AaWEyvwxw |
+| insights-app-development-cost-australia | Towfiqu barbhuiya | https://unsplash.com/photos/person-using-calculator-at-desk-with-coffee-mug-JhevWHCbVyw |
+| insights-lovable-vs-bolt-vs-replit | Steve A Johnson | https://unsplash.com/photos/7-8-9-roller-shutters-S0j-5wSN3YQ |
+| insights-lovable-app-security | Leonie Zettl | https://unsplash.com/photos/red-padlock-on-gray-wire-fence-0vGohk5aw6E |
+| insights-ai-automation-examples | Emilipothèse | https://unsplash.com/photos/blue-plastic-robot-toy-R4WCbazrD1g |
+| insights-launch-checklist | SpaceX | https://unsplash.com/photos/gray-spacecraft-taking-off-during-daytime-OHOU-5UVIYQ |
+| insights-what-to-automate | Sasun Bughdaryan | https://unsplash.com/photos/white-dominoes-arranged-in-a-curve-on-a-reflective-surface-zuKdiKktdfg |
+| insights-spreadsheet-to-software | Gorilla ROI Data Connector | https://unsplash.com/photos/hand-operating-laptop-displaying-data-spreadsheet-on-a-desk-qLf_ML_Rfq8 |
