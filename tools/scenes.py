@@ -422,6 +422,193 @@ def modelhouse():
     return o
 
 
+def sun(x, y, r=90):
+    return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{SAND}"/>'
+
+
+def robot(x, y, s=1, arm=''):
+    """Friendly robot, feet at (x, y), about 230 tall."""
+    return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cx="0" cy="2" rx="62" ry="7" fill="{K}" opacity=".10"/><path d="M-24 -40V-6M24 -40V-6" stroke="{GREY}" stroke-width="18"/>'
+            f'<path d="M-40 0q0 -14 14 -14h12v14zM14 0v-14h12q14 0 14 14z" fill="{K}"/><path d="M0 -196V-222" stroke="{K}" stroke-width="5"/><circle cx="0" cy="-226" r="8" fill="{R}"/>'
+            f'<rect x="-50" y="-126" width="100" height="92" rx="14" fill="{K}"/><rect x="-44" y="-200" width="88" height="68" rx="14" fill="{K}"/><rect x="-32" y="-188" width="64" height="42" rx="8" fill="{W}"/>'
+            f'<circle cx="-13" cy="-170" r="5" fill="{K}"/><circle cx="13" cy="-170" r="5" fill="{K}"/><path d="M-9 -157q9 7 18 0" stroke="{K}" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="0" cy="-106" r="10" fill="{R}"/>{arm}</g>')
+
+
+def slowsnail():
+    """Slow app: the owner waits while a snail carries the page across."""
+    o = sun(560, 120, 84) + floor() + plant(674, 440, .9)
+    o += person(120, 440, 1.12, 'c', R, K, 'short', K, la=((-44, -132), (-40, -92)), ra=((46, -140), (22, -122)), look=6, mood='flat')
+    o += f'<rect x="196" y="86" width="190" height="112" rx="12" fill="{W}" stroke="{K}" stroke-width="6"/>' + txt(291, 128, 'Loading', 24)
+    o += f'<rect x="222" y="152" width="138" height="18" rx="9" fill="{SAND}"/><rect x="222" y="152" width="34" height="18" rx="9" fill="{R}"/>'
+    o += f'<path d="M292 432q-10 -26 26 -28h190q26 -4 28 -56q0 -30 26 -30q30 0 30 34q-2 80 -74 80z" fill="{TAN}"/>'
+    o += f'<path d="M556 322L548 284M576 322L590 286" stroke="{TAN}" stroke-width="7" stroke-linecap="round"/><circle cx="548" cy="282" r="7" fill="{K}"/><circle cx="591" cy="284" r="7" fill="{K}"/><circle cx="574" cy="346" r="4" fill="{K}"/><path d="M566 362q9 6 17 -1" stroke="{K}" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    o += f'<circle cx="420" cy="334" r="84" fill="{R}"/><path d="M420 334q0 -20 20 -20q26 2 26 30q-2 40 -46 40q-50 -4 -50 -52q4 -56 62 -56" stroke="{W}" stroke-width="9" fill="none" stroke-linecap="round"/>'
+    o += f'<path d="M270 448H200M250 460H214" stroke="{TAN}" stroke-width="5" stroke-linecap="round"/>'
+    return o
+
+
+def apartments():
+    """Multi tenant: one building, every customer in their own flat with their own door."""
+    o = sun(130, 130, 84) + floor()
+    o += f'<rect x="258" y="62" width="330" height="358" fill="{W}" stroke="{LINE}" stroke-width="4"/><rect x="244" y="48" width="358" height="18" rx="6" fill="{K}"/>'
+    cs = [(R, 'a', 'bun', '#3A241A'), (TAN, 'b', 'short', K), (K, 'd', 'long', '#6B3F22'), (GREY, 'c', 'beard', K), (R, 'b', 'long', K), (K, 'a', 'short', '#6B3F22')]
+    for i, (c, sk, h, hc) in enumerate(cs):
+        x, y = 282 + (i % 3) * 98, 92 + (i // 3) * 112
+        o += f'<svg x="{x}" y="{y}" width="84" height="86" viewBox="0 0 84 86"><rect width="84" height="86" fill="{SAND}"/>' + person(42, 196, .72, sk, c, K, h, hc, legs=False) + f'</svg><rect x="{x}" y="{y}" width="84" height="86" rx="5" fill="none" stroke="{K}" stroke-width="5"/>'
+    for i, c in enumerate((R, K, TAN)):
+        x = 296 + i * 98
+        o += f'<rect x="{x}" y="322" width="56" height="98" rx="4" fill="{c}"/><circle cx="{x+45}" cy="374" r="4" fill="{W}"/>' + txt(x + 28, 354, i + 1, 20, W if c != TAN else K)
+    o += person(146, 440, 1.12, 'c', TAN, K, 'bun', '#3A241A', la=((-44, -132), (-40, -92)), ra=((56, -150), (90, -170)), look=7)
+    return o + plant(654, 440, 1.1)
+
+
+def padlocklaptop():
+    """Replit security: checking the locks on a laptop with a clipboard in hand."""
+    o = sun(430, 170, 130) + floor() + plant(664, 440, 1)
+    o += f'<rect x="270" y="140" width="320" height="210" rx="16" fill="{K}"/><rect x="286" y="156" width="288" height="178" rx="6" fill="{W}"/><path d="M238 350H622L640 384Q640 392 630 392H230Q220 392 220 384Z" fill="{GREY}"/><path d="M250 392V424M610 392V424" stroke="{K}" stroke-width="10"/>'
+    o += f'<path d="M398 236V212q0 -32 32 -32t32 32v24" stroke="{K}" stroke-width="13" fill="none"/><rect x="380" y="232" width="100" height="82" rx="12" fill="{R}"/><circle cx="430" cy="264" r="10" fill="{W}"/><path d="M430 268V290" stroke="{W}" stroke-width="8" stroke-linecap="round"/>'
+    o += ic(TICK, 326, 222, 1.2, K, 5) + ic(TICK, 326, 272, 1.2, K, 5) + ic(TICK, 534, 222, 1.2, K, 5) + ic(CROSS, 534, 272, 1, R, 5)
+    pad = f'<g transform="rotate(-6 0 -120)"><rect x="-30" y="-152" width="50" height="62" rx="4" fill="{W}" stroke="{LINE}" stroke-width="2"/><path d="M-22 -138h32M-22 -126h24M-22 -114h30" stroke="{TAN}" stroke-width="4" stroke-linecap="round"/></g>'
+    return o + person(130, 440, 1.15, 'b', R, K, 'beard', K, la=((-40, -128), (-26, -112)), ra=((46, -132), (18, -132)), look=7, front=pad)
+
+
+def soloteam():
+    """Freelancer or agency: one developer on one side, a small team on the other."""
+    o = f'<rect width="352" height="480" fill="{SAND}"/>' + f'<rect y="420" width="720" height="60" fill="{LINE}"/><path d="M352 0V480" stroke="{K}" stroke-width="5"/>'
+    o += person(120, 440, 1.12, 'd', R, K, 'short', '#6B3F22', ra=((52, -140), (76, -118)), look=5)
+    o += table(170, 336, 156, 90) + f'<path d="M214 280h72v46h-72z" fill="{K}"/><path d="M222 288h56v30h-56z" fill="{W}"/><path d="M200 326h100v5h-100z" fill="{GREY}"/>'
+    o += person(438, 440, 1.05, 'b', TAN, K, 'long', K, la=((-44, -132), (-40, -92)), ra=((42, -132), (38, -92)))
+    o += person(644, 440, 1.05, 'a', GREY, K, 'bun', '#3A241A')
+    o += person(541, 446, 1.14, 'c', K, GREY, 'beard', K, la=((-54, -168), (-46, -212)), ra=((40, -132), (36, -92)))
+    o += f'<circle cx="352" cy="96" r="38" fill="{R}"/>' + txt(352, 105, 'or', 28, W)
+    return o
+
+
+def blocks():
+    """Outgrowing no code: a wobbly toy block tower next to a solid building frame."""
+    o = sun(596, 112, 70) + floor()
+    for i, (x, c, r) in enumerate([(210, K, 0), (216, TAN, 1), (206, R, -2), (222, W, 4), (238, K, 9), (262, R, 16)]):
+        y = 366 - i * 55
+        o += f'<g transform="translate({x} {y}) rotate({r} 37 27)"><rect width="74" height="54" rx="6" fill="{c}" stroke="{K if c == W else c}" stroke-width="3"/><circle cx="37" cy="27" r="11" fill="{SAND if c != TAN else K}"/></g>'
+    o += person(120, 440, 1.12, 'a', GREY, K, 'long', '#6B3F22', la=((-46, -160), (-40, -205)), ra=((52, -150), (74, -168)), look=6, mood='worry')
+    o += f'<path d="M420 420V210H660V420" fill="{W}" stroke="{K}" stroke-width="12"/><path d="M420 316H660M540 210V420" stroke="{K}" stroke-width="10"/><path d="M398 210L540 128L682 210z" fill="{R}"/>'
+    o += person(480, 420, .4, 'c', TAN, K, 'short', K) + person(600, 311, .36, 'b', R, K, 'bun', K, ra=((50, -168), (46, -212)))
+    return o + ic('M-22 0H22M8 -14L22 0L8 14', 362, 300, 1, R, 7)
+
+
+def moving():
+    """Moving off Lovable: carrying the boxes to a new home."""
+    o = sun(110, 120, 66) + floor() + f'<rect x="478" y="214" width="190" height="206" fill="{W}" stroke="{LINE}" stroke-width="4"/><path d="M456 220L573 120L690 220z" fill="{K}"/><rect x="546" y="314" width="60" height="106" rx="4" fill="{R}"/><circle cx="596" cy="368" r="4" fill="{W}"/><rect x="498" y="250" width="40" height="42" rx="4" fill="{SAND}" stroke="{K}" stroke-width="4"/><rect x="612" y="250" width="40" height="42" rx="4" fill="{SAND}" stroke="{K}" stroke-width="4"/>'
+    box = lambda x, y, w, h, t: f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="{TAN}"/><path d="M{x} {y+13}H{x+w}" stroke="{SAND}" stroke-width="5"/>' + txt(x + w / 2, y + h / 2 + 15, t, 20)
+    o += box(36, 352, 112, 78, 'Users') + box(50, 280, 88, 70, 'Files')
+    o += person(388, 440, 1.12, 'b', TAN, K, 'short', K, la=((-54, -166), (-48, -208)), ra=((46, -132), (40, -92)), look=-6)
+    o += person(240, 440, 1.12, 'd', R, K, 'bun', '#3A241A', la=((-20, -120), (-2, -104)), ra=((56, -122), (52, -104)), look=6, front=f'<rect x="-16" y="-150" width="82" height="62" rx="4" fill="{TAN}" stroke="{SAND}" stroke-width="2"/><path d="M-16 -138H66" stroke="{SAND}" stroke-width="5"/>')
+    return o
+
+
+def repair():
+    """Rebuild or refactor: patch the cracked house, or start again from the plan."""
+    o = floor() + f'<rect x="84" y="206" width="200" height="214" fill="{W}" stroke="{LINE}" stroke-width="4"/><path d="M60 212L184 112L308 212z" fill="{K}"/><rect x="106" y="318" width="56" height="102" rx="4" fill="{R}"/><path d="M262 214L240 252L262 282L232 322L250 356" stroke="{K}" stroke-width="6" fill="none" stroke-linejoin="round"/><g transform="rotate(-16 170 262)"><rect x="140" y="250" width="62" height="24" rx="12" fill="{TAN}"/><path d="M164 256v12M172 256v12M180 256v12" stroke="{W}" stroke-width="3"/></g>'
+    o += f'<path d="M476 420V206H676V420M452 212L576 112L700 212zM498 420V318H554V420M590 250H648V300H590Z" fill="none" stroke="{TAN}" stroke-width="6" stroke-dasharray="14 11"/>'
+    o += person(378, 440, 1.14, 'c', R, K, 'long', '#3A241A', la=((-52, -160), (-62, -196)), ra=((50, -140), (60, -112)), look=0, mood='flat')
+    o += f'<g transform="translate(307 216) rotate(-24)"><rect x="-5" y="-40" width="10" height="70" rx="4" fill="{TAN}"/><rect x="-24" y="-54" width="48" height="22" rx="5" fill="{K}"/></g><circle cx="307" cy="216" r="10" fill="{SKIN["c"]}"/>'
+    o += f'<g transform="translate(446 312) rotate(14)"><rect x="-10" y="-36" width="76" height="54" rx="4" fill="{K}"/><path d="M8 8V-14L28 -28L48 -14V8Z" stroke="{W}" stroke-width="4" fill="none"/></g><circle cx="446" cy="312" r="10" fill="{SKIN["c"]}"/>'
+    return o
+
+
+def shortlist():
+    """Choosing a developer: comparing three profiles with a magnifying glass."""
+    o = sun(120, 150, 84) + floor() + plant(676, 440, .85)
+    for i, (sk, sh, h, hc, n) in enumerate([('b', K, 'short', K, 2), ('d', R, 'bun', '#6B3F22', 3), ('a', TAN, 'beard', '#3A241A', 1)]):
+        x = 262 + i * 136; y = 84 if i == 1 else 104
+        o += f'<rect x="{x}" y="{y}" width="120" height="236" rx="12" fill="{W}" stroke="{R if i == 1 else LINE}" stroke-width="{7 if i == 1 else 4}"/><svg x="{x+16}" y="{y+16}" width="88" height="96" viewBox="0 0 88 96"><rect width="88" height="96" rx="8" fill="{SAND}"/>' + person(44, 214, .8, sk, sh, K, h, hc, legs=False) + '</svg>'
+        for j in range(3):
+            yy = y + 138 + j * 32
+            o += (ic(TICK, x + 30, yy, .8, R, 5) if j < n else f'<circle cx="{x+30}" cy="{yy}" r="6" fill="{LINE}"/>') + f'<path d="M{x+52} {yy}H{x+98}" stroke="{TAN}" stroke-width="6" stroke-linecap="round"/>'
+    o += person(140, 440, 1.14, 'c', GREY, K, 'long', K, la=((-44, -132), (-40, -92)), ra=((56, -142), (88, -158)), look=7)
+    return o + f'<path d="M240 260L262 242" stroke="{K}" stroke-width="11" stroke-linecap="round"/><circle cx="286" cy="222" r="30" fill="{W}" fill-opacity=".45" stroke="{K}" stroke-width="8"/>'
+
+
+def scales():
+    """App cost: weighing the app against the budget."""
+    o = sun(420, 170, 130) + floor() + plant(674, 440, .9)
+    o += f'<path d="M420 130V404" stroke="{K}" stroke-width="13"/><path d="M356 420q0 -22 22 -22h84q22 0 22 22z" fill="{K}"/><path d="M286 172L554 132" stroke="{K}" stroke-width="11" stroke-linecap="round"/><circle cx="420" cy="152" r="15" fill="{R}"/>'
+    o += f'<path d="M286 172L238 318M286 172L334 318M554 132L506 270M554 132L602 270" stroke="{GREY}" stroke-width="4"/><path d="M224 318H348q-10 34 -62 34t-62 -34zM492 270H616q-10 34 -62 34t-62 -34z" fill="{R}"/>'
+    o += f'<rect x="258" y="222" width="56" height="96" rx="9" fill="{K}"/><rect x="264" y="232" width="44" height="74" rx="3" fill="{W}"/><path d="M272 248h28M272 262h20" stroke="{TAN}" stroke-width="5" stroke-linecap="round"/><rect x="272" y="282" width="28" height="12" rx="6" fill="{R}"/>'
+    for x, n in ((526, 3), (580, 2)):
+        for i in range(n):
+            o += f'<ellipse cx="{x}" cy="{262-i*15}" rx="25" ry="9" fill="{TAN}" stroke="{K}" stroke-width="3"/>'
+    o += txt(554, 96, '$', 44, R)
+    return o + person(124, 440, 1.14, 'b', TAN, K, 'bun', K, la=((-44, -132), (-40, -92)), ra=((46, -142), (20, -128)), look=7, mood='flat')
+
+
+def threedoors():
+    """Comparing three app builders: which door?"""
+    o = floor() + sun(120, 120, 70)
+    for i, c in enumerate((R, K, TAN)):
+        x = 254 + i * 148; fg = W if c != TAN else K
+        o += f'<rect x="{x-8}" y="140" width="128" height="280" rx="6" fill="{LINE}"/><rect x="{x}" y="150" width="112" height="270" rx="4" fill="{c}"/><circle cx="{x+96}" cy="292" r="6" fill="{fg}"/>' + txt(x + 56, 258, 'ABC'[i], 62, fg)
+    for x, y, s in ((92, 128, 40), (188, 112, 52), (222, 170, 30)):
+        o += txt(x, y, '?', s, R if s == 52 else K)
+    return o + person(140, 440, 1.16, 'a', GREY, K, 'short', '#6B3F22', la=((-44, -132), (-40, -92)), ra=((50, -150), (22, -196)), look=7, mood='flat')
+
+
+def shield():
+    """App security: standing guard in front of the app."""
+    o = sun(470, 190, 140) + floor() + plant(80, 440, 1)
+    o += f'<rect x="386" y="76" width="172" height="336" rx="24" fill="{K}"/><rect x="398" y="100" width="148" height="288" rx="8" fill="{W}"/><circle cx="472" cy="146" r="22" fill="{SAND}"/><path d="M426 192h92M426 216h70" stroke="{TAN}" stroke-width="8" stroke-linecap="round"/><rect x="426" y="336" width="92" height="28" rx="14" fill="{R}"/>'
+    o += person(300, 440, 1.2, 'd', K, GREY, 'long', '#3A241A', la=((-56, -146), (-74, -126)), ra=((52, -150), (92, -166)), look=-6)
+    o += f'<path d="M206 190q34 0 52 -18q18 18 52 18v56q0 58 -52 84q-52 -26 -52 -84z" transform="translate(-54 34)" fill="{R}" stroke="{W}" stroke-width="6"/>' + ic(TICK, 204, 280, 2.4, W, 4)
+    for x, y in ((66, 150), (40, 214), (82, 268)):
+        o += f'<path d="M{x} {y}h44M{x+32} {y-10}l12 10l-12 10" stroke="{TAN}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+    return o
+
+
+def mailroom():
+    """AI automation: a robot sorts the paperwork while the owner has a coffee."""
+    o = floor() + window(60, 70)
+    arm = f'<path d="M-46 -106Q-84 -110 -104 -86M46 -106Q86 -120 104 -90" stroke="{GREY}" stroke-width="15" fill="none" stroke-linecap="round"/>'
+    o += robot(450, 432, 1.16, arm) + table(270, 336, 386, 90)
+    o += paper(300, 246, 60, 78, -8, 3) + paper(312, 250, 60, 78, 5, 3)
+    for i, d in enumerate((MAIL, BILL, CHART)):
+        x = 545 + i * 0; y = 298 - i * 44
+        o += f'<rect x="{x}" y="{y}" width="92" height="30" rx="4" fill="{(R, TAN, K)[i]}"/>'
+        o += ic(d, x + 46, y + 15, .8, W if i != 1 else K, 3.5)
+    o += person(170, 440, 1.14, 'c', R, K, 'beard', K, la=((-44, -132), (-40, -92)), ra=((54, -138), (34, -164)), look=7)
+    return o + f'<path d="M206 236h28v22q0 8 -8 8h-12q-8 0 -8 -8z" fill="{W}" stroke="{K}" stroke-width="4"/><path d="M234 242q12 0 12 8t-12 8" stroke="{K}" stroke-width="4" fill="none"/>'
+
+
+def rocket():
+    """Launch checklist: ticking everything off before lift off."""
+    o = sun(500, 170, 130) + floor()
+    o += f'<path d="M500 56q58 60 58 150v112H442V206q0 -90 58 -150z" fill="{W}" stroke="{K}" stroke-width="7"/><path d="M500 56q34 36 48 82H452q14 -46 48 -82z" fill="{R}"/><circle cx="500" cy="206" r="28" fill="{SAND}" stroke="{K}" stroke-width="7"/><path d="M442 246L394 318V350L442 326zM558 246L606 318V350L558 326z" fill="{R}"/><rect x="462" y="318" width="76" height="22" rx="4" fill="{K}"/><path d="M420 420L462 340M580 420L538 340" stroke="{GREY}" stroke-width="9"/><rect x="396" y="412" width="208" height="14" rx="6" fill="{K}"/>'
+    o += f'<rect x="222" y="120" width="136" height="196" rx="10" fill="{W}" stroke="{K}" stroke-width="6"/><rect x="262" y="108" width="56" height="24" rx="6" fill="{K}"/>'
+    for i in range(4):
+        y = 166 + i * 38
+        o += (ic(TICK, 250, y, .9, R, 5) if i < 3 else f'<rect x="241" y="{y-9}" width="18" height="18" rx="3" fill="none" stroke="{TAN}" stroke-width="4"/>') + f'<path d="M276 {y}H334" stroke="{TAN}" stroke-width="7" stroke-linecap="round"/>'
+    return o + person(130, 440, 1.14, 'b', TAN, K, 'long', K, la=((-44, -132), (-40, -92)), ra=((60, -140), (86, -168)), look=7) + plant(668, 440, .9)
+
+
+def dominoes():
+    """What to automate first: tip the right one and the rest follow."""
+    o = sun(560, 130, 80) + floor()
+    for i in range(6):
+        x = 262 + i * 72; r = (24, 13, 5, 0, 0, 0)[i]
+        o += f'<g transform="rotate({r} {x+34} 424)"><rect x="{x}" y="284" width="34" height="140" rx="6" fill="{R if i == 0 else K}"/><path d="M{x+7} 354h20" stroke="{W}" stroke-width="3"/><circle cx="{x+17}" cy="320" r="5" fill="{W}"/><circle cx="{x+17}" cy="388" r="5" fill="{W}"/></g>'
+    o += f'<path d="M330 236q90 -62 218 -24" stroke="{R}" stroke-width="6" fill="none" stroke-dasharray="2 13" stroke-linecap="round"/><path d="M548 196l22 24l-32 8" stroke="{R}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+    return o + person(172, 440, 1.16, 'd', K, GREY, 'bun', '#6B3F22', la=((-44, -132), (-40, -92)), ra=((56, -140), (104, -128)), look=7)
+
+
+def gridtoapp():
+    """Spreadsheet to software: the messy sheet becomes a tidy app."""
+    o = floor() + f'<g transform="rotate(-4 150 190)"><rect x="40" y="86" width="222" height="206" rx="6" fill="{W}" stroke="{K}" stroke-width="5"/><rect x="42" y="88" width="218" height="30" fill="{TAN}"/>'
+    o += ''.join(f'<path d="M{x} 88V290" stroke="{LINE}" stroke-width="3"/>' for x in (96, 150, 206)) + ''.join(f'<path d="M42 {y}H260" stroke="{LINE}" stroke-width="3"/>' for y in (118, 152, 186, 220, 254))
+    o += f'<rect x="98" y="154" width="50" height="30" fill="{R}"/><rect x="208" y="222" width="50" height="30" fill="{R}"/>' + txt(123, 176, '#REF', 16, W) + txt(233, 244, '???', 18, W) + '</g>'
+    o += f'<rect x="452" y="78" width="236" height="220" rx="14" fill="{W}" stroke="{K}" stroke-width="7"/><path d="M455 112H685" stroke="{K}" stroke-width="6"/><circle cx="474" cy="96" r="5" fill="{R}"/><circle cx="490" cy="96" r="5" fill="{TAN}"/><rect x="470" y="130" width="50" height="150" rx="6" fill="{SAND}"/><rect x="536" y="130" width="60" height="50" rx="6" fill="{R}"/><rect x="608" y="130" width="60" height="50" rx="6" fill="{K}"/><path d="M546 270V236M574 270V212M602 270V224M630 270V200M658 270V214" stroke="{TAN}" stroke-width="15"/>'
+    o += person(358, 440, 1.14, 'a', R, K, 'short', K, la=((-54, -150), (-88, -160)), ra=((54, -154), (88, -172)), look=5)
+    return o + plant(616, 440, 1) + plant(94, 440, .9)
+
+
 SCENES = {'who-pays-long-software-bill': bill, 'build-software-in-stages': steps, 'hidden-work-in-software-scope': iceberg,
           'where-app-data-goes': dataout, 'automated-decision-yes-or-no': machine, 'privacy-policy-not-matching-app': cupboard,
           'lovable-stripe-paid-but-locked-out': locked, 'stripe-webhook-message-delivery': postie, 'be-your-own-first-customer': selfserve,
@@ -429,7 +616,23 @@ SCENES = {'who-pays-long-software-bill': bill, 'build-software-in-stages': steps
           'leaked-api-key-change-the-locks': locksmith, 'deleted-commit-copies-already-taken': noticeboard, 'check-logs-for-who-used-the-key': footprints,
           'web-app-or-mobile-app-crossroads': crossroads, 'web-update-live-app-store-wait': updates, 'add-mobile-app-later': upstairs,
           'code-audit-looking-behind-the-wall': inspector, 'inheriting-an-app-from-old-developer': handover, 'code-audit-findings-now-soon-later': sorting,
-          'one-page-app-brief-not-a-stack': onepage, 'app-brief-describe-the-problem': river, 'prototype-as-app-brief': modelhouse}
+          'one-page-app-brief-not-a-stack': onepage, 'app-brief-describe-the-problem': river, 'prototype-as-app-brief': modelhouse,
+          # card pictures for the older articles on /insights
+          'lovable-app-slow-loading': slowsnail,
+          'multi-tenant-own-flat': apartments,
+          'replit-security-check-the-locks': padlocklaptop,
+          'freelancer-or-team': soloteam,
+          'outgrowing-no-code-blocks': blocks,
+          'moving-house-off-lovable': moving,
+          'repair-or-rebuild-the-house': repair,
+          'comparing-developer-profiles': shortlist,
+          'weighing-app-cost': scales,
+          'three-doors-which-app-builder': threedoors,
+          'guarding-your-app': shield,
+          'robot-sorts-the-paperwork': mailroom,
+          'launch-checklist-rocket': rocket,
+          'first-domino-to-automate': dominoes,
+          'spreadsheet-becomes-app': gridtoapp}
 
 if __name__ == '__main__':
     from playwright.sync_api import sync_playwright

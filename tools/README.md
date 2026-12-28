@@ -12,7 +12,7 @@ python3 /path/to/brolgo-site/tools/make_og.py /tmp/node_modules /path/to/brolgo-
 
 # Illustrated scenes for articles
 
-`tools/scenes.py` draws the pictures inside Insights articles (flat scenes with people, 1440x960). Add a scene function, list it in `SCENES`, then run it with the scene name.
+`tools/scenes.py` draws the card pictures on /insights, one per article (flat scenes with people, 1440x960). New articles don't have pictures in the body. Add a scene function, list it in `SCENES`, then run it with the scene name.
 
 ```
 python3 tools/scenes.py /tmp/node_modules img scene-name
