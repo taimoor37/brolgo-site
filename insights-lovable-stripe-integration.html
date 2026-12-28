@@ -70,7 +70,6 @@
       <article class="article">
 <p>Getting a checkout page to appear is the easy part. Knowing who paid, who didn't and who should have access is where it goes wrong. <strong>A Lovable Stripe integration is ready for real customers when your app learns about payments from Stripe itself, not from the thank you page, runs on live keys and live prices, and has passed one real purchase on the published app.</strong></p>
 <p>Below are the nine checks to do first, why payments break after launch, and two Australian rules that your AI tool won't mention.</p>
-<figure><img src="img/lovable-stripe-paid-but-locked-out.webp" alt="Illustration of a woman holding a paid receipt in front of a red door with a large padlock on it" width="1440" height="960"><figcaption>The worst payment bug: the money arrives and the customer is still locked out.</figcaption></figure>
 <h2>How Lovable Stripe integration works: two options</h2>
 <p>Lovable gives you two ways to take payments, and a project can only use one of them. Check which one you have, because the weak spots are different.</p>
 <div class="table-wrap"><table>
@@ -84,7 +83,6 @@
 </tbody>
 </table></div>
 <p>A <strong>webhook</strong> is a message Stripe sends to your app when something happens, like a payment, a refund or a failed card. <a href="https://docs.lovable.dev/integrations/stripe" target="_blank" rel="noopener">Lovable's own Stripe guide</a> says the own account option doesn't use webhooks by default. That's fine for a simple start. It's not enough once your app needs to react when nobody is looking at the screen.</p>
-<figure><img src="img/stripe-webhook-message-delivery.webp" alt="Illustration of a postie putting a letter into a red letterbox outside a small house, with one letter dropped on the path" width="1440" height="960" loading="lazy"><figcaption>A webhook is like mail from Stripe. Someone has to make sure it arrives and gets read.</figcaption></figure>
 <h2>9 checks before you take Stripe payments in a vibe coded app</h2>
 <ol>
 <li><strong>Your secret key stays on the server.</strong> Enter it in Lovable's Stripe form, never in the chat and never in the code. If it has ever been pasted somewhere public, replace it in Stripe.</li>
@@ -97,7 +95,6 @@
 <li><strong>Refunds, cancellations and disputes change access too.</strong> Try each one. Many apps handle the first payment well and ignore everything after it.</li>
 <li><strong>Everything has moved from test to live.</strong> Live keys, live price IDs and a live webhook are all separate from the test ones. Then buy your own product with a real card on the published app, and refund it.</li>
 </ol>
-<figure><img src="img/be-your-own-first-customer.webp" alt="Illustration of the same woman on both sides of a shop counter, paying herself with a card" width="1440" height="960" loading="lazy"><figcaption>Be your own first customer. Pay, check your access, then refund yourself.</figcaption></figure>
 <div class="cta-box"><p>Not sure if your payments would pass all nine? Send us your app. We'll record a free 15 minute video showing the top risks we find, and you'll have it within 3 business days.</p><p><a class="btn" href="/contact?service=healthcheck">Get your free health check</a></p></div>
 <h2>Customer paid but has no access? Where to look</h2>
 <p>Start in Stripe, not in your code. Open the payment, then look at the webhook deliveries. What you see there usually points to the cause.</p>

@@ -70,7 +70,6 @@
       <article class="article">
 <p>Cursor gets you a working app fast. Getting it ready for paying customers is a different job. <strong>To take a Cursor app to production, fix seven things first: get secret keys out of the code, check every request on the server, lock down who can see which data, move to a real database with backups, stop running the dev server in public, add error alerts, and put every account in your own name.</strong></p>
 <p>This guide is for founders and business owners who built something in Cursor and now want real people to use it. It also covers what changed when Cursor became Grok Build, and a live security flaw you should check today.</p>
-<figure><img src="img/cursor-app-ready-for-real-customers.webp" alt="Illustration of a man proudly showing an app on his laptop while three new customers wait at an open door" width="1440" height="960"><figcaption>On your laptop there's one user. In production, everyone turns up at once.</figcaption></figure>
 <h2>Why a Cursor app needs different checks</h2>
 <p>Lovable, Bolt and Replit build and host your app in one place, with some guardrails built in. Cursor is a code editor. It writes code into a folder on your computer, and what happens next is up to you. That's great for freedom. It also means <strong>nobody has set up hosting, database rules or backups for you</strong> unless you asked.</p>
 <p>Two recent changes are worth knowing:</p>
@@ -88,7 +87,6 @@
 <li><strong>Add error alerts and logs.</strong> You should hear about a crash before your customer emails you. An error tracking tool takes about an hour to set up.</li>
 <li><strong>Put every account in your own name.</strong> GitHub, hosting, the domain, the database and any AI keys. If a contractor holds them, you don't fully own your app.</li>
 </ol>
-<figure><img src="img/secret-key-left-under-the-mat.webp" alt="Illustration of a woman pointing at a red key poking out from under a doormat in front of a house" width="1440" height="960" loading="lazy"><figcaption>A secret key in your code is like a spare key under the mat. Easy to find if you know where to look.</figcaption></figure>
 <div class="cta-box"><p>Not sure how your Cursor app stacks up against these seven? Send it to us. We'll record a free 15 minute video showing the top risks we find, and you'll have it within 3 business days.</p><p><a class="btn" href="/contact?service=healthcheck">Get your free health check</a></p></div>
 <h2>Is Cursor safe for production? Check this flaw today</h2>
 <p>The tool itself is fine. The risk is in how the app is run. A clear example is the Vite flaw being exploited right now. Vite is the tool behind many React apps that Cursor builds, and it's what runs when you type <code>npm run dev</code>.</p>
@@ -114,7 +112,6 @@
 <p>We start with the git history, not the app. A .env file committed months ago and deleted later is still sitting there, keys and all. It's the most common find in Cursor projects, because the code lives in a normal repo that people push to GitHub without a second thought.</p>
 <p>Next we log out and call the app's API directly. AI is good at building a login page. It's less reliable at protecting every route behind it. <strong>The page asks for a password, but the data underneath answers anyone who asks.</strong></p>
 <p>Then we look for the same job done three different ways. Cursor edits whatever files are open, so a fix in one place often misses the copy somewhere else. If there's a lot of it, read our guide on whether to <a href="/insights-rebuild-or-refactor-mvp">rebuild or refactor your MVP</a>. Our <a href="/insights-launch-checklist">launch checklist for AI built apps</a> covers the rest of the basics.</p>
-<figure><img src="img/app-needs-care-after-launch.webp" alt="Illustration of a man watering a large potted plant next to a wall calendar full of ticks" width="1440" height="960" loading="lazy"><figcaption>Launch day is planting. Production is the steady care that comes after.</figcaption></figure>
 <h2>Common questions</h2>
 <div class="faq">
 <h3>Is Cursor safe for production apps?</h3>

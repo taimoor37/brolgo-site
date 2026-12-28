@@ -70,7 +70,6 @@
       <article class="article">
 <p>You open GitHub and there it is: your secret key, sitting in a public file. Or a friend points out that your app's code shows a key anyone can copy. Don't panic, but don't wait either. <strong>If you've leaked an API key, replace it straight away: make a new key, put it in your app, switch the old one off, then check what the old key was used for. Deleting the file or the commit doesn't fix it, because copies may already exist.</strong></p>
 <p>This guide walks through the first hour, step by step, in plain English. It's written for founders and business owners with apps built in Lovable, Bolt, Replit or Cursor, where we see this happen most.</p>
-<figure><img src="img/leaked-api-key-change-the-locks.webp" alt="Illustration of a woman at her front door holding up a new red key, with the old lock and key left on the ground" width="1440" height="960"><figcaption>A leaked key is a lost house key. You don't hide it better, you change the lock.</figcaption></figure>
 <h2>First, is it really a leak?</h2>
 <p>Some keys are made to sit in the browser, and we often hear from people worried about a key that's perfectly safe. Others are the keys to everything. Here's how to tell them apart.</p>
 <div class="table-wrap"><table>
@@ -104,7 +103,6 @@
 <li><strong>Rewriting history is slow and risky.</strong> It can break things for anyone else working on the code, and it still doesn't touch the copies.</li>
 </ul>
 <p><a href="https://docs.github.com/en/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret" target="_blank" rel="noopener">GitHub's own guide to a leaked secret</a> says the same thing: revoking the key is the most important step, and removing it from your code is not enough.</p>
-<figure><img src="img/deleted-commit-copies-already-taken.webp" alt="Illustration of a man taking a notice off a public board while two people beside him already hold copies" width="1440" height="960" loading="lazy"><figcaption>Taking the notice down doesn't help if people already copied it.</figcaption></figure>
 <h2>How to rotate API keys in Supabase, Stripe and AI tools</h2>
 <ul>
 <li><strong>Supabase secret keys.</strong> If you use the newer secret keys, you can create a new one and delete the leaked one on its own. Follow <a href="https://supabase.com/docs/guides/security/rotate-leaked-api-keys" target="_blank" rel="noopener">Supabase's guide to rotating a leaked key</a>, and remember deleting a secret key can't be undone.</li>
@@ -120,7 +118,6 @@
 <li><strong>Stripe events</strong> for refunds, payouts or changed bank details.</li>
 </ul>
 <p>If the key could reach customers' personal details and someone may have used it, Australian privacy law may come into play. Businesses covered by the Privacy Act have to assess a suspected data breach and tell people if it's likely to cause serious harm. Our guide to an <a href="/insights-app-privacy-policy-australia">app privacy policy in Australia</a> explains who's covered.</p>
-<figure><img src="img/check-logs-for-who-used-the-key.webp" alt="Illustration of a man with a magnifying glass following footprints from an open door to a pulled out drawer" width="1440" height="960" loading="lazy"><figcaption>Changing the key stops new visits. The logs tell you who already came in.</figcaption></figure>
 <h2>How keys leak in vibe coded apps, and how to stop the next one</h2>
 <p>When we review an app, we start with the git history and the code that reaches the browser. In AI built apps, the same few leaks come up again and again:</p>
 <ul>
