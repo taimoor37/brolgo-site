@@ -345,3 +345,19 @@ img.avatar{width:120px;height:120px;object-fit:cover;border:3px solid var(--surf
 @media (min-width:561px) and (max-width:900px){.tiles .tile-person{grid-column:1;height:auto}.tiles .check{grid-column:2}}
 @media (max-width:560px){.tile-person img{object-fit:contain}}
 @media (prefers-color-scheme:dark){.tile-note{background:#2A2A2A}}
+
+/* pictures on inner pages */
+.page-hero.has-img .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center}
+.hero-copy{display:grid;gap:16px}
+.page-hero.has-img h1{font-size:clamp(36px,4.6vw,52px)}
+.hero-img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:22px}
+.intro-img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:18px;margin-top:14px}
+@media (max-width:900px){
+  .page-hero.has-img .wrap{grid-template-columns:minmax(0,1fr);gap:28px}
+  .hero-img{aspect-ratio:3/2}
+  .hero-quiet .hero-img{display:none}
+}
+@media (min-width:901px){
+  .intro-img{aspect-ratio:16/9;object-position:50% 30%}
+  .svc-detail .panel{position:sticky;top:100px}
+}

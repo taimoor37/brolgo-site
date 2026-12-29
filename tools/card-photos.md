@@ -45,3 +45,27 @@ Same free Unsplash License. Nobody pictured is a client or on the Brolgo team.
 | work-retail | Alexander Faé | https://unsplash.com/photos/photo-of-store-GMGdhtYeROY |
 | work-workflow | Jo Szczepanska | https://unsplash.com/photos/sticky-notes-on-corkboard-5aiRb5f464A |
 | brisbane | Bhavesh Patel | https://unsplash.com/photos/city-skyline-under-blue-sky-and-white-clouds-during-daytime-_T2PLeqMoGU |
+
+# Inner page photos (img/pages)
+
+Same free Unsplash License. About and Contact use places and objects only, so nobody is mistaken for the team.
+
+| File | Photographer | Photo page |
+|---|---|---|
+| services-hero | Compagnons | https://unsplash.com/photos/people-coding-at-monitors-in-workspace-Im_cQ6hQo10 |
+| services-vibe | Nubelson Fernandes | https://unsplash.com/photos/person-coding-on-laptop-workspace-UcYBL5V0xWQ |
+| services-custom | Christina @ wocintechchat.com M | https://unsplash.com/photos/person-writing-on-dry-erase-board-tYVkjjMYFBo |
+| work-hero | Vagaro | https://unsplash.com/photos/laptop-and-smartphone-analytics-workspace-vlILZQL3sV0 |
+| work-platform | Raj Tuladhar | https://unsplash.com/photos/a-man-and-a-woman-in-a-living-room-HscUZd52tQk |
+| work-insights | Apex Virtual Education | https://unsplash.com/photos/woman-working-on-laptop-with-charts-and-graphs-KNQUEQwTCY4 |
+| about-hero | Julia Mitchell | https://unsplash.com/photos/a-bridge-over-a-river-with-a-city-in-the-background-si5PIMWsFhE |
+| about-setup | Goran Ivos | https://unsplash.com/photos/turned-on-macbook-air-on-desk-iOykDIkZLQw |
+| contact-hero | Deva Darshan | https://unsplash.com/photos/white-metal-bridge-over-green-trees-during-daytime-qHm-CG5euSA |
+| vibe-hero | Irvan Smith | https://unsplash.com/photos/man-using-laptop-computer-ymn_TY_MBn8 |
+| vibe-code | ThisisEngineering | https://unsplash.com/photos/woman-in-black-and-white-jacket-sitting-in-front-of-computer-monitor-iQqRM0XJvn8 |
+| lovable-hero | NEXT Academy | https://unsplash.com/photos/man-standing-behind-sitting-man-JyJwO0K5fWM |
+| lovable-code | X | https://unsplash.com/photos/woman-and-man-sitting-in-front-of-monitor-IgUR1iX0mqM |
+| custom-hero | Jelly Marketing | https://unsplash.com/photos/two-men-working-in-office-7d-RTKVwhXo |
+| custom-data | Campaign Creators | https://unsplash.com/photos/person-using-macbook-pro-pypeCEaJeZY |
+| mvp-hero | Slidebean | https://unsplash.com/photos/person-writing-on-white-board-iW9oP7Ljkbg |
+| mvp-sketch | Compagnons | https://unsplash.com/photos/website-wireframe-sketch-on-paper-4UGmm3WRUoQ |
