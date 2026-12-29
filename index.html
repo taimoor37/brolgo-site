@@ -56,18 +56,24 @@
 </header>
 
 <main id="main">
-  <div class="hero">
+  <div class="hero hero-tiles">
     <div class="wrap">
-      <div>
-        <p class="eyebrow">Custom software · Brisbane</p>
-        <h1 style="margin-top:16px">Your vibe coded app, <em>live and working.</em></h1>
-        <p class="lead">You built something with Cursor, Lovable, Bolt or Replit. It works on your laptop. We make it secure, stable and ready for real customers, then keep it running.</p>
-        <div class="ctas">
-          <a class="btn" href="#review">Get a free app health check</a>
-          <a class="btn ghost" href="/services">See our services</a>
+      <div class="hero-top">
+        <div>
+          <p class="eyebrow">Custom software · Brisbane</p>
+          <h1 style="margin-top:16px">Your vibe coded app, <em>live and working.</em></h1>
+        </div>
+        <div>
+          <p class="lead">You built something with Cursor, Lovable, Bolt or Replit. It works on your laptop. We make it secure, stable and ready for real customers, then keep it running.</p>
+          <div class="ctas">
+            <a class="btn" href="#review">Get a free app health check</a>
+            <a class="btn ghost" href="/services">See our services</a>
+          </div>
         </div>
       </div>
 
+      <div class="tiles">
+        <div class="tile tile-person"><img class="" src="/img/home/founder.webp" alt="Smiling man in a wide brimmed hat working on a laptop" width="900" height="968" fetchpriority="high"></div>
       <div class="check" aria-label="Typical production checklist for an AI built app">
         <div class="check-head"><b>prod-readiness.check</b><span>your-app</span></div>
         <ul id="checklist">
@@ -80,6 +86,9 @@
         <div class="meter" aria-hidden="true"><i id="meter"></i></div>
         <p class="meter-label" id="meterLabel">0 of 5 ready</p>
       </div>
+        <div class="tile tile-photo"><img class="" src="/img/home/wireframes.webp" alt="Hand sketching app screens on paper" width="800" height="600"></div>
+        <a class="tile tile-note" href="#review"><b>15 min</b><span>Free video walkthrough of your app's biggest risks</span></a>
+      </div>
     </div>
   </div>
 
@@ -91,18 +100,21 @@
       </div>
       <div class="services">
         <a class="svc lead-svc" href="/services#vibe">
+          <img class="pic" src="/img/home/vibe.webp" alt="Smiling man with a laptop at a cafe table" width="900" height="600" loading="lazy">
           <p class="tag">Most popular</p>
           <h3>Vibe coded apps to production</h3>
           <p>We take your AI built app, fix what's broken and get it live for real users.</p>
           <span class="go">Learn more →</span>
         </a>
         <a class="svc" href="/services#custom">
+          <img class="pic" src="/img/home/custom.webp" alt="Two people planning an app on a whiteboard" width="900" height="600" loading="lazy">
           <p class="tag"></p>
           <h3>Custom software and MVPs</h3>
           <p>Web apps, SaaS products and portals built from scratch, or your MVP rebuilt to handle real growth.</p>
           <span class="go">Learn more →</span>
         </a>
         <a class="svc" href="/services#automation">
+          <img class="pic" src="/img/home/automation.webp" alt="Hand drawing a flow of connected steps" width="900" height="600" loading="lazy">
           <p class="tag">Also available</p>
           <h3>AI automation</h3>
           <p>We find the repetitive tasks eating your team's week and automate them.</p>
@@ -112,12 +124,14 @@
     </div>
   </section>
 
-  <section>
+  <section class="tint">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Who we help</p>
         <h2>Built for businesses like yours</h2>
       </div>
+      <div class="who-split">
+      <img class="side-photo" src="/img/home/who.webp" alt="Three people laughing together around a table with laptops" width="1100" height="1000" loading="lazy">
       <div class="who">
         <div class="who-card">
           <h3>Founders with an AI built app</h3>
@@ -135,6 +149,7 @@
           <h3>NDIS and care providers</h3>
           <p>Compliance, onboarding and rostering need more than a spreadsheet. We build platforms that stand up to an audit.</p>
         </div>
+      </div>
       </div>
     </div>
   </section>
@@ -172,18 +187,21 @@
       </div>
       <div class="services work-cards">
         <a class="svc" href="/work#platform">
+          <img class="pic" src="/img/home/work-care.webp" alt="Woman laughing with a friend who uses a wheelchair" width="900" height="600" loading="lazy">
           <p class="tag">Disability services</p>
           <h3>A compliance ready platform for support workers</h3>
           <p>A daily use app for an NDIS provider, with audit trails built in and onboarding that fits each provider.</p>
           <span class="go">Read more →</span>
         </a>
         <a class="svc" href="/work#insights">
+          <img class="pic" src="/img/home/work-retail.webp" alt="Bright department store floor" width="900" height="600" loading="lazy">
           <p class="tag">Retail</p>
           <h3>Retail analytics platform and insight reports</h3>
           <p>An analytics platform fed by secure data from national retailers, powering regular insight reports.</p>
           <span class="go">Read more →</span>
         </a>
         <a class="svc" href="/work#workflow">
+          <img class="pic" src="/img/home/work-workflow.webp" alt="Person arranging sticky notes on a planning board" width="900" height="600" loading="lazy">
           <p class="tag">Care and support services</p>
           <h3>From one meeting to a full operating workflow</h3>
           <p>AI turned a leadership workshop into a mapped, Salesforce ready workflow in days.</p>
@@ -217,6 +235,7 @@
         <p class="more"><a href="/about">More about us →</a></p>
       </div>
       <div class="points">
+        <img class="side-photo" src="/img/home/brisbane.webp" alt="Brisbane city skyline and river at sunset" width="1100" height="900" loading="lazy">
         <div><b>One point of contact</b><span>Same time zone, plain English, no handoffs.</span></div>
         <div><b>Real product experience</b><span>Years of delivering SaaS, CRM and HR tech projects.</span></div>
         <div><b>You own everything</b><span>Your code, your accounts, your data.</span></div>

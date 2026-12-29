@@ -28,3 +28,20 @@ All from Unsplash under the free Unsplash License (commercial use, no credit nee
 | insights-launch-checklist | SpaceX | https://unsplash.com/photos/gray-spacecraft-taking-off-during-daytime-OHOU-5UVIYQ |
 | insights-what-to-automate | Sasun Bughdaryan | https://unsplash.com/photos/white-dominoes-arranged-in-a-curve-on-a-reflective-surface-zuKdiKktdfg |
 | insights-spreadsheet-to-software | Gorilla ROI Data Connector | https://unsplash.com/photos/hand-operating-laptop-displaying-data-spreadsheet-on-a-desk-qLf_ML_Rfq8 |
+
+# Home page photos (img/home)
+
+Same free Unsplash License. Nobody pictured is a client or on the Brolgo team.
+
+| File | Photographer | Photo page |
+|---|---|---|
+| founder (cut out from its background) | Matheus de Souza | https://unsplash.com/photos/a-man-sitting-at-a-table-with-a-laptop-cBlvE2Q8nM8 |
+| wireframes | Amélie Mourichon | https://unsplash.com/photos/person-holding-pen-near-paper-sv8oOQaUb-o |
+| vibe | Brooke Cagle | https://unsplash.com/photos/man-in-black-and-white-striped-polo-shirt-sitting-on-chair-in-front-of-silver-macbook-ICTKcvnXx_8 |
+| custom | Kaleidico | https://unsplash.com/photos/two-people-drawing-on-whiteboard-26MJGnCM0Wc |
+| automation | Kelly Sikkema | https://unsplash.com/photos/a-person-is-writing-on-a-piece-of-paper-mC0KIWO0yYA |
+| who | Paolo Resteghini | https://unsplash.com/photos/three-people-are-working-and-laughing-together-WX0scXYukVo |
+| work-care | Centre for Ageing Better | https://unsplash.com/photos/two-women-talking-in-a-gymnasium-c-LWLkJIV6Q |
+| work-retail | Alexander Faé | https://unsplash.com/photos/photo-of-store-GMGdhtYeROY |
+| work-workflow | Jo Szczepanska | https://unsplash.com/photos/sticky-notes-on-corkboard-5aiRb5f464A |
+| brisbane | Bhavesh Patel | https://unsplash.com/photos/city-skyline-under-blue-sky-and-white-clouds-during-daytime-_T2PLeqMoGU |
