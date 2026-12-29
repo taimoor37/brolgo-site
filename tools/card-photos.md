@@ -35,7 +35,7 @@ Same free Unsplash License. Nobody pictured is a client or on the Brolgo team.
 
 | File | Photographer | Photo page |
 |---|---|---|
-| founder (cut out from its background) | Matheus de Souza | https://unsplash.com/photos/a-man-sitting-at-a-table-with-a-laptop-cBlvE2Q8nM8 |
+| developer (cut out, screen moved closer) | True Agency | https://unsplash.com/photos/man-wearing-headphones-while-using-computer-o4UhdLv5jbQ |
 | wireframes | Amélie Mourichon | https://unsplash.com/photos/person-holding-pen-near-paper-sv8oOQaUb-o |
 | vibe | Brooke Cagle | https://unsplash.com/photos/man-in-black-and-white-striped-polo-shirt-sitting-on-chair-in-front-of-silver-macbook-ICTKcvnXx_8 |
 | custom | Kaleidico | https://unsplash.com/photos/two-people-drawing-on-whiteboard-26MJGnCM0Wc |
