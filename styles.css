@@ -12,6 +12,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 img,svg{max-width:100%}
+img{height:auto}
 .wrap{max-width:1120px;margin:0 auto;padding-left:max(20px, env(safe-area-inset-left, 0px));padding-right:max(20px, env(safe-area-inset-right, 0px))}
 h1,h2,h3{text-wrap:balance;margin:0;line-height:1.12}
 p{margin:0}
@@ -361,3 +362,9 @@ img.avatar{width:120px;height:120px;object-fit:cover;border:3px solid var(--surf
   .intro-img{aspect-ratio:16/9;object-position:50% 30%}
   .svc-detail .panel{position:sticky;top:100px}
 }
+
+/* keep photo proportions inside flex and grid cards (Safari) */
+.svc .pic{flex:none;align-self:flex-start}
+.hero-img,.intro-img,.points .side-photo{align-self:start}
+.page-hero.has-img .hero-img{align-self:center}
+@media (max-width:900px){.who-split .side-photo{align-self:start}}
