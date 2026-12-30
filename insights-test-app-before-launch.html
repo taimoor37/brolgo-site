@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to Test an App Before Launch: 8 Step Checklist | Brolgo</title>
+<meta name="description" content="How to test an app before launch: an 8 step checklist covering real user journeys, payments, phones and beta testers. Find the bugs before customers do.">
+<meta property="og:title" content="How to Test an App Before Launch: 8 Step Checklist | Brolgo">
+<meta property="og:description" content="How to test an app before launch: an 8 step checklist covering real user journeys, payments, phones and beta testers. Find the bugs before customers do.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://brolgo.com.au/insights-test-app-before-launch">
+<meta property="og:url" content="https://brolgo.com.au/insights-test-app-before-launch">
+<meta property="og:site_name" content="Brolgo">
+<meta property="og:locale" content="en_AU">
+<meta property="og:image" content="https://brolgo.com.au/og/insights-test-app-before-launch.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How to Test an App Before Launch: 8 Step Checklist | Brolgo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Test an App Before Launch: 8 Step Checklist | Brolgo">
+<meta name="twitter:description" content="How to test an app before launch: an 8 step checklist covering real user journeys, payments, phones and beta testers. Find the bugs before customers do.">
+<meta name="twitter:image" content="https://brolgo.com.au/og/insights-test-app-before-launch.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to test an app before launch: an 8 step checklist for founders", "description": "How to test an app before launch: an 8 step checklist covering real user journeys, payments, phones and beta testers. Find the bugs before customers do.", "url": "https://brolgo.com.au/insights-test-app-before-launch", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "inLanguage": "en-AU", "author": {"@type": "Person", "name": "Taimoor Ahmed", "url": "https://brolgo.com.au/about"}, "publisher": {"@type": "Organization", "name": "Brolgo", "logo": {"@type": "ImageObject", "url": "https://brolgo.com.au/apple-touch-icon.png"}}, "mainEntityOfPage": "https://brolgo.com.au/insights-test-app-before-launch", "image": "https://brolgo.com.au/og/insights-test-app-before-launch.jpg"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long should you test an app before launch?", "acceptedAnswer": {"@type": "Answer", "text": "For a small business app or MVP, plan on one to two weeks: a few days for your own testing and fixes, then about a week of beta with real users. Android apps on a new personal Google Play account need at least 14 days of closed testing anyway. Rushing this is the most common reason launches go badly."}}, {"@type": "Question", "name": "What is user acceptance testing?", "acceptedAnswer": {"@type": "Answer", "text": "User acceptance testing, or UAT, is when real users try the app to confirm it does the job they need. It comes after you've checked the app works technically. The question isn't \"does the button work?\" but \"can a customer book a job without asking for help?\""}}, {"@type": "Question", "name": "How many beta testers do I need?", "acceptedAnswer": {"@type": "Answer", "text": "Five to ten people who match your real customers is usually enough to find the biggest problems. You'll notice the same issues coming up again and again after the first few. For Android, Google may need at least 12 testers in a closed test."}}, {"@type": "Question", "name": "Do I need automated tests for an MVP?", "acceptedAnswer": {"@type": "Answer", "text": "Not on day one, but they get important quickly. A few automated tests on sign up, payments and your main journey stop new changes from quietly breaking them. Once paying customers rely on the app, they are well worth the time."}}]}</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261229b">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Brolgo home">
+      <svg class="logo" viewBox="521.80 458.25 229.13 83.43" aria-hidden="true">
+        <path fill="currentColor" d="M682.75 517.04C681.25 517.57 679.61 517.69 678.74 517.86C672.88 517.66 669.05 515.54 666.24 510.71C664.79 508.22 664.50 505.19 665.56 502.51C669.38 492.89 681.16 491.17 687.58 497.49C694.02 503.85 691.47 513.94 682.75 517.04ZM692.70 490.57C691.39 489.76 690.40 489.07 689.35 488.51C682.48 484.83 675.41 484.51 668.36 487.81C655.26 493.94 652.41 510.17 662.62 520.00C669.44 526.58 680.75 527.94 689.14 523.19C690.30 522.54 690.80 522.17 692.07 521.37L692.09 532.95L665.11 532.95L665.11 541.68L692.20 541.68C696.98 541.68 701.52 537.70 701.52 532.92L701.52 485.96L692.70 485.96L692.70 490.57ZM549.54 517.05C548.08 517.54 546.51 517.71 545.00 518.03C540.85 517.80 537.31 516.44 534.66 513.23C530.67 508.40 530.96 501.94 535.50 497.59C539.33 493.91 543.95 492.80 549.04 494.46C553.84 496.03 556.96 499.24 557.77 504.42C558.61 509.70 555.10 515.17 549.54 517.05ZM538.11 486.72C536.04 487.43 534.07 488.49 531.83 489.49L531.82 473.46L522.96 473.46C522.96 483.13 522.96 496.82 523.01 506.49C523.04 510.29 524.30 513.76 526.48 516.84C534.14 527.66 550.70 529.24 560.34 520.09C568.30 512.55 568.90 501.11 561.78 493.05C556.06 486.57 546.28 483.91 538.11 486.72ZM630.72 508.31C629.51 513.91 623.97 517.97 616.69 517.83C612.36 517.52 608.13 515.32 605.98 510.24C604.06 505.74 605.09 501.57 608.28 497.94C611.76 493.99 617.94 492.68 623.04 494.74C628.78 497.06 631.94 502.64 630.72 508.31ZM618.04 485.54C616.70 485.68 615.34 485.75 614.02 485.99C612.69 486.23 611.37 486.56 610.10 487.01C596.04 491.94 591.78 508.79 601.89 519.42C610.09 528.04 625.14 528.27 633.60 519.90C637.98 515.56 640.32 510.30 639.59 504.15C638.29 493.20 629.37 485.70 618.04 485.54ZM728.89 517.82C728.22 517.89 727.54 517.91 727.28 517.93C719.47 517.87 713.87 512.36 714.13 505.30C714.26 501.81 715.88 499.01 718.56 496.89C722.58 493.71 727.09 492.92 731.89 494.81C736.39 496.59 739.17 499.89 739.79 504.77C740.59 511.05 735.55 517.04 728.89 517.82ZM746.78 497.79C742.85 489.65 735.82 486.08 727.01 485.69C723.48 485.67 720.18 486.52 717.02 487.96C706.03 492.95 702.06 506.40 708.58 516.54C715.19 526.80 730.32 529.30 740.44 521.80C748.19 516.06 750.93 506.40 746.78 497.79ZM643.67 473.66H652.52V525.59H643.67ZZM570.81 494.04C570.73 494.54 570.69 495.05 570.69 495.58L570.69 525.58L579.54 525.58L579.53 494.59L596.12 494.59L596.13 485.73L580.54 485.73C575.63 485.73 571.55 489.33 570.81 494.04Z"/>
+        <path class="head" d="M527.67 469.99C530.91 469.99 533.53 467.36 533.53 464.12C533.53 460.88 530.91 458.25 527.67 458.25C524.43 458.25 521.80 460.88 521.80 464.12C521.80 467.36 524.43 469.99 527.67 469.99Z"/>
+      </svg>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="siteNav" aria-label="Main">
+      <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/work">Our work</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/insights" aria-current="page">Insights</a></li>
+          <li><a href="/contact">Contact</a></li>
+      </ul>
+      <a class="btn" href="/contact">Talk to us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Launching an AI built app</p>
+      <h1>How to test an app before launch: an 8 step checklist for founders</h1>
+      <p class="meta">By Taimoor Ahmed · <time datetime="2026-12-31">31 Dec 2026</time> · 8 min read</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <article class="article">
+<p>The best way to test an app before launch is simple: <strong>write down the handful of jobs your app must do, then try each one on the live version, as two different customers, on a real phone, and get a few real people to use it while you watch</strong>. That catches most of the problems that embarrass a new app in its first week. You don't need a testing team or fancy tools to do it.</p>
+<p>We test apps built in Lovable, Bolt, Replit and Cursor every week, usually just before they go live. Here is how to test an app before launch in eight steps, in the order we would do it.</p>
+<h2>Why "it works for me" isn't enough</h2>
+<p>Most founders test their app the same way: logged in as themselves, on their own laptop, clicking the buttons they know work. That only proves the happy path works for one person.</p>
+<p>Real customers do things you never planned for. They sign up on an old iPhone, type their phone number with spaces, hit the back button halfway through paying, and share one login with a colleague. AI app builders make this gap bigger, because the code was written fast and nobody has walked through every path.</p>
+<h2>How to test an app before launch: an 8 step checklist</h2>
+<ol>
+<li><strong>Write down the five jobs your app must do.</strong> For example: sign up, book a job, pay, get a confirmation email, cancel. These are your critical user journeys. If any of them breaks, you have no app. Your <a href="/insights-how-to-write-an-app-brief">app brief</a> is a good place to find them.</li>
+<li><strong>Test the live build, not the preview.</strong> The preview inside Lovable or Bolt, or a local dev server, isn't what customers will use. Test on your real domain, with the real database and real settings, because that's where missing keys and wrong links show up.</li>
+<li><strong>Test as two different customers.</strong> Make two accounts. Create a booking as customer A, then log in as customer B and try to see it. Also try opening a page while logged out. If B can see A's data, stop everything and fix it before launch.</li>
+<li><strong>Try to break it.</strong> Leave fields empty, type far too much, paste emoji, double click the submit button, use the back button, and turn your wifi off halfway through. A good app shows a clear message. A fragile one shows a blank screen or saves things twice.</li>
+<li><strong>Test payments from start to finish.</strong> Use your payment provider's test mode to try a successful card, a declined card, a refund and a cancelled subscription. Then check the customer really got access, or really lost it. Our <a href="/insights-lovable-stripe-integration">Lovable Stripe integration</a> guide covers the checks for payments in detail.</li>
+<li><strong>Check every email actually arrives.</strong> Sign up, reset your password and trigger every notification. Check Gmail and Outlook, and check the spam folder. Password reset emails that never arrive are one of the most common launch day complaints.</li>
+<li><strong>Test on real phones and browsers.</strong> At a minimum, try an iPhone with Safari, an Android phone with Chrome, and a small screen. Look for buttons hidden off the edge, forms that jump around when the keyboard opens, and text you can't read.</li>
+<li><strong>Run a small beta and watch people use it.</strong> Give the app to 5 to 10 people who match your real customers. Don't explain it first. Watch, or ask them to record their screen, and note every spot where they hesitate. That is user acceptance testing in plain English.</li>
+</ol>
+<h2>The types of app testing, in plain English</h2>
+<p>You'll see a lot of testing jargon online. For a small business app or MVP, these are the ones that matter.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Type of testing</th><th>What it checks</th><th>Who usually does it</th><th>Needed before launch?</th></tr></thead>
+<tbody>
+<tr><td><strong>Manual testing</strong></td><td>Each key journey works, step by step</td><td>You or your developer</td><td>Yes, always</td></tr>
+<tr><td><strong>User acceptance testing (UAT)</strong></td><td>Real users can do the job without help</td><td>A few target customers</td><td>Yes, even with just 5 people</td></tr>
+<tr><td><strong>Device and browser testing</strong></td><td>It looks and works right on phones and other browsers</td><td>You, on borrowed phones</td><td>Yes</td></tr>
+<tr><td><strong>Security testing</strong></td><td>One customer can't see or change another's data</td><td>A developer</td><td>Yes, if you store any customer data</td></tr>
+<tr><td><strong>Automated tests</strong></td><td>Key features still work after every change</td><td>A developer</td><td>Nice to have for an MVP, important as you grow</td></tr>
+<tr><td><strong>Load testing</strong></td><td>It copes with lots of users at once</td><td>A developer</td><td>Only if you expect a big launch spike</td></tr>
+</tbody>
+</table></div>
+<h2>The mistake we see most: testing as the admin</h2>
+<p>When we check an app before launch, the first thing we ask is which account the founder tested with. Nearly always it's their own, and it's often an admin account that can see everything.</p>
+<p>Admin accounts hide problems. Pages load because the admin has permission for everything, so you never see the error a normal customer gets. Worse, you never notice when a normal customer can see too much. In vibe coded apps the database rules are often missing or too open, and the only way to spot it is to test as an ordinary user with no special access. Our <a href="/insights-lovable-app-security">Lovable app security checklist</a> explains what those rules should look like.</p>
+<p>So make a plain customer account, keep it just for testing, and do all eight steps above with it.</p>
+<div class="cta-box"><p>Not sure your app will hold up when real customers arrive? Get a free app health check: a short recorded video walking through the top risks we find in your app, from data leaks to broken payments.</p><p><a class="btn" href="/contact?service=healthcheck">Get your free health check</a></p></div>
+<h2>Testing a mobile app before launch: TestFlight and Google Play</h2>
+<p>If your app is going into the app stores, plan extra time for testing there.</p>
+<ul>
+<li><strong>iPhone:</strong> Apple's TestFlight lets you send a test version to people's phones before it's in the App Store. Use it for your beta in step 8.</li>
+<li><strong>Android:</strong> if your Google Play developer account is a personal one created after 13 November 2023, Google requires a closed test with <strong>at least 12 testers opted in for 14 days in a row</strong> before you can publish. See <a href="https://support.google.com/googleplay/android-developer/answer/14151465" target="_blank" rel="noopener">Google Play's testing requirements</a> for the details. That's two weeks to build into your launch plan.</li>
+</ul>
+<p>Still deciding whether you need an app store app at all? Our guide to <a href="/insights-web-app-vs-mobile-app">web app vs mobile app</a> can save you that step entirely.</p>
+<h2>How to report bugs so they actually get fixed</h2>
+<p>Testing only helps if the problems you find get fixed. Whether you're reporting to a developer or pasting into an AI builder, a good bug report has four parts:</p>
+<ul>
+<li><strong>What you did</strong>, step by step.</li>
+<li><strong>What you expected</strong> to happen.</li>
+<li><strong>What actually happened</strong>, with a screenshot or screen recording.</li>
+<li><strong>Where</strong>: which account, which device and which browser.</li>
+</ul>
+<p>Keep them all in one shared list, mark each as "must fix before launch" or "can wait", and test each fix again yourself. Fixes in AI built apps often break something nearby, so rerun your five key journeys after every round of changes.</p>
+<h2>Common questions</h2>
+<div class="faq">
+<h3>How long should you test an app before launch?</h3>
+<p>For a small business app or MVP, plan on one to two weeks: a few days for your own testing and fixes, then about a week of beta with real users. Android apps on a new personal Google Play account need at least 14 days of closed testing anyway. Rushing this is the most common reason launches go badly.</p>
+<h3>What is user acceptance testing?</h3>
+<p>User acceptance testing, or UAT, is when real users try the app to confirm it does the job they need. It comes after you've checked the app works technically. The question isn't "does the button work?" but "can a customer book a job without asking for help?"</p>
+<h3>How many beta testers do I need?</h3>
+<p>Five to ten people who match your real customers is usually enough to find the biggest problems. You'll notice the same issues coming up again and again after the first few. For Android, Google may need at least 12 testers in a closed test.</p>
+<h3>Do I need automated tests for an MVP?</h3>
+<p>Not on day one, but they get important quickly. A few automated tests on sign up, payments and your main journey stop new changes from quietly breaking them. Once paying customers rely on the app, they are well worth the time.</p>
+</div>
+<h2>Your next step</h2>
+<p>Testing finds the bugs you can see. The risks you can't see, like open database rules, keys in the browser or missing backups, need a developer's eye. Work through our <a href="/insights-launch-checklist">launch checklist for Lovable and Bolt apps</a>, then book a <a href="/contact?service=healthcheck">free app health check</a> and we'll send you a short video of the top risks in your app. Want the full picture before you launch? The <a href="/services#review-offer">$990 app production review</a> gives you a written report and a fixed quote, and the fee comes off the build. You can also read how we take <a href="/vibe-coding-developers-australia">vibe coded apps to production</a>. If budget is on your mind, our guide to <a href="/insights-app-development-cost-australia">app development costs in Australia</a> covers what fixes typically involve. We're based in Brisbane, you deal with one local point of contact the whole way, and you own your code and accounts.</p>
+        <a class="back" href="/insights">← All insights</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap row">
+      <div class="sec-head" style="margin-bottom:0">
+        <p class="eyebrow">Let's talk</p>
+        <h2>Want a second pair of eyes?</h2>
+        <p>Tell us what you're working on and we'll give you an honest view.</p>
+      </div>
+      <a class="btn" href="/contact">Get in touch</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="about">
+      <a class="brand" href="/" aria-label="Brolgo home">
+      <svg class="logo" viewBox="521.80 458.25 229.13 83.43" aria-hidden="true">
+        <path fill="currentColor" d="M682.75 517.04C681.25 517.57 679.61 517.69 678.74 517.86C672.88 517.66 669.05 515.54 666.24 510.71C664.79 508.22 664.50 505.19 665.56 502.51C669.38 492.89 681.16 491.17 687.58 497.49C694.02 503.85 691.47 513.94 682.75 517.04ZM692.70 490.57C691.39 489.76 690.40 489.07 689.35 488.51C682.48 484.83 675.41 484.51 668.36 487.81C655.26 493.94 652.41 510.17 662.62 520.00C669.44 526.58 680.75 527.94 689.14 523.19C690.30 522.54 690.80 522.17 692.07 521.37L692.09 532.95L665.11 532.95L665.11 541.68L692.20 541.68C696.98 541.68 701.52 537.70 701.52 532.92L701.52 485.96L692.70 485.96L692.70 490.57ZM549.54 517.05C548.08 517.54 546.51 517.71 545.00 518.03C540.85 517.80 537.31 516.44 534.66 513.23C530.67 508.40 530.96 501.94 535.50 497.59C539.33 493.91 543.95 492.80 549.04 494.46C553.84 496.03 556.96 499.24 557.77 504.42C558.61 509.70 555.10 515.17 549.54 517.05ZM538.11 486.72C536.04 487.43 534.07 488.49 531.83 489.49L531.82 473.46L522.96 473.46C522.96 483.13 522.96 496.82 523.01 506.49C523.04 510.29 524.30 513.76 526.48 516.84C534.14 527.66 550.70 529.24 560.34 520.09C568.30 512.55 568.90 501.11 561.78 493.05C556.06 486.57 546.28 483.91 538.11 486.72ZM630.72 508.31C629.51 513.91 623.97 517.97 616.69 517.83C612.36 517.52 608.13 515.32 605.98 510.24C604.06 505.74 605.09 501.57 608.28 497.94C611.76 493.99 617.94 492.68 623.04 494.74C628.78 497.06 631.94 502.64 630.72 508.31ZM618.04 485.54C616.70 485.68 615.34 485.75 614.02 485.99C612.69 486.23 611.37 486.56 610.10 487.01C596.04 491.94 591.78 508.79 601.89 519.42C610.09 528.04 625.14 528.27 633.60 519.90C637.98 515.56 640.32 510.30 639.59 504.15C638.29 493.20 629.37 485.70 618.04 485.54ZM728.89 517.82C728.22 517.89 727.54 517.91 727.28 517.93C719.47 517.87 713.87 512.36 714.13 505.30C714.26 501.81 715.88 499.01 718.56 496.89C722.58 493.71 727.09 492.92 731.89 494.81C736.39 496.59 739.17 499.89 739.79 504.77C740.59 511.05 735.55 517.04 728.89 517.82ZM746.78 497.79C742.85 489.65 735.82 486.08 727.01 485.69C723.48 485.67 720.18 486.52 717.02 487.96C706.03 492.95 702.06 506.40 708.58 516.54C715.19 526.80 730.32 529.30 740.44 521.80C748.19 516.06 750.93 506.40 746.78 497.79ZM643.67 473.66H652.52V525.59H643.67ZZM570.81 494.04C570.73 494.54 570.69 495.05 570.69 495.58L570.69 525.58L579.54 525.58L579.53 494.59L596.12 494.59L596.13 485.73L580.54 485.73C575.63 485.73 571.55 489.33 570.81 494.04Z"/>
+        <path class="head" d="M527.67 469.99C530.91 469.99 533.53 467.36 533.53 464.12C533.53 460.88 530.91 458.25 527.67 458.25C524.43 458.25 521.80 460.88 521.80 464.12C521.80 467.36 524.43 469.99 527.67 469.99Z"/>
+      </svg>
+      </a>
+      <p>Custom software for Australian businesses. We take vibe coded apps and MVPs to production, build software from scratch and help it scale.</p>
+    </div>
+    <div>
+      <p class="foot-h">Services</p>
+      <ul>
+        <li><a href="/vibe-coding-developers-australia">Vibe coded apps to production</a></li>
+        <li><a href="/lovable-developer-australia">Lovable, Bolt and Replit apps</a></li>
+        <li><a href="/custom-software-brisbane">Custom software Brisbane</a></li>
+        <li><a href="/mvp-development-brisbane">MVP development Brisbane</a></li>
+        <li><a href="/services#automation">AI automation</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="foot-h">Company</p>
+      <ul>
+        <li><a href="/work">Our work</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/insights">Insights</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="https://www.linkedin.com/company/brolgo" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="legal">
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Brolgo</span>
+      <span><a href="mailto:info@brolgo.com.au">info@brolgo.com.au</a> · <a href="tel:+61492829450">0492 829 450</a> · Brisbane, Australia</span>
+    </div>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
